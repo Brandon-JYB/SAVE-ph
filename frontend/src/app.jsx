@@ -1,4 +1,4 @@
-import { Routes, Route } from 'react-router-dom';
+import { Navigate, Routes, Route } from 'react-router-dom';
 
 /*  ---------- COMPONENTS/LAYOUT ----------  */
 import Navbar from './components/layout/Navbar';
@@ -10,8 +10,6 @@ import LandingPage from './pages/LandingPage';
 import ContactPage from './pages/ContactPage';
 import PredictionsPage from './pages/PredictionsPage';
 import FarmerRegisterPage from "./pages/FarmerRegisterPage";
-import FarmRegistrationPage from "./pages/FarmRegistrationPage";
-import VerifyEmailPage from "./pages/VerifyEmailPage";
 import PrivacyPage from "./pages/PrivacyPage";
 
 function App() {
@@ -26,8 +24,7 @@ function App() {
                     <Route path="/contact" element={<ContactPage />} />
                     <Route path="/predictions" element={<PredictionsPage />} />
                     <Route path="/farmer-signup" element={<FarmerRegisterPage />} />
-                    <Route path="/register-farm" element={<FarmRegistrationPage />} />
-                    <Route path="/verify-email" element={<VerifyEmailPage />} />
+                    <Route path="/register-farm" element={<Navigate to="/farmer-signup" replace />} />
                     <Route path="/privacy" element={<PrivacyPage />} />
                 </Routes>
             </main>
@@ -36,5 +33,4 @@ function App() {
         </div>
     );
 }
-
 export default App;

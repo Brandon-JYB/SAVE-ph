@@ -2,28 +2,39 @@
 
 .section {
     position: relative;
-    overflow: hidden;                       /* clips the watermark to the rounded panel */
-    padding: 110px clamp(20px, 4vw, 60px);  /* space inside the panel */
+    overflow: hidden;
+    width: 75%;
+    max-width: 82%;
+    margin: 0 auto 12%;
+    padding: 6vw 8vw;
     border-radius: 40px;
-    margin: 0 auto 50px; 
-    width: calc(100% - (var(--side-padding) * 2));
-    max-width: 70vw;
+    box-shadow:
+        /* Outer drop shadows (strictly bottom-right, away from the top-left light) */
+        12px 16px 44px var(--shadow-strong, rgba(0, 0, 0, 0.14)),
+        3px 5px 14px var(--shadow),
+        /* Glass bevel: top-left highlight & bottom-right inner shadow */
+        inset 1px 1px 1px color-mix(in srgb, var(--color-light) 22%, transparent),
+        inset -1px -1px 2px color-mix(in srgb, var(--color-dark) 22%, transparent);
+}
+
+.section:first-of-type {
+    margin-top: clamp(5.5rem, 10vh, 6.75rem);
+    margin-inline: auto;
 }
 
 .section::before {
     content: "";
     position: absolute;
     inset: 0;
-    z-index: -1;                            /* behind the watermark (0) and content (1) */
+    z-index: -1;
     background: var(--section-bg);
-    /* backdrop-filter: blur(3px);
-    -webkit-backdrop-filter: blur(3px); */
 }
 
 .section__content {
     position: relative;
     z-index: 1;
-    max-width: var(--content-width);
+    width: 100%;
+    max-width: 100%;
     margin: 0 auto;
 }
 
@@ -40,10 +51,10 @@
 .section__watermark {
     font-family: var(--font-section), sans-serif;
     font-weight: 700;
+    font-size: 12rem;
     line-height: 1;
     white-space: nowrap;
     user-select: none;
-    font-size: min(calc(75vw / (7 * 0.9)), 15rem);
 }
 
 /* ---- tones ---- */
@@ -72,7 +83,7 @@
 }
 
 .section--accent {
-    background: color-mix(in srgb, var(--color-accent) 88%, transparent);
+    background: color-mix(in srgb, var(--color-light) 88%, transparent);
     color: var(--color-major);
 }
 .section--accent .section__watermark {
@@ -90,7 +101,9 @@
     color: var(--color-accent-deep);
 }
 
-/* ---- hero (plain section) needs space for the fixed navbar ---- */
+/* ---- hero (full-screen section) ---- */
 #Home {
-    padding-top: 140px;
+    width: 100%;
+    min-height: 90vh;
+    padding-top: 8.75rem;
 }

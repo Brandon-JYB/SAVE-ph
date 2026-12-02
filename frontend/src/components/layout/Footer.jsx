@@ -31,7 +31,7 @@ export default function Footer() {
                     <h4 className="footer__column-title">CONNECT</h4>
                     <Link to="/contact?mode=inquiry" className="footer__link">Email</Link>
                     <Link to="/contact" className="footer__link">Register</Link>
-                    <Link to="/farmer-signup" className="footer__link">Enlist Farm</Link>
+                    <Link to="/register-farm" className="footer__link">Enlist Farm</Link>
                     <Link to="/privacy" className="footer__link">Privacy</Link>
                 </div>
             </div>
@@ -42,7 +42,7 @@ export default function Footer() {
                 </p>
             </div>
 
-            <p className="footer__copyright">© 2026 • SAVE PH</p>
+            <p className="footer__copyright">© 2026 • SAVEPH</p>
         </footer>
     );
 }

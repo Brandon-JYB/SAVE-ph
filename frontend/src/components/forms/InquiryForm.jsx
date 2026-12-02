@@ -97,6 +97,7 @@ export default function InquiryForm() {
                     name="fullName"
                     type="text"
                     autoComplete="name"
+                    placeholder="Alex Reyes"
                     value={inquiry.fullName}
                     onChange={updateInquiry}
                     aria-invalid={!!errors.fullName}
@@ -109,6 +110,7 @@ export default function InquiryForm() {
                     name="email"
                     type="email"
                     autoComplete="email"
+                    placeholder="alex.reyes@email.com"
                     value={inquiry.email}
                     onChange={updateInquiry}
                     aria-invalid={!!errors.email}
@@ -134,6 +136,7 @@ export default function InquiryForm() {
                     id="inq-message"
                     name="message"
                     rows="5"
+                    placeholder="Write your question here and we'll reply by email..."
                     value={inquiry.message}
                     onChange={updateInquiry}
                     aria-invalid={!!errors.message}

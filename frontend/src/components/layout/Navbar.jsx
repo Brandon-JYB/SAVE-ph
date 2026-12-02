@@ -64,8 +64,8 @@ export default function NavBar() {
     return (
         <div className="box">
             <nav className="navbar">
-                <Link to="/#Home" className="logo-container" aria-label="Save Philippines, back to the top">
-                    <img src={logo} alt="Save Philippines logo" />
+                <Link to="/#Home" className="logo-container" aria-label="SAVE Philippines, back to the top">
+                    <img src={logo} alt="SAVE Philippines logo" />
                 </Link>
 
                 <div id="nav-menu" className={"nav-links" + (menuOpen ? " is-open" : "")}>

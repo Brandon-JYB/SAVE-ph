@@ -1,0 +1,34 @@
+/*  ---------- PRIVACY BENTO GRID (/privacy) ----------  */
+.privacy-bento {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.125rem;
+}
+
+.privacy-bento__card {
+    border: none;
+    box-shadow:
+        var(--bevel-light-card),
+        var(--bevel-shadow);
+}
+
+.privacy-bento__card:hover {
+    box-shadow:
+        var(--bevel-light-card),
+        var(--bevel-shadow);
+}
+
+.privacy-bento__card .reg-step-title {
+    margin: 0.4rem 0 0.75rem;
+}
+
+.privacy-bento__list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    margin: 0;
+    padding-left: 1.2rem;
+    font-size: 0.94rem;
+    line-height: 1.55;
+    color: var(--color-gray);
+}

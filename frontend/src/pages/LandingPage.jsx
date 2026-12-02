@@ -17,7 +17,7 @@ import aboutImg3 from "../images/about-img-3.jpg";
 /*  ---------- SVG ----------  */
 import ArrowCircleIcon from "../svg/ArrowCircleIcon";
 
-const HERO_TITLE_LINES = ["SUPPORTING", "AGRICULTURE VIA", "VOLUNTEER", "ENGAGEMENT"];
+const HERO_TITLE_LINES = ["SUPPORTING AGRICULTURE", "VOLUNTEER ENGAGEMENT"];
 
 const PROGRAM_STATS = [
     { value: "4", label: "program pillars" },
@@ -41,8 +41,7 @@ function LandingPage() {
                     <h1 className="hero__title">
                         {HERO_TITLE_LINES.map((line) => (
                             <span className="hero__line" key={line}>
-                                <span className="hero__initial">{line[0]}</span>
-                                {line.slice(1)}
+                                {line}
                             </span>
                         ))}
                     </h1>
@@ -63,7 +62,7 @@ function LandingPage() {
             </section>
             
             {/*  ---------- ABOUT INFO ----------  */}
-            <Section id="About" tone="light" watermark="ABOUT">
+            <Section id="About" tone="mint" watermark="ABOUT">
                 <div className="program-header">
                     <span className="subtitle">what do we offer?</span>
                     <h2>OUR PROGRAM</h2>
@@ -138,7 +137,7 @@ function LandingPage() {
             </Section>
 
             {/*  ---------- HOW TO VOLUNTEER ----------  */}
-            <Section id="Process" tone="mint" watermark="JOIN">
+            <Section id="Process" tone="light" watermark="JOIN">
                 <div className="process-header">
                     <span className="subtitle">how do i sign up?</span>
                     <h2>THE WHOLE PROCESS</h2>
@@ -149,34 +148,61 @@ function LandingPage() {
             </Section>
 
             {/*  ---------- REGISTER FARM ----------  */}
-            <Section id="Farmers" tone="accent" watermark="PARTNER">
+            <Section id="Farmers" tone="dark" watermark="FARM">
+                <div className="farmer-header">
+                    <span className="subtitle">own a local farm?</span>
+                    <h2>HOST STUDENT VOLUNTEERS</h2>
+                    <p>cultivating stronger harvests together</p>
+                </div>
+
                 <div className="farmer-call">
                     <div className="farmer-call__copy">
-                        <span className="subtitle">own a local farm?</span>
-                        <h2>HOST STUDENT VOLUNTEERS</h2>
+                        <span className="farmer-call__badge">PARTNER PROGRAM</span>
                         <p>
-                            Partner with Save PH to welcome safety-vetted college volunteers for planting and harvest seasons, plus unlock quarterly AI crop insights for your region.
+                            Partner with SavePH to welcome safety-vetted college volunteers for planting and harvest seasons, plus unlock quarterly AI crop insights for your region.
                         </p>
-                    </div>
-
-                    <div className="farmer-call__card">
-                        <span className="bento__label">PARTNER ONBOARDING</span>
-                        <ul className="farmer-call__perks">
-                            <li><strong>Extra Hands</strong> — Scheduled student groups matched to your farm's daily capacity.</li>
-                            <li><strong>Safety-First</strong> — Clear boundaries: zero heavy machinery or chemical handling.</li>
-                            <li><strong>Crop Analytics</strong> — Regional quarterly price and rainfall outlooks.</li>
-                        </ul>
 
                         <Link to="/farmer-signup" className="cta-btn farmer-call__btn">
                             <span className="cta-btn__text">Register Your Farm</span>
                             <ArrowCircleIcon className="cta-btn__icon" />
                         </Link>
                     </div>
+
+                    <div className="farmer-call__card">
+                        <div className="farmer-call__card-head">
+                            <span className="bento__label">PARTNER ONBOARDING</span>
+                            <span className="farmer-call__chip">HOST PERKS</span>
+                        </div>
+
+                        <ul className="farmer-call__perks">
+                            <li className="farmer-call__perk">
+                                <span className="farmer-call__num" aria-hidden="true">1</span>
+                                <div>
+                                    <strong>Extra Hands</strong>
+                                    <span>Scheduled student groups matched to your farm's daily capacity.</span>
+                                </div>
+                            </li>
+                            <li className="farmer-call__perk">
+                                <span className="farmer-call__num" aria-hidden="true">2</span>
+                                <div>
+                                    <strong>Safety-First</strong>
+                                    <span>Clear boundaries: zero heavy machinery or chemical handling.</span>
+                                </div>
+                            </li>
+                            <li className="farmer-call__perk">
+                                <span className="farmer-call__num" aria-hidden="true">3</span>
+                                <div>
+                                    <strong>Crop Analytics</strong>
+                                    <span>Regional quarterly price and rainfall outlooks.</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
                 </div>
             </Section>
 
             {/*  ---------- QUESTIONS ----------  */}
-            <Section id="Questions" tone="light" watermark="ASK">
+            <Section id="Questions" tone="mint" watermark="ASK">
                 <div className="faq-header">
                     <span className="subtitle">you might be wondering...</span>
                     <h2>DIGGING DEEPER IN THE FIELD</h2>

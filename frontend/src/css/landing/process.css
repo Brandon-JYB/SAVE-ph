@@ -1,0 +1,66 @@
+/*  ---------- PROCESS (5 STEPS) ----------  */
+.process-steps-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    max-width: 53.75rem;
+    margin: 0 auto;
+}
+
+.acc--process {
+    border: none;
+    box-shadow:
+        var(--bevel-light-card),
+        var(--bevel-shadow);
+}
+
+.acc--process:hover {
+    box-shadow:
+        var(--bevel-light-card),
+        var(--bevel-shadow);
+}
+
+.acc--process .acc__head {
+    padding: 1rem 1.5rem;
+}
+
+.step-number {
+    font-family: var(--font-title), sans-serif;
+    font-weight: 800;
+    font-size: 1.3rem;
+    color: var(--color-accent-deep);
+}
+
+.step-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    background: var(--color-mint);
+    box-shadow:
+        var(--bevel-light-card),
+        var(--bevel-shadow);
+    color: var(--color-major);
+    transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.step-icon svg {
+    width: 1.5rem;
+    height: 1.5rem;
+}
+
+.acc--process.is-open .step-icon {
+    background: var(--color-accent);
+    box-shadow:
+        var(--bevel-light-accent),
+        var(--bevel-shadow);
+}
+
+.step-title {
+    font-family: var(--font-title), sans-serif;
+    font-weight: 700;
+    font-size: clamp(1.05rem, 2.2vw, 1.4rem);
+    color: var(--color-dark);
+}

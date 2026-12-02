@@ -98,6 +98,7 @@ export default function FeedbackForm() {
                     name="fullName"
                     type="text"
                     autoComplete="name"
+                    placeholder="Maria Santos"
                     value={feedback.fullName}
                     onChange={updateFeedback}
                     aria-invalid={!!errors.fullName}
@@ -110,6 +111,7 @@ export default function FeedbackForm() {
                     name="email"
                     type="email"
                     autoComplete="email"
+                    placeholder="maria.santos@email.com"
                     value={feedback.email}
                     onChange={updateFeedback}
                     aria-invalid={!!errors.email}
@@ -165,6 +167,7 @@ export default function FeedbackForm() {
                     id="fb-comments"
                     name="comments"
                     rows="5"
+                    placeholder="Share what stood out during your farm visit and anything we can improve..."
                     value={feedback.comments}
                     onChange={updateFeedback}
                     aria-invalid={!!errors.comments}

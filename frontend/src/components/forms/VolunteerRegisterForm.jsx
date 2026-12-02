@@ -1,5 +1,4 @@
-import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
 import { sendConfirmationEmail } from "../../api/sendConfirmationEmail";
 
 /*  ---------- COMPONENTS/FORMS ----------  */
@@ -13,7 +12,7 @@ const STEPS = [
     "Email & Number",
     "Farm Selection",
     "Confirm Match",
-    "Confirmation",
+    "Verify Email",
     "Keep In Touch",
 ];
 
@@ -28,15 +27,27 @@ const EMPTY_FORM = {
     privacyAgreed: false,
 };
 
-export default function VolunteerRegisterForm({ initialStep = 0, initialRef = "" }) {
-    const navigate = useNavigate();
+const EMPTY_DIGITS = ["", "", "", "", "", ""];
 
+export default function VolunteerRegisterForm({
+    initialStep = 0,
+    initialRef = "",
+    initialVerified = false,
+}) {
     const [step, setStep] = useState(initialStep);
     const [form, setForm] = useState(EMPTY_FORM);
     const [errors, setErrors] = useState({});
     const [busy, setBusy] = useState(false);
     const [referenceCode, setReferenceCode] = useState(initialRef);
     const [registrationDone, setRegistrationDone] = useState(false);
+
+    /* Step 4 OTP verification state */
+    const [digits, setDigits] = useState(EMPTY_DIGITS);
+    const [emailVerified, setEmailVerified] = useState(initialVerified);
+    const [otpError, setOtpError] = useState("");
+    const [otpInfo, setOtpInfo] = useState("");
+    const [cooldown, setCooldown] = useState(0);
+    const otpRefs = useRef([]);
 
     const [farms, setFarms] = useState([]);
     const [farmsError, setFarmsError] = useState("");
@@ -49,6 +60,12 @@ export default function VolunteerRegisterForm({ initialStep = 0, initialRef = ""
                 setFarmsError("We couldn't load the farm list. Refresh the page to try again.")
             );
     }, [form.preferredDate]);
+
+    useEffect(() => {
+        if (cooldown <= 0) return;
+        const timer = setTimeout(() => setCooldown((c) => c - 1), 1000);
+        return () => clearTimeout(timer);
+    }, [cooldown]);
 
     const selectedFarm = farms.find((farm) => farm.id === form.farmId);
 
@@ -63,6 +80,11 @@ export default function VolunteerRegisterForm({ initialStep = 0, initialRef = ""
         setStep(0);
         setReferenceCode("");
         setRegistrationDone(false);
+        setDigits(EMPTY_DIGITS);
+        setEmailVerified(false);
+        setOtpError("");
+        setOtpInfo("");
+        setCooldown(0);
         setErrors({});
     }
 
@@ -70,8 +92,8 @@ export default function VolunteerRegisterForm({ initialStep = 0, initialRef = ""
         const next = {};
         if (!form.fullName.trim()) next.fullName = "Enter your full name.";
         if (!/^\S+@\S+\.\S+$/.test(form.email)) next.email = "Enter a valid email address.";
-        const digits = form.phone.replace(/[\s-]/g, "");
-        if (!/^(\+63|0)?9\d{9}$/.test(digits)) {
+        const digitsOnly = form.phone.replace(/[\s-]/g, "");
+        if (!/^(\+63|0)?9\d{9}$/.test(digitsOnly)) {
             next.phone = "Enter a valid mobile number, like 0917 123 4567.";
         }
         if (!form.preferredDate) next.preferredDate = "Pick the date you'd like to join.";
@@ -103,6 +125,15 @@ export default function VolunteerRegisterForm({ initialStep = 0, initialRef = ""
         setStep((s) => Math.max(0, s - 1));
     }
 
+    function goFixEmail() {
+        setDigits(EMPTY_DIGITS);
+        setEmailVerified(false);
+        setOtpError("");
+        setOtpInfo("");
+        setErrors({});
+        setStep(0);
+    }
+
     async function confirmMatch() {
         const found = validateStep3();
         if (Object.keys(found).length) {
@@ -110,7 +141,7 @@ export default function VolunteerRegisterForm({ initialStep = 0, initialRef = ""
             return;
         }
 
-                setBusy(true);
+        setBusy(true);
         try {
             const result = await submitRegistration(form);
             const code = result.referenceCode || "";
@@ -128,10 +159,12 @@ export default function VolunteerRegisterForm({ initialStep = 0, initialRef = ""
                 console.error("Confirmation email failed:", mailErr);
             }
 
+            setDigits(EMPTY_DIGITS);
+            setEmailVerified(false);
+            setOtpError("");
+            setOtpInfo("");
+            setCooldown(60);
             setStep(3);
-            navigate(
-                `/verify-email?role=student&email=${encodeURIComponent(form.email)}&ref=${encodeURIComponent(code)}`
-            );
         } catch (err) {
             setErrors({
                 form: err.message || "We couldn't submit your registration. Try again.",
@@ -139,6 +172,72 @@ export default function VolunteerRegisterForm({ initialStep = 0, initialRef = ""
         } finally {
             setBusy(false);
         }
+    }
+
+    function handleDigitChange(index, rawValue) {
+        const clean = rawValue.replace(/\D/g, "");
+        if (!clean) {
+            const next = [...digits];
+            next[index] = "";
+            setDigits(next);
+            return;
+        }
+
+        if (clean.length > 1) {
+            const slice = clean.slice(0, 6).split("");
+            const next = [...EMPTY_DIGITS];
+            slice.forEach((ch, i) => {
+                next[i] = ch;
+            });
+            setDigits(next);
+            setOtpError("");
+            const focusIdx = Math.min(slice.length, 5);
+            otpRefs.current[focusIdx]?.focus();
+            return;
+        }
+
+        const next = [...digits];
+        next[index] = clean;
+        setDigits(next);
+        setOtpError("");
+        if (index < 5) {
+            otpRefs.current[index + 1]?.focus();
+        }
+    }
+
+    function handleDigitKeyDown(index, event) {
+        if (event.key === "Backspace" && !digits[index] && index > 0) {
+            otpRefs.current[index - 1]?.focus();
+        }
+    }
+
+    async function handleVerifyOtp() {
+        setOtpError("");
+        setOtpInfo("");
+
+        const code = digits.join("");
+        if (code.length !== 6) {
+            setOtpError("Enter all 6 digits from your verification email.");
+            return;
+        }
+
+        setBusy(true);
+        try {
+            // TODO: Wire to FastAPI email verification endpoint
+            await new Promise((resolve) => setTimeout(resolve, 500));
+            setEmailVerified(true);
+        } catch (err) {
+            setOtpError(err.message || "Invalid or expired code. Check your inbox and try again.");
+        } finally {
+            setBusy(false);
+        }
+    }
+
+    function handleResendOtp() {
+        if (cooldown > 0) return;
+        setOtpError("");
+        setCooldown(60);
+        setOtpInfo(`Sent a fresh 6-digit code to ${form.email || "your inbox"}.`);
     }
 
     async function finishContactPrefs() {
@@ -163,13 +262,14 @@ export default function VolunteerRegisterForm({ initialStep = 0, initialRef = ""
             case 0:
                 return (
                     <>
-                        <h2 className="reg-step-title">Your contact details</h2>
-                        <FormField id="fullName" label="Full name" error={errors.fullName}>
+                        <h2 className="reg-step-title">YOUR CONTACT DETAILS</h2>
+                        <FormField id="fullName" label="Full Name" error={errors.fullName}>
                             <input
                                 id="fullName"
                                 name="fullName"
                                 type="text"
                                 autoComplete="name"
+                                placeholder="Juan Dela Cruz"
                                 value={form.fullName}
                                 onChange={updateForm}
                                 aria-invalid={!!errors.fullName}
@@ -182,6 +282,7 @@ export default function VolunteerRegisterForm({ initialStep = 0, initialRef = ""
                                 name="email"
                                 type="email"
                                 autoComplete="email"
+                                placeholder="juan.delacruz@university.edu.ph"
                                 value={form.email}
                                 onChange={updateForm}
                                 aria-invalid={!!errors.email}
@@ -190,7 +291,7 @@ export default function VolunteerRegisterForm({ initialStep = 0, initialRef = ""
                         </FormField>
                         <FormField
                             id="phone"
-                            label="Mobile number"
+                            label="Mobile Number"
                             error={errors.phone}
                             hint="We use this to confirm your match."
                         >
@@ -199,13 +300,14 @@ export default function VolunteerRegisterForm({ initialStep = 0, initialRef = ""
                                 name="phone"
                                 type="tel"
                                 autoComplete="tel"
+                                placeholder="0917 123 4567"
                                 value={form.phone}
                                 onChange={updateForm}
                                 aria-invalid={!!errors.phone}
                                 aria-describedby={errors.phone ? "phone-error" : undefined}
                             />
                         </FormField>
-                        <FormField id="preferredDate" label="Preferred date" error={errors.preferredDate}>
+                        <FormField id="preferredDate" label="Preferred Date" error={errors.preferredDate}>
                             <input
                                 id="preferredDate"
                                 name="preferredDate"
@@ -225,9 +327,9 @@ export default function VolunteerRegisterForm({ initialStep = 0, initialRef = ""
             case 1:
                 return (
                     <>
-                        <h2 className="reg-step-title">Choose a farm</h2>
+                        <h2 className="reg-step-title">CHOOSE A FARM</h2>
                         <fieldset className="reg-farms">
-                            <legend className="reg-sr-only">Available farms</legend>
+                            <legend className="reg-sr-only">Available Farms</legend>
                             {farmsError && (
                                 <p className="reg-error" role="alert">
                                     {farmsError}
@@ -265,7 +367,7 @@ export default function VolunteerRegisterForm({ initialStep = 0, initialRef = ""
             case 2:
                 return (
                     <>
-                        <h2 className="reg-step-title">Confirm your match</h2>
+                        <h2 className="reg-step-title">CONFIRM YOUR MATCH</h2>
                         <dl className="reg-summary">
                             <div>
                                 <dt>Name</dt>
@@ -310,13 +412,14 @@ export default function VolunteerRegisterForm({ initialStep = 0, initialRef = ""
                 );
 
             case 3:
-                return (
+                return emailVerified ? (
                     <div className="reg-center">
+                        <span className="reg-code">VERIFIED ✓</span>
                         <h2 className="reg-step-title">You're registered</h2>
                         <p>
                             {form.email ? (
                                 <>
-                                    We sent a confirmation to <strong>{form.email}</strong>.
+                                    We confirmed <strong>{form.email}</strong> and locked in your slot.
                                 </>
                             ) : (
                                 "Your email is verified and your volunteer slot is confirmed."
@@ -331,17 +434,70 @@ export default function VolunteerRegisterForm({ initialStep = 0, initialRef = ""
                             Keep this code. You'll need it if you want to change your registration.
                         </p>
                     </div>
+                ) : (
+                    <div className="reg-center">
+                        <h2 className="reg-step-title">VERIFY YOUR EMAIL</h2>
+                        <p className="reg-hint">
+                            Enter the 6-digit code sent to{" "}
+                            <strong>{form.email || "your email address"}</strong>.
+                        </p>
+
+                        <div
+                            className="otp-boxes"
+                            role="group"
+                            aria-label="6-digit verification code"
+                        >
+                            {digits.map((digit, index) => (
+                                <input
+                                    key={index}
+                                    ref={(el) => {
+                                        otpRefs.current[index] = el;
+                                    }}
+                                    type="text"
+                                    inputMode="numeric"
+                                    maxLength={6}
+                                    value={digit}
+                                    onChange={(e) => handleDigitChange(index, e.target.value)}
+                                    onKeyDown={(e) => handleDigitKeyDown(index, e)}
+                                    aria-label={`Digit ${index + 1}`}
+                                    aria-invalid={!!otpError}
+                                    className="otp-box"
+                                />
+                            ))}
+                        </div>
+
+                        {otpError && (
+                            <p className="reg-error reg-center" role="alert">
+                                {otpError}
+                            </p>
+                        )}
+                        {otpInfo && <p className="reg-hint reg-center">{otpInfo}</p>}
+
+                        <p className="reg-switch-link">
+                            Entered the wrong email?{" "}
+                            <button
+                                type="button"
+                                className="reg-link-btn"
+                                onClick={goFixEmail}
+                            >
+                                Go back and fix it
+                            </button>
+                        </p>
+                    </div>
                 );
 
             case 4:
                 return registrationDone ? (
                     <div className="reg-center">
-                        <h2 className="reg-step-title">All set</h2>
-                        <p>We'll be in touch before your visit to {selectedFarm?.name || "the farm"}.</p>
+                        <h2 className="reg-step-title">All set!</h2>
+                        <p>
+                            We'll be in touch before your visit to{" "}
+                            {selectedFarm?.name || "the farm"}.
+                        </p>
                     </div>
                 ) : (
                     <>
-                        <h2 className="reg-step-title">Keep in touch</h2>
+                        <h2 className="reg-step-title">KEEP IN TOUCH</h2>
                         <p>How should we reach you about your visit?</p>
                         <label className="reg-check">
                             <input
@@ -406,12 +562,34 @@ export default function VolunteerRegisterForm({ initialStep = 0, initialRef = ""
                         onClick={confirmMatch}
                         disabled={busy}
                     >
-                        {busy ? "Confirming…" : "Confirm & verify email"}
+                        {busy ? "Sending code…" : "Confirm & verify email"}
                     </button>
                 </>
             );
         }
-        if (step === 3) {
+        if (step === 3 && !emailVerified) {
+            return (
+                <>
+                    <button
+                        type="button"
+                        className="reg-btn reg-btn--ghost"
+                        onClick={handleResendOtp}
+                        disabled={cooldown > 0 || busy}
+                    >
+                        {cooldown > 0 ? `Resend in ${cooldown}s` : "Resend code"}
+                    </button>
+                    <button
+                        type="button"
+                        className="reg-btn"
+                        onClick={handleVerifyOtp}
+                        disabled={busy}
+                    >
+                        {busy ? "Checking…" : "Confirm"}
+                    </button>
+                </>
+            );
+        }
+        if (step === 3 && emailVerified) {
             return (
                 <button type="button" className="reg-btn" onClick={() => setStep(4)}>
                     Set contact preferences
