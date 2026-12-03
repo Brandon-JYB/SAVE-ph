@@ -19,17 +19,60 @@ import ArrowCircleIcon from "../svg/ArrowCircleIcon";
 
 const HERO_TITLE_LINES = ["SUPPORTING AGRICULTURE", "VOLUNTEER ENGAGEMENT"];
 
-const PROGRAM_STATS = [
-    { value: "4", label: "program pillars" },
-    { value: "5", label: "steps to sign up" },
-    { value: "AI", label: "crop predictions for farmers" },
+const ABOUT_METRICS = [
+    { value: "2-Way", label: "Student & Farm Portal" },
+    { value: "5-Pt", label: "Safety-Vetted Farms" },
+    { value: "AI", label: "Crop & Rainfall Insights" },
 ];
 
-const PROGRAM_PILLARS = [
-    "Volunteer Mobilization",
-    "Agricultural Immersion",
-    "AI Predictive Analytics",
-    "Crop Optimization",
+const ECOSYSTEM_TRACKS = [
+    {
+        audience: "FOR STUDENTS",
+        title: "Hands-On Field Immersion",
+        desc: "Browse safety-reviewed farms by crop and province, view live daily capacity slots, and join supervised planting or harvest shifts.",
+        points: [
+            "Filter farms by crop focus & live slot counts",
+            "On-site orientation & zero heavy machinery",
+            "Verified volunteer match & reference code",
+        ],
+        ctaLabel: "Join as a Volunteer",
+        to: "/contact",
+    },
+    {
+        audience: "FOR FARMERS",
+        title: "Extra Hands & Crop Analytics",
+        desc: "Onboard your farm with custom daily student limits and emergency contacts, then unlock regional quarterly yield and rainfall outlooks.",
+        points: [
+            "Set your own max students per day",
+            "5-standard SavePH safety review before hosting",
+            "Quarterly AI crop & weather predictions",
+        ],
+        ctaLabel: "Register Your Farm",
+        to: "/farmer-signup",
+    },
+];
+
+const CORE_PILLARS = [
+    {
+        num: "01",
+        title: "Volunteer Mobilization",
+        desc: "Connecting college students across schools with local agricultural communities.",
+    },
+    {
+        num: "02",
+        title: "Safety-First Vetting",
+        desc: "Coordinator-verified hydration, shade, first aid, and tool briefings on every site.",
+    },
+    {
+        num: "03",
+        title: "AI Predictive Analytics",
+        desc: "Data-backed regional yield and rainfall forecasts to guide planting decisions.",
+    },
+    {
+        num: "04",
+        title: "Crop Optimization",
+        desc: "Pairing youth labor during peak seasons with smarter long-term farm planning.",
+    },
 ];
 
 function LandingPage() {
@@ -64,64 +107,83 @@ function LandingPage() {
             {/*  ---------- ABOUT INFO ----------  */}
             <Section id="About" tone="mint" watermark="ABOUT">
                 <div className="program-header">
-                    <span className="subtitle">what do we offer?</span>
+                    <span className="subtitle">youth action meets smart farming</span>
                     <h2>OUR PROGRAM</h2>
-                    <p>in pursuing the future’s preservation</p>
+                    <p>sustaining Philippine agriculture from the ground up</p>
                 </div>
 
-                <div className="bento">
-                    <article className="bento__card bento__card--statement">
-                        <span className="bento__label">THE PROGRAM</span>
-                        <span className="bento__quote" aria-hidden="true">“</span>
-                        <h3 className="bento__heading">
-                            EMPOWERING LOCAL FARMS
-                            <span>THROUGH YOUTH ACTION.</span>
-                        </h3>
-                        <p className="bento__text">
-                            Through hands-on volunteer experience, participants gain a deeper understanding of sustainable farming practices and develop a fresh perspective on the daily lives and challenges of Filipino farmers. Join us in recognizing and supporting the vital role they play in the country’s food security and agricultural development.
-                        </p>
-                        <div className="bento__foot">
-                            <span>SAVE PHILIPPINES · VOLUNTEER PROGRAM</span>
+                <div className="about-layout">
+                    {/* Tier 1: Asymmetric Editorial Split + Layered Collage */}
+                    <div className="about-hero">
+                        <article className="about-hero__card">
+                            <div className="about-hero__top">
+                                <span className="bento__label">THE MISSION</span>
+                                <h3 className="about-hero__heading">
+                                    BRIDGING COLLEGE YOUTH WITH VETTED LOCAL FARMS.
+                                </h3>
+                                <p className="about-hero__text">
+                                    SavePH connects college students with safety-reviewed Philippine farms for hands-on planting and harvest days—giving youth real field immersion while equipping local farmers with scheduled volunteer support and AI-driven regional crop outlooks.
+                                </p>
+                            </div>
+
+                            <dl className="about-hero__metrics">
+                                {ABOUT_METRICS.map((metric) => (
+                                    <div className="about-hero__metric" key={metric.label}>
+                                        <dd>{metric.value}</dd>
+                                        <dt>{metric.label}</dt>
+                                    </div>
+                                ))}
+                            </dl>
+                        </article>
+
+                        <div className="about-collage">
+                            <figure className="about-collage__main">
+                                <img
+                                    src={aboutImg3}
+                                    alt="A smiling farmer holding freshly harvested rice"
+                                />
+                                <figcaption className="bento__chip">VETTED FARMS</figcaption>
+                            </figure>
+
+                            <figure className="about-collage__inset">
+                                <img
+                                    src={aboutImg2}
+                                    alt="A volunteer planting a seedling in sunlit soil"
+                                />
+                                <figcaption className="bento__chip">HANDS-ON</figcaption>
+                            </figure>
                         </div>
-                    </article>
-
-                    <aside className="bento__card bento__card--stats">
-                        <span className="bento__label">AT A GLANCE</span>
-                        <dl className="bento__stats">
-                            {PROGRAM_STATS.map((stat) => (
-                                <div className="bento__stat" key={stat.label}>
-                                    <dt>{stat.label}</dt>
-                                    <dd>{stat.value}</dd>
-                                </div>
-                            ))}
-                        </dl>
-                    </aside>
-
-                    <div className="bento__card bento__card--pillars">
-                        <span className="bento__label">PROGRAM PILLARS</span>
-                        <ul className="bento__pills">
-                            {PROGRAM_PILLARS.map((pillar) => (
-                                <li key={pillar}>{pillar}</li>
-                            ))}
-                        </ul>
                     </div>
 
-                    <figure className="bento__card bento__photo">
-                        <img src={aboutImg3} alt="A smiling farmer holding freshly harvested rice" />
-                        <figcaption className="bento__chip">ON THE FIELD</figcaption>
-                    </figure>
+                    {/* Tier 2: Two-Sided Platform Tracks */}
+                    <div className="about-tracks">
+                        {ECOSYSTEM_TRACKS.map((track) => (
+                            <article className="about-track" key={track.audience}>
+                                <div className="about-track__head">
+                                    <span className="about-track__badge">{track.audience}</span>
+                                    <h3 className="about-track__title">{track.title}</h3>
+                                    <p className="about-track__desc">{track.desc}</p>
+                                </div>
 
-                    <article className="bento__card bento__card--about">
-                        <span className="bento__label">ABOUT SAVE</span>
-                        <p className="bento__lead">
-                            SAVE is a program dedicated to promoting the agricultural industry in the Philippines by engaging college students from different schools in volunteer activities on local farms. Bridging the gap to cultivate a new generation of agricultural advocates who drive innovation and sustainable food security.
-                        </p>
-                    </article>
+                                <ul className="about-track__list">
+                                    {track.points.map((point) => (
+                                        <li key={point}>{point}</li>
+                                    ))}
+                                </ul>
+                            </article>
+                        ))}
+                    </div>
 
-                    <figure className="bento__card bento__photo">
-                        <img src={aboutImg2} alt="A volunteer planting a seedling in sunlit soil" />
-                        <figcaption className="bento__chip">HANDS-ON</figcaption>
-                    </figure>
+                    {/* Tier 3: 4 Core Pillars */}
+                    <div className="about-pillars">
+                        {CORE_PILLARS.map((pillar) => (
+                            <div className="about-pillar" key={pillar.num}>
+                                <span className="about-pillar__num">{pillar.num}</span>
+                                <h4 className="about-pillar__title">{pillar.title}</h4>
+                                <p className="about-pillar__desc">{pillar.desc}</p>
+                            </div>
+                        ))}
+                    </div>
                 </div>
             </Section>
 

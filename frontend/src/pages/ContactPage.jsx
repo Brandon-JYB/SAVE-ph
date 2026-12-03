@@ -81,7 +81,7 @@ export default function ContactPage() {
     const current = MODES.find((m) => m.id === mode);
 
     return (
-        <Section id="Contact" tone="dark" watermark="JOIN">
+        <Section id="Contact" tone="dark">
             <div className="reg">
                 <header className="reg-header">
                     <p className="reg-eyebrow">{current.eyebrow}</p>

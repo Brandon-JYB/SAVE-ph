@@ -74,6 +74,4 @@
     /*  ---------- SEMANTICS ----------  */
     --content-width: 68.75rem;
     --side-padding: clamp(1.25rem, 5%, 5rem);
-
-    
 }

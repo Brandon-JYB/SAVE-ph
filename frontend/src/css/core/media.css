@@ -79,6 +79,18 @@
         flex-direction: column;
         align-items: flex-start;
     }
+
+    .about-hero {
+        grid-template-columns: 1fr;
+    }
+
+    .about-collage {
+        min-height: 20rem;
+    }
+
+    .about-pillars {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 
 
@@ -330,6 +342,30 @@
     .reg-actions--between {
         flex-direction: column-reverse;
         align-items: stretch;
+    }
+
+    .reg-farm__body {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+    }
+
+    .reg-farm__media {
+        height: 8.5rem;
+    }
+
+    .about-hero__metrics {
+        grid-template-columns: 1fr;
+        gap: 0.85rem;
+    }
+
+    .about-tracks,
+    .about-pillars {
+        grid-template-columns: 1fr;
+    }
+
+    .about-collage__inset {
+        width: 44%;
+        max-width: 10rem;
     }
 }
 

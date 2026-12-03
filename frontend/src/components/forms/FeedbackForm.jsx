@@ -91,8 +91,8 @@ export default function FeedbackForm() {
 
     return (
         <form onSubmit={handleSubmit} noValidate>
-            <h2 className="reg-step-title">How did it go?</h2>
-            <FormField id="fb-fullName" label="Full name" error={errors.fullName}>
+            <h2 className="reg-step-title">So, how did it go?</h2>
+            <FormField id="fb-fullName" label="Full Name" error={errors.fullName}>
                 <input
                     id="fb-fullName"
                     name="fullName"
@@ -105,7 +105,7 @@ export default function FeedbackForm() {
                     aria-describedby={errors.fullName ? "fb-fullName-error" : undefined}
                 />
             </FormField>
-            <FormField id="fb-email" label="Email you registered with" error={errors.email}>
+            <FormField id="fb-email" label="Your registered email for volunteering" error={errors.email}>
                 <input
                     id="fb-email"
                     name="email"
@@ -118,7 +118,7 @@ export default function FeedbackForm() {
                     aria-describedby={errors.email ? "fb-email-error" : undefined}
                 />
             </FormField>
-            <FormField id="fb-farmId" label="Farm you volunteered at" error={errors.farmId}>
+            <FormField id="fb-farmId" label="The Farm you volunteered to help" error={errors.farmId}>
                 <select
                     id="fb-farmId"
                     name="farmId"
@@ -137,7 +137,7 @@ export default function FeedbackForm() {
             </FormField>
 
             <fieldset className="reg-rating">
-                <legend>Overall experience</legend>
+                <legend>Overall Experience</legend>
                 {[1, 2, 3, 4, 5].map((n) => (
                     <label key={n}>
                         <input

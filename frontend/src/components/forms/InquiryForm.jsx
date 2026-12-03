@@ -91,7 +91,7 @@ export default function InquiryForm() {
     return (
         <form onSubmit={handleSubmit} noValidate>
             <h2 className="reg-step-title">What would you like to know?</h2>
-            <FormField id="inq-fullName" label="Your name" error={errors.fullName}>
+            <FormField id="inq-fullName" label="Full Name" error={errors.fullName}>
                 <input
                     id="inq-fullName"
                     name="fullName"
@@ -131,7 +131,7 @@ export default function InquiryForm() {
                     ))}
                 </select>
             </FormField>
-            <FormField id="inq-message" label="Your question" error={errors.message}>
+            <FormField id="inq-message" label="What's your question?" error={errors.message}>
                 <textarea
                     id="inq-message"
                     name="message"

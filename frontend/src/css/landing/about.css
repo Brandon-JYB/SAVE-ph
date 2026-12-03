@@ -1,189 +1,103 @@
-/*  ---------- ABOUT / OUR PROGRAM (bento grid) ----------  */
-.bento {
+/*  ---------- ABOUT / OUR PROGRAM (3-tier layout) ----------  */
+.about-layout {
     display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
     gap: 1.25rem;
+    width: 100%;
+    max-width: var(--content-width);
+    margin: 0 auto;
 }
 
-.bento__card {
-    position: relative;
+/* Tier 1: Mission Card + Layered Collage */
+.about-hero {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 1.25rem;
+    align-items: stretch;
+}
+
+.about-hero__card {
     display: flex;
     flex-direction: column;
-    box-sizing: border-box;
-    padding: clamp(1.25rem, 2.4%, 2rem);
-    background: var(--color-light);
-    border: none;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: clamp(1.5rem, 3%, 2.25rem);
+    background: var(--color-major);
+    color: var(--color-light);
     border-radius: 24px;
     box-shadow:
-        var(--bevel-light-card),
-        var(--bevel-shadow);
-    color: var(--color-dark);
-    overflow: hidden;
-}
-
-.bento__card:hover {
-    box-shadow:
-        var(--bevel-light-card),
-        var(--bevel-shadow);
-}
-
-.bento__card--statement { grid-column: span 7; grid-row: span 2; }
-.bento__card--stats     { grid-column: span 5; }
-.bento__card--pillars   { grid-column: span 5; }
-.bento__photo           { grid-column: span 4; }
-.bento__card--about     { grid-column: span 4; }
-
-.bento__label {
-    align-self: flex-end;
-    font-family: var(--font-detail), monospace;
-    font-size: 0.7rem;
-    letter-spacing: 0.14em;
-    color: var(--color-muted);
-}
-
-.bento__quote {
-    display: block;
-    margin-top: 0.5rem;
-    font-family: var(--font-title), sans-serif;
-    font-weight: 700;
-    font-size: clamp(3.5rem, 6vw, 5.5rem);
-    line-height: 0.8;
-    color: var(--color-accent);
-}
-
-.bento__heading {
-    margin: 0.5rem 0 1.25rem;
-    font-family: var(--font-title), sans-serif;
-    font-weight: 700;
-    font-size: clamp(1.4rem, 2.8vw, 2.1rem);
-    line-height: 1.2;
-    color: var(--color-dark);
-}
-
-.bento__heading span {
-    display: block;
-    color: var(--color-accent);
-}
-
-.bento__text {
-    margin: 0 0 2rem;
-    font-family: var(--font-normal), sans-serif;
-    font-size: clamp(1rem, 1.5vw, 1.2rem);
-    line-height: 1.55;
-    color: var(--color-gray);
-}
-
-.bento__foot {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 0.5rem 1rem;
-    margin-top: auto;
-    padding-top: 1rem;
-    border-top: 1px solid var(--color-tagline-opacity);
-    font-family: var(--font-detail), monospace;
-    font-size: 0.75rem;
-    letter-spacing: 0.08em;
-    color: var(--color-muted);
-}
-
-.bento__card--stats {
-    background: var(--color-major);
-    border: none;
-    box-shadow:
-        var(--bevel-light-dark),
-        var(--bevel-shadow);
-    color: var(--color-light);
-}
-
-.bento__card--stats:hover {
-    box-shadow:
         var(--bevel-light-dark),
         var(--bevel-shadow);
 }
 
-.bento__card--stats .bento__label {
+.about-hero__card .bento__label {
+    display: block;
+    align-self: flex-start;
+    margin-bottom: 0.75rem;
     color: var(--color-minor);
 }
 
-.bento__stats {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    justify-content: space-around;
-    margin: 0.5rem 0 0;
+.about-hero__heading {
+    margin: 0 0 1rem;
+    font-family: var(--font-title), sans-serif;
+    font-weight: 700;
+    font-size: clamp(1.45rem, 2.5vw, 2.1rem);
+    line-height: 1.18;
+    color: var(--color-light);
 }
 
-.bento__stat {
-    display: flex;
-    flex-direction: row-reverse;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: 0.9rem 0;
-    border-bottom: 1px solid var(--color-rule);
-}
-
-.bento__stat:last-child {
-    border-bottom: 0;
-}
-
-.bento__stat dd {
+.about-hero__text {
     margin: 0;
+    font-family: var(--font-normal), sans-serif;
+    font-size: clamp(0.98rem, 1.3vw, 1.1rem);
+    line-height: 1.6;
+    color: var(--color-mint);
+}
+
+.about-hero__metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 0;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--color-rule);
+}
+
+.about-hero__metric dd {
+    margin: 0 0 0.25rem;
     font-family: var(--font-section), sans-serif;
     font-weight: 700;
-    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    font-size: clamp(1.35rem, 2.2vw, 1.85rem);
     line-height: 1;
     color: var(--color-accent);
 }
 
-.bento__stat dt {
-    max-width: 12rem;
+.about-hero__metric dt {
+    margin: 0;
     font-family: var(--font-detail), monospace;
-    font-size: 0.75rem;
-    letter-spacing: 0.1em;
-    text-align: right;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    line-height: 1.35;
     text-transform: uppercase;
     color: var(--color-mint);
 }
 
-.bento__pills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.625rem;
-    margin: 1rem 0 0;
-    padding: 0;
-    list-style: none;
+/* Layered Photo Collage */
+.about-collage {
+    position: relative;
+    min-height: 22rem;
 }
 
-.bento__pills li {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.6rem 1rem;
-    border: 1.5px solid var(--color-major);
-    border-radius: 999px;
-    font-family: var(--font-title), sans-serif;
-    font-weight: 600;
-    font-size: 0.95rem;
-    color: var(--color-major);
-}
-
-.bento__pills li::before {
-    content: "";
-    width: 0.5rem;
-    height: 0.5rem;
-    border-radius: 50%;
-    background: var(--color-accent);
-}
-
-.bento__photo {
-    min-height: 16.25rem;
+.about-collage__main {
+    position: relative;
+    width: 100%;
+    height: 100%;
     margin: 0;
-    padding: 0;
+    border-radius: 24px;
+    overflow: hidden;
 }
 
-.bento__photo::after {
+.about-collage__main::after,
+.about-collage__inset::after {
     content: "";
     position: absolute;
     inset: 0;
@@ -194,40 +108,158 @@
     pointer-events: none;
 }
 
-.bento__photo img {
-    position: absolute;
-    inset: 0;
+.about-collage__main img,
+.about-collage__inset img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    display: block;
     transition: transform 0.5s ease;
 }
 
-.bento__photo:hover img {
+.about-collage__main:hover img,
+.about-collage__inset:hover img {
     transform: scale(1.05);
 }
 
-.bento__chip {
-    position: absolute;
+.about-collage__main .bento__chip {
+    top: 1rem;
     left: 1rem;
-    bottom: 1rem;
-    z-index: 1;
-    padding: 0.4rem 0.8rem;
-    border-radius: 8px;
-    background: var(--overlay-hero-strong);
-    box-shadow:
-        var(--bevel-light-dark),
-        var(--bevel-shadow);
-    font-family: var(--font-detail), monospace;
-    font-size: 0.75rem;
-    letter-spacing: 0.12em;
-    color: var(--color-light);
+    bottom: auto;
 }
 
-.bento__lead {
-    margin: 0.75rem 0 0;
+.about-collage__inset {
+    position: absolute;
+    right: 1rem;
+    bottom: 1rem;
+    width: 46%;
+    max-width: 13rem;
+    aspect-ratio: 4 / 3;
+    margin: 0;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 4px solid var(--color-mint);
+    box-shadow: var(--elevation-pill);
+}
+
+/* Tier 2: Two-Sided Platform Tracks */
+.about-tracks {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+}
+
+.about-track {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.25rem;
+    padding: clamp(1.35rem, 2.5%, 2rem);
+    background: var(--color-light);
+    border-radius: 24px;
+    box-shadow:
+        var(--bevel-light-card),
+        var(--bevel-shadow);
+    color: var(--color-dark);
+}
+
+.about-track__badge {
+    display: inline-block;
+    padding: 0.3rem 0.75rem;
+    margin-bottom: 0.75rem;
+    border-radius: 999px;
+    background: var(--color-mint);
+    font-family: var(--font-detail), monospace;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--color-deep);
+}
+
+.about-track__title {
+    margin: 0 0 0.5rem;
+    font-family: var(--font-title), sans-serif;
+    font-weight: 700;
+    font-size: clamp(1.2rem, 1.8vw, 1.45rem);
+    color: var(--color-deep);
+}
+
+.about-track__desc {
+    margin: 0;
     font-family: var(--font-normal), sans-serif;
-    font-size: 1.05rem;
+    font-size: 0.98rem;
     line-height: 1.55;
+    color: var(--color-gray);
+}
+
+.about-track__list {
+    display: grid;
+    gap: 0.55rem;
+    margin: 0;
+    padding: 1rem 0 0;
+    list-style: none;
+    border-top: 1px solid var(--color-tagline-opacity);
+}
+
+.about-track__list li {
+    position: relative;
+    padding-left: 1.35rem;
+    font-family: var(--font-normal), sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--color-deep);
+}
+
+.about-track__list li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    font-weight: 700;
+    color: var(--color-minor);
+}
+
+.about-track__btn {
+    align-self: flex-start;
+}
+
+/* Tier 3: 4 Core Pillars */
+.about-pillars {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem;
+}
+
+.about-pillar {
+    padding: 1.35rem 1.4rem;
+    background: var(--color-cream);
+    border-radius: 20px;
+    box-shadow:
+        var(--bevel-light-card),
+        var(--bevel-shadow);
+}
+
+.about-pillar__num {
+    display: inline-block;
+    margin-bottom: 0.45rem;
+    font-family: var(--font-detail), monospace;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--color-minor);
+}
+
+.about-pillar__title {
+    margin: 0 0 0.4rem;
+    font-family: var(--font-title), sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--color-deep);
+}
+
+.about-pillar__desc {
+    margin: 0;
+    font-family: var(--font-normal), sans-serif;
+    font-size: 0.9rem;
+    line-height: 1.5;
     color: var(--color-gray);
 }

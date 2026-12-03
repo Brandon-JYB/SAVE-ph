@@ -8,6 +8,12 @@ import PrivacyNotice from "./PrivacyNotice";
 /*  ---------- API ----------  */
 import { getFarms, submitRegistration, saveContactPreferences } from "../../api/Client";
 
+/*  ---------- ASSETS ----------  */
+import coconutFarmImg from "../../images/farm-coconut.jpg";
+import riceFarmImg from "../../images/farm-rice.jpg";
+import vegetableFarmImg from "../../images/farm-vegetable.jpg";
+import defaultFarmImg from "../../images/body-bg.jpg";
+
 const STEPS = [
     "Email & Number",
     "Farm Selection",
@@ -28,6 +34,15 @@ const EMPTY_FORM = {
 };
 
 const EMPTY_DIGITS = ["", "", "", "", "", ""];
+
+function resolveFarmImage(farm) {
+    if (farm.image) return farm.image;
+    const label = `${farm.name} ${farm.focus}`.toLowerCase();
+    if (label.includes("coconut")) return coconutFarmImg;
+    if (label.includes("rice")) return riceFarmImg;
+    if (label.includes("vegetable")) return vegetableFarmImg;
+    return defaultFarmImg;
+}
 
 export default function VolunteerRegisterForm({
     initialStep = 0,
@@ -262,7 +277,7 @@ export default function VolunteerRegisterForm({
             case 0:
                 return (
                     <>
-                        <h2 className="reg-step-title">YOUR CONTACT DETAILS</h2>
+                        <h2 className="reg-step-title">YOUR DETAILS GO HERE</h2>
                         <FormField id="fullName" label="Full Name" error={errors.fullName}>
                             <input
                                 id="fullName"
@@ -276,7 +291,12 @@ export default function VolunteerRegisterForm({
                                 aria-describedby={errors.fullName ? "fullName-error" : undefined}
                             />
                         </FormField>
-                        <FormField id="email" label="Email" error={errors.email}>
+                        <FormField
+                            id="email"
+                            label="Email"
+                            error={errors.email}
+                            hint="We use this to confirm your match."
+                        >
                             <input
                                 id="email"
                                 name="email"
@@ -293,7 +313,6 @@ export default function VolunteerRegisterForm({
                             id="phone"
                             label="Mobile Number"
                             error={errors.phone}
-                            hint="We use this to confirm your match."
                         >
                             <input
                                 id="phone"
@@ -345,12 +364,21 @@ export default function VolunteerRegisterForm({
                                         onChange={updateForm}
                                     />
                                     <span className="reg-farm__body">
-                                        <span className="reg-farm__name">{farm.name}</span>
-                                        <span className="reg-farm__meta">
-                                            {farm.location} · {farm.focus}
+                                        <span className="reg-farm__media">
+                                            <img
+                                                src={resolveFarmImage(farm)}
+                                                alt=""
+                                                loading="lazy"
+                                            />
                                         </span>
-                                        <span className="reg-farm__slots">
-                                            {farm.slots} spots left
+                                        <span className="reg-farm__info">
+                                            <span className="reg-farm__name">{farm.name}</span>
+                                            <span className="reg-farm__meta">
+                                                {farm.location} · {farm.focus}
+                                            </span>
+                                            <span className="reg-farm__slots">
+                                                {farm.slots} spots left
+                                            </span>
                                         </span>
                                     </span>
                                 </label>

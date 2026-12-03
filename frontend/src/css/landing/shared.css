@@ -239,3 +239,29 @@
     line-height: 1.6;
     color: var(--color-gray);
 }
+
+/*  ---------- SHARED TAGS & CHIPS ----------  */
+.bento__label {
+    align-self: flex-end;
+    font-family: var(--font-detail), monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    color: var(--color-muted);
+}
+
+.bento__chip {
+    position: absolute;
+    left: 1rem;
+    bottom: 1rem;
+    z-index: 1;
+    padding: 0.4rem 0.8rem;
+    border-radius: 8px;
+    background: var(--overlay-hero-strong);
+    box-shadow:
+        var(--bevel-light-dark),
+        var(--bevel-shadow);
+    font-family: var(--font-detail), monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    color: var(--color-light);
+}

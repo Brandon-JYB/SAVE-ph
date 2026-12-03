@@ -233,7 +233,7 @@
 
 .reg-step-title {
     margin: 0 0 1rem;
-    font-family: var(--font-title), sans-serif;
+    font-family: var(--font-section), sans-serif;
     font-weight: 700;
     text-align: center;
     color: var(--color-deep);
@@ -385,12 +385,35 @@
 
 .reg-farm__body {
     display: grid;
-    gap: 0.15rem;
-    padding: 1rem 1.1rem;
+    grid-template-columns: 6.5rem 1fr;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem 1rem;
     background: var(--color-light);
     border: 2px solid var(--color-rule);
     border-radius: 14px;
     transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.reg-farm__media {
+    width: 100%;
+    height: 5.25rem;
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--color-mint);
+}
+
+.reg-farm__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.reg-farm__info {
+    display: grid;
+    gap: 0.15rem;
+    min-width: 0;
 }
 
 .reg-farm input:checked + .reg-farm__body {
