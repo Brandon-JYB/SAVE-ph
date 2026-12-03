@@ -4,9 +4,9 @@ import { useSearchParams } from "react-router-dom";
 /*  ---------- COMPONENTS/LAYOUT ----------  */
 import Section from "../components/layout/Section";
 
-/*  ---------- COMPONENTS/PREDICTIONS ----------  */
-import PriceChart from "../components/predictions/PriceChart";
-import RainChart from "../components/predictions/RainChart";
+/*  ---------- PREDICTIONS ----------  */
+import PriceChart from "./predictions/PriceChart";
+import RainChart from "./predictions/RainChart";
 
 /*  ---------- API ----------  */
 import {

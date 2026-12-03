@@ -1,16 +1,16 @@
-import { useEffect, useRef, useState } from "react";
-import { sendConfirmationEmail } from "../../api/sendConfirmationEmail";
+import { useEffect, useState } from "react";
 
 /*  ---------- COMPONENTS/FORMS ----------  */
 import FormField from "./FormField";
 import PrivacyNotice from "./PrivacyNotice";
+import VerifyEmailForm from "./VerifyEmailForm";
 
 /*  ---------- API ----------  */
 import { getFarms, submitRegistration, saveContactPreferences } from "../../api/Client";
 
 /*  ---------- ASSETS ----------  */
 import coconutFarmImg from "../../images/farm-coconut.jpg";
-import riceFarmImg from "../../images/farm-rice.png";
+import riceFarmImg from "../../images/farm-rice.webp";
 import vegetableFarmImg from "../../images/farm-vegetable.jpg";
 import defaultFarmImg from "../../images/body-bg.jpg";
 
@@ -33,8 +33,6 @@ const EMPTY_FORM = {
     privacyAgreed: false,
 };
 
-const EMPTY_DIGITS = ["", "", "", "", "", ""];
-
 function resolveFarmImage(farm) {
     if (farm.image) return farm.image;
     const label = `${farm.name} ${farm.focus}`.toLowerCase();
@@ -54,15 +52,8 @@ export default function VolunteerRegisterForm({
     const [errors, setErrors] = useState({});
     const [busy, setBusy] = useState(false);
     const [referenceCode, setReferenceCode] = useState(initialRef);
-    const [registrationDone, setRegistrationDone] = useState(false);
-
-    /* Step 4 OTP verification state */
-    const [digits, setDigits] = useState(EMPTY_DIGITS);
     const [emailVerified, setEmailVerified] = useState(initialVerified);
-    const [otpError, setOtpError] = useState("");
-    const [otpInfo, setOtpInfo] = useState("");
-    const [cooldown, setCooldown] = useState(0);
-    const otpRefs = useRef([]);
+    const [registrationDone, setRegistrationDone] = useState(false);
 
     const [farms, setFarms] = useState([]);
     const [farmsError, setFarmsError] = useState("");
@@ -76,12 +67,6 @@ export default function VolunteerRegisterForm({
             );
     }, [form.preferredDate]);
 
-    useEffect(() => {
-        if (cooldown <= 0) return;
-        const timer = setTimeout(() => setCooldown((c) => c - 1), 1000);
-        return () => clearTimeout(timer);
-    }, [cooldown]);
-
     const selectedFarm = farms.find((farm) => farm.id === form.farmId);
 
     function updateForm(event) {
@@ -94,12 +79,8 @@ export default function VolunteerRegisterForm({
         setForm(EMPTY_FORM);
         setStep(0);
         setReferenceCode("");
-        setRegistrationDone(false);
-        setDigits(EMPTY_DIGITS);
         setEmailVerified(false);
-        setOtpError("");
-        setOtpInfo("");
-        setCooldown(0);
+        setRegistrationDone(false);
         setErrors({});
     }
 
@@ -141,10 +122,7 @@ export default function VolunteerRegisterForm({
     }
 
     function goFixEmail() {
-        setDigits(EMPTY_DIGITS);
         setEmailVerified(false);
-        setOtpError("");
-        setOtpInfo("");
         setErrors({});
         setStep(0);
     }
@@ -161,24 +139,7 @@ export default function VolunteerRegisterForm({
             const result = await submitRegistration(form);
             const code = result.referenceCode || "";
             setReferenceCode(code);
-
-            try {
-                await sendConfirmationEmail({
-                    name: form.fullName,
-                    email: form.email,
-                    farm: selectedFarm?.name || "",
-                    date: form.preferredDate,
-                    reference: code,
-                });
-            } catch (mailErr) {
-                console.error("Confirmation email failed:", mailErr);
-            }
-
-            setDigits(EMPTY_DIGITS);
             setEmailVerified(false);
-            setOtpError("");
-            setOtpInfo("");
-            setCooldown(60);
             setStep(3);
         } catch (err) {
             setErrors({
@@ -187,72 +148,6 @@ export default function VolunteerRegisterForm({
         } finally {
             setBusy(false);
         }
-    }
-
-    function handleDigitChange(index, rawValue) {
-        const clean = rawValue.replace(/\D/g, "");
-        if (!clean) {
-            const next = [...digits];
-            next[index] = "";
-            setDigits(next);
-            return;
-        }
-
-        if (clean.length > 1) {
-            const slice = clean.slice(0, 6).split("");
-            const next = [...EMPTY_DIGITS];
-            slice.forEach((ch, i) => {
-                next[i] = ch;
-            });
-            setDigits(next);
-            setOtpError("");
-            const focusIdx = Math.min(slice.length, 5);
-            otpRefs.current[focusIdx]?.focus();
-            return;
-        }
-
-        const next = [...digits];
-        next[index] = clean;
-        setDigits(next);
-        setOtpError("");
-        if (index < 5) {
-            otpRefs.current[index + 1]?.focus();
-        }
-    }
-
-    function handleDigitKeyDown(index, event) {
-        if (event.key === "Backspace" && !digits[index] && index > 0) {
-            otpRefs.current[index - 1]?.focus();
-        }
-    }
-
-    async function handleVerifyOtp() {
-        setOtpError("");
-        setOtpInfo("");
-
-        const code = digits.join("");
-        if (code.length !== 6) {
-            setOtpError("Enter all 6 digits from your verification email.");
-            return;
-        }
-
-        setBusy(true);
-        try {
-            // TODO: Wire to FastAPI email verification endpoint
-            await new Promise((resolve) => setTimeout(resolve, 500));
-            setEmailVerified(true);
-        } catch (err) {
-            setOtpError(err.message || "Invalid or expired code. Check your inbox and try again.");
-        } finally {
-            setBusy(false);
-        }
-    }
-
-    function handleResendOtp() {
-        if (cooldown > 0) return;
-        setOtpError("");
-        setCooldown(60);
-        setOtpInfo(`Sent a fresh 6-digit code to ${form.email || "your inbox"}.`);
     }
 
     async function finishContactPrefs() {
@@ -463,55 +358,12 @@ export default function VolunteerRegisterForm({
                         </p>
                     </div>
                 ) : (
-                    <div className="reg-center">
-                        <h2 className="reg-step-title">VERIFY YOUR EMAIL</h2>
-                        <p className="reg-hint">
-                            Enter the 6-digit code sent to{" "}
-                            <strong>{form.email || "your email address"}</strong>.
-                        </p>
-
-                        <div
-                            className="otp-boxes"
-                            role="group"
-                            aria-label="6-digit verification code"
-                        >
-                            {digits.map((digit, index) => (
-                                <input
-                                    key={index}
-                                    ref={(el) => {
-                                        otpRefs.current[index] = el;
-                                    }}
-                                    type="text"
-                                    inputMode="numeric"
-                                    maxLength={6}
-                                    value={digit}
-                                    onChange={(e) => handleDigitChange(index, e.target.value)}
-                                    onKeyDown={(e) => handleDigitKeyDown(index, e)}
-                                    aria-label={`Digit ${index + 1}`}
-                                    aria-invalid={!!otpError}
-                                    className="otp-box"
-                                />
-                            ))}
-                        </div>
-
-                        {otpError && (
-                            <p className="reg-error reg-center" role="alert">
-                                {otpError}
-                            </p>
-                        )}
-                        {otpInfo && <p className="reg-hint reg-center">{otpInfo}</p>}
-
-                        <p className="reg-switch-link">
-                            Entered the wrong email?{" "}
-                            <button
-                                type="button"
-                                className="reg-link-btn"
-                                onClick={goFixEmail}
-                            >
-                                Go back and fix it
-                            </button>
-                        </p>
-                    </div>
+                    <VerifyEmailForm
+                        email={form.email}
+                        role="student"
+                        onVerified={() => setEmailVerified(true)}
+                        onFixEmail={goFixEmail}
+                    />
                 );
 
             case 4:
@@ -596,26 +448,8 @@ export default function VolunteerRegisterForm({
             );
         }
         if (step === 3 && !emailVerified) {
-            return (
-                <>
-                    <button
-                        type="button"
-                        className="reg-btn reg-btn--ghost"
-                        onClick={handleResendOtp}
-                        disabled={cooldown > 0 || busy}
-                    >
-                        {cooldown > 0 ? `Resend in ${cooldown}s` : "Resend code"}
-                    </button>
-                    <button
-                        type="button"
-                        className="reg-btn"
-                        onClick={handleVerifyOtp}
-                        disabled={busy}
-                    >
-                        {busy ? "Checking…" : "Confirm"}
-                    </button>
-                </>
-            );
+            // VerifyEmailForm renders its own Resend and Confirm buttons
+            return null;
         }
         if (step === 3 && emailVerified) {
             return (
@@ -643,6 +477,8 @@ export default function VolunteerRegisterForm({
         );
     }
 
+    const actions = renderActions();
+
     return (
         <>
             <ol className="reg-steps" aria-label="Registration progress">
@@ -668,7 +504,7 @@ export default function VolunteerRegisterForm({
                         {errors.form}
                     </p>
                 )}
-                <div className="reg-actions">{renderActions()}</div>
+                {actions && <div className="reg-actions">{actions}</div>}
             </div>
         </>
     );

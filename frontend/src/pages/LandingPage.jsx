@@ -6,13 +6,13 @@ import { motion, useScroll, useTransform } from "motion/react";
 import Section from "../components/layout/Section";
 
 /*  ---------- COMPONENTS/LANDING ----------  */
-import WhyCarousel from "../components/landing/WhyCarousel";
-import ProcessSteps from "../components/landing/ProcessSteps";
-import PredictionTeaser from "../components/landing/PredictionTeaser";
-import FaqList from "../components/landing/FaqList";
+import WhyCarousel from "./landing/WhyCarousel";
+import ProcessSteps from "./landing/ProcessSteps";
+import PredictionTeaser from "./landing/PredictionTeaser";
+import FaqList from "./landing/FaqList";
 
 /*  ---------- IMAGES ----------  */
-import homeBg from "../images/home-bg.png";
+import homeBg from "../images/home-bg.webp";
 import aboutImg2 from "../images/about-img-2.jpg";
 import aboutImg3 from "../images/about-img-3.jpg";
 

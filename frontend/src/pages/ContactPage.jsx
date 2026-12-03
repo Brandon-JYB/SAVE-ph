@@ -8,9 +8,9 @@ import Checkbox from "../components/actions/Checkbox";
 import Section from "../components/layout/Section";
 
 /*  ---------- COMPONENTS/FORMS ----------  */
-import VolunteerRegisterForm from "../components/forms/VolunteerRegisterForm";
-import FeedbackForm from "../components/forms/FeedbackForm";
-import InquiryForm from "../components/forms/InquiryForm";
+import VolunteerRegisterForm from "./forms/VolunteerRegisterForm";
+import FeedbackForm from "./forms/FeedbackForm";
+import InquiryForm from "./forms/InquiryForm";
 
 const MODES = [
     {

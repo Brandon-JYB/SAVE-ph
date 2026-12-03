@@ -1,9 +1,11 @@
-import { useEffect, useRef, useState } from "react";
+import { supabase } from "../lib/supabase";
+import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 
 /*  ---------- COMPONENTS ----------  */
 import Section from "../components/layout/Section";
-import PrivacyNotice from "../components/forms/PrivacyNotice";
+import PrivacyNotice from "./forms/PrivacyNotice";
+import VerifyEmailForm from "./forms/VerifyEmailForm";
 
 /*  ---------- SVG ----------  */
 import ArrowCircleIcon from "../svg/ArrowCircleIcon";
@@ -17,26 +19,31 @@ const FARMER_STEPS = [
 
 const SAFETY_STANDARDS = [
     {
+        name: "hasPotableWater",
         tag: "HYDRATION",
         title: "Clean drinking water & handwashing",
         desc: "Free potable water and washing stations are accessible on-site throughout the shift.",
     },
     {
+        name: "hasShadedRest",
         tag: "HEAT SAFETY",
         title: "Shaded rest & recovery area",
         desc: "Covered resting space is provided for regular hydration and shade breaks.",
     },
     {
+        name: "hasFirstAidKit",
         tag: "FIRST AID",
         title: "Stocked on-site first-aid kit",
         desc: "A complete, accessible first-aid kit is kept on the farm grounds at all times.",
     },
     {
+        name: "commitsSafetyBriefing",
         tag: "ORIENTATION",
         title: "10-minute tool & terrain briefing",
         desc: "Supervisors walk students through safe tool handling and terrain boundaries before starting.",
     },
     {
+        name: "noHazardousTasks",
         tag: "PROTECTION",
         title: "Zero heavy machinery or chemical spraying",
         desc: "Student volunteers will never operate motorized equipment or handle pesticides/sprayers.",
@@ -62,38 +69,58 @@ const INITIAL_DATA = {
     clinicMinutes: "",
 
     /* Step 4: Safety Standards */
-    safetyAcknowledged: false,
+    hasPotableWater: false,
+    hasShadedRest: false,
+    hasFirstAidKit: false,
+    commitsSafetyBriefing: false,
+    noHazardousTasks: false,
     terrainNotes: "",
     barangayOrDaRef: "",
 };
-
-const EMPTY_DIGITS = ["", "", "", "", "", ""];
 
 export default function FarmerRegisterPage() {
     const [searchParams] = useSearchParams();
     const requestedStep = Number(searchParams.get("step"));
 
-    const [data, setData] = useState(INITIAL_DATA);
-    const [step, setStep] = useState(() =>
-        requestedStep >= 1 && requestedStep <= 4 ? requestedStep - 1 : 0
-    );
+    const [data, setData] = useState(() => ({
+        ...INITIAL_DATA,
+        farmName: searchParams.get("farm") || "",
+    }));
+    const [step, setStep] = useState(0);
+    const [verifiedEmail, setVerifiedEmail] = useState("");
     const [errors, setErrors] = useState({});
     const [busy, setBusy] = useState(false);
     const [submitted, setSubmitted] = useState(false);
 
-    /* Step 2: Inline OTP Verification State */
-    const [digits, setDigits] = useState(EMPTY_DIGITS);
-    const [verifiedEmail, setVerifiedEmail] = useState("");
-    const [otpError, setOtpError] = useState("");
-    const [otpInfo, setOtpInfo] = useState("");
-    const [cooldown, setCooldown] = useState(0);
-    const otpRefs = useRef([]);
-
+    // Mirrors FarmRegistrationPage's session check without blocking Steps 1 & 2
     useEffect(() => {
-        if (cooldown <= 0) return;
-        const timer = setTimeout(() => setCooldown((c) => c - 1), 1000);
-        return () => clearTimeout(timer);
-    }, [cooldown]);
+        let alive = true;
+
+        async function restoreVerifiedSession() {
+            const { data: { session } } = await supabase.auth.getSession();
+            if (!alive || !session?.user?.email) return;
+
+            const meta = session.user.user_metadata || {};
+            setVerifiedEmail(session.user.email);
+            setData((prev) => ({
+                ...prev,
+                email: prev.email || session.user.email,
+                fullName: prev.fullName || meta.full_name || "",
+                phone: prev.phone || meta.phone || "",
+                farmName: prev.farmName || meta.farm_name || "",
+                municipality: prev.municipality || meta.municipality || "",
+            }));
+
+            if (requestedStep >= 3 && requestedStep <= 4) {
+                setStep(requestedStep - 1);
+            }
+        }
+
+        restoreVerifiedSession();
+        return () => {
+            alive = false;
+        };
+    }, [requestedStep]);
 
     const confirmedCount = SAFETY_STANDARDS.filter((s) => data[s.name]).length;
     const isCurrentEmailVerified =
@@ -127,7 +154,7 @@ export default function FarmerRegisterPage() {
             next.email = "Enter a valid email address.";
         }
         if (!data.farmName.trim()) {
-            next.farmName = "Enter your farm's name.";
+            next.farmName = "Enter your farm's official name.";
         }
         if (!data.municipality.trim()) {
             next.municipality = "Enter your city or municipality.";
@@ -164,9 +191,8 @@ export default function FarmerRegisterPage() {
 
     function validateStep4() {
         const next = {};
-        if (!data.safetyAcknowledged) {
-            next.safetyAcknowledged =
-                "Please confirm that your farm can meet these safety standards before submitting.";
+        if (confirmedCount < SAFETY_STANDARDS.length) {
+            next.safety = `Confirm all ${SAFETY_STANDARDS.length} student safety standards (${confirmedCount}/${SAFETY_STANDARDS.length} checked).`;
         }
         return next;
     }
@@ -179,7 +205,6 @@ export default function FarmerRegisterPage() {
             return;
         }
 
-        /* Skip re-verifying if the user returned to Step 1 without changing their verified email */
         if (isCurrentEmailVerified) {
             setErrors({});
             setStep(2);
@@ -188,12 +213,22 @@ export default function FarmerRegisterPage() {
 
         setBusy(true);
         try {
-            // TODO: Wire to FastAPI farmer OTP dispatch endpoint
-            await new Promise((resolve) => setTimeout(resolve, 400));
-            setDigits(EMPTY_DIGITS);
-            setOtpError("");
-            setOtpInfo("");
-            setCooldown(60);
+            const normalizedEmail = data.email.trim().toLowerCase();
+            const { error } = await supabase.auth.signInWithOtp({
+                email: normalizedEmail,
+                options: {
+                    shouldCreateUser: true,
+                    data: {
+                        role: "farmer",
+                        full_name: data.fullName,
+                        phone: data.phone,
+                        farm_name: data.farmName,
+                        municipality: data.municipality,
+                    },
+                },
+            });
+            if (error) throw error;
+
             setErrors({});
             setStep(1);
         } catch (err) {
@@ -203,82 +238,6 @@ export default function FarmerRegisterPage() {
         } finally {
             setBusy(false);
         }
-    }
-
-    function handleDigitChange(index, rawValue) {
-        const clean = rawValue.replace(/\D/g, "");
-        if (!clean) {
-            const next = [...digits];
-            next[index] = "";
-            setDigits(next);
-            return;
-        }
-
-        if (clean.length > 1) {
-            const slice = clean.slice(0, 6).split("");
-            const next = [...EMPTY_DIGITS];
-            slice.forEach((ch, i) => {
-                next[i] = ch;
-            });
-            setDigits(next);
-            setOtpError("");
-            const focusIdx = Math.min(slice.length, 5);
-            otpRefs.current[focusIdx]?.focus();
-            return;
-        }
-
-        const next = [...digits];
-        next[index] = clean;
-        setDigits(next);
-        setOtpError("");
-        if (index < 5) {
-            otpRefs.current[index + 1]?.focus();
-        }
-    }
-
-    function handleDigitKeyDown(index, event) {
-        if (event.key === "Backspace" && !digits[index] && index > 0) {
-            otpRefs.current[index - 1]?.focus();
-        }
-    }
-
-    async function handleVerifyOtp(event) {
-        event.preventDefault();
-        setOtpError("");
-        setOtpInfo("");
-
-        const code = digits.join("");
-        if (code.length !== 6) {
-            setOtpError("Enter all 6 digits from your verification email.");
-            return;
-        }
-
-        setBusy(true);
-        try {
-            // TODO: Wire to FastAPI farmer email verification endpoint
-            await new Promise((resolve) => setTimeout(resolve, 500));
-            setVerifiedEmail(data.email.trim());
-            setStep(2);
-        } catch (err) {
-            setOtpError(err.message || "Invalid or expired code. Check your inbox and try again.");
-        } finally {
-            setBusy(false);
-        }
-    }
-
-    function handleResendOtp() {
-        if (cooldown > 0) return;
-        setOtpError("");
-        setCooldown(60);
-        setOtpInfo(`Sent a fresh 6-digit code to ${data.email || "your inbox"}.`);
-    }
-
-    function handleFixEmail() {
-        setDigits(EMPTY_DIGITS);
-        setOtpError("");
-        setOtpInfo("");
-        setErrors({});
-        setStep(0);
     }
 
     function handleStep3Next(event) {
@@ -302,7 +261,17 @@ export default function FarmerRegisterPage() {
 
         setBusy(true);
         try {
-            // TODO: Wire to FastAPI unified farmer & farm registration endpoint
+            const { data: { session } } = await supabase.auth.getSession();
+            if (!session) {
+                setErrors({
+                    form: "Your verification session expired. Please verify your email again.",
+                });
+                setVerifiedEmail("");
+                setStep(1);
+                return;
+            }
+
+            // TODO: Wire to FastAPI unified farmer & farm registration endpoint (pass session.access_token)
             await new Promise((resolve) => setTimeout(resolve, 500));
             setSubmitted(true);
         } catch (err) {
@@ -369,8 +338,8 @@ export default function FarmerRegisterPage() {
                                 <p>
                                     Thank you, <strong>{data.fullName}</strong>! SavePH coordinators
                                     will review <strong>{data.farmName}</strong>'s emergency contacts
-                                    and verify on-site safety readiness before opening student
-                                    volunteer slots.
+                                    and {SAFETY_STANDARDS.length}/{SAFETY_STANDARDS.length} safety
+                                    standards before opening student volunteer slots.
                                 </p>
                                 <div className="reg-actions reg-actions--center">
                                     <Link to="/" className="cta-btn reg-cta-submit">
@@ -508,81 +477,25 @@ export default function FarmerRegisterPage() {
                                 </div>
                             </form>
                         ) : step === 1 ? (
-                            <form onSubmit={handleVerifyOtp} noValidate>
-                                <div className="reg-panel__head">
-                                    <h2 className="reg-step-title">Verify your email</h2>
-                                </div>
-
-                                <div className="reg-center">
-                                    <p className="reg-hint">
-                                        Enter the 6-digit code sent to{" "}
-                                        <strong>{data.email || "your email address"}</strong>.
-                                    </p>
-
-                                    <div
-                                        className="otp-boxes"
-                                        role="group"
-                                        aria-label="6-digit verification code"
-                                    >
-                                        {digits.map((digit, index) => (
-                                            <input
-                                                key={index}
-                                                ref={(el) => {
-                                                    otpRefs.current[index] = el;
-                                                }}
-                                                type="text"
-                                                inputMode="numeric"
-                                                maxLength={6}
-                                                value={digit}
-                                                onChange={(e) => handleDigitChange(index, e.target.value)}
-                                                onKeyDown={(e) => handleDigitKeyDown(index, e)}
-                                                aria-label={`Digit ${index + 1}`}
-                                                aria-invalid={!!otpError}
-                                                className="otp-box"
-                                            />
-                                        ))}
-                                    </div>
-
-                                    {otpError && (
-                                        <p className="reg-error reg-center" role="alert">
-                                            {otpError}
-                                        </p>
-                                    )}
-                                    {otpInfo && <p className="reg-hint reg-center">{otpInfo}</p>}
-
-                                    <p className="reg-switch-link">
-                                        Entered the wrong email?{" "}
-                                        <button
-                                            type="button"
-                                            className="reg-link-btn"
-                                            onClick={handleFixEmail}
-                                        >
-                                            Go back and fix it
-                                        </button>
-                                    </p>
-                                </div>
-
-                                <div className="reg-actions reg-actions--between">
-                                    <button
-                                        type="button"
-                                        className="reg-btn reg-btn--ghost"
-                                        onClick={handleResendOtp}
-                                        disabled={cooldown > 0 || busy}
-                                    >
-                                        {cooldown > 0 ? `Resend in ${cooldown}s` : "Resend code"}
-                                    </button>
-                                    <button
-                                        type="submit"
-                                        className="cta-btn reg-cta-submit"
-                                        disabled={busy}
-                                    >
-                                        <span className="cta-btn__text">
-                                            {busy ? "Checking…" : "Confirm"}
-                                        </span>
-                                        <ArrowCircleIcon className="cta-btn__icon" />
-                                    </button>
-                                </div>
-                            </form>
+                            <VerifyEmailForm
+                                email={data.email}
+                                role="farmer"
+                                resendMeta={{
+                                    role: "farmer",
+                                    full_name: data.fullName,
+                                    phone: data.phone,
+                                    farm_name: data.farmName,
+                                    municipality: data.municipality,
+                                }}
+                                onVerified={(confirmedEmail) => {
+                                    setVerifiedEmail(confirmedEmail);
+                                    setStep(2);
+                                }}
+                                onFixEmail={() => {
+                                    setErrors({});
+                                    setStep(0);
+                                }}
+                            />
                         ) : step === 2 ? (
                             <form onSubmit={handleStep3Next} noValidate>
                                 <div className="reg-panel__head">
