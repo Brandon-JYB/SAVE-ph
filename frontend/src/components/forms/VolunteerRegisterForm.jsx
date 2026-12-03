@@ -109,21 +109,11 @@ export default function VolunteerRegisterForm({ initialStep = 0, initialRef = ""
             return;
         }
 
-                setBusy(true);
+        setBusy(true);
         try {
             const result = await submitRegistration(form);
             const code = result.referenceCode || "";
             setReferenceCode(code);
-
-            const { error: otpError } = await supabase.auth.signInWithOtp({
-                email: form.email,
-                options: {
-                    shouldCreateUser: true,
-                    emailRedirectTo: `${window.location.origin}/verify-email`,
-                    data: { full_name: form.fullName, reference: code },
-                },
-            });
-            if (otpError) throw new Error(otpError.message);
 
             setStep(3);
             navigate(

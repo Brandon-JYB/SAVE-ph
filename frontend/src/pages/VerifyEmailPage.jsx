@@ -2,12 +2,13 @@ import { supabase } from "../lib/supabase";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate, useSearchParams, Link } from "react-router-dom";
 
-
 /*  ---------- COMPONENTS ----------  */
 import Section from "../components/layout/Section";
 
 /*  ---------- SVG ----------  */
 import ArrowCircleIcon from "../svg/ArrowCircleIcon";
+
+const API_BASE = "http://127.0.0.1:8000";
 
 export default function VerifyEmailPage() {
     const [searchParams] = useSearchParams();
@@ -23,7 +24,7 @@ export default function VerifyEmailPage() {
     const [info, setInfo] = useState("");
     const [busy, setBusy] = useState(false);
     const [verified, setVerified] = useState(false);
-    const [cooldown, setCooldown] = useState(role === "farmer" ? 60 : 0);
+    const [cooldown, setCooldown] = useState(60);
     const inputRefs = useRef([]);
 
     useEffect(() => {
@@ -70,8 +71,7 @@ export default function VerifyEmailPage() {
         }
     }
 
-    
-        async function handleVerify(event) {
+    async function handleVerify(event) {
         event.preventDefault();
         setError("");
         setInfo("");
@@ -92,8 +92,15 @@ export default function VerifyEmailPage() {
                 });
                 if (verifyError) throw verifyError;
             } else {
-                // TODO: student verification (not wired yet)
-                await new Promise((resolve) => setTimeout(resolve, 500));
+                const res = await fetch(`${API_BASE}/verify-otp`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ email, token: code }),
+                });
+                if (!res.ok) {
+                    const errData = await res.json().catch(() => ({}));
+                    throw new Error(errData.detail || "Invalid or expired code.");
+                }
             }
 
             setVerified(true);
@@ -113,7 +120,7 @@ export default function VerifyEmailPage() {
         } finally {
             setBusy(false);
         }
-    }   // <- this closing brace was missing
+    }
 
     async function handleResend() {
         if (cooldown > 0) return;
@@ -129,8 +136,18 @@ export default function VerifyEmailPage() {
                 setError(resendError.message || "Could not resend the code. Try again.");
                 return;
             }
+        } else {
+            const res = await fetch(`${API_BASE}/resend-otp`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ email }),
+            });
+            if (!res.ok) {
+                const errData = await res.json().catch(() => ({}));
+                setError(errData.detail || "Could not resend the code. Try again.");
+                return;
+            }
         }
-        // TODO: student resend
 
         setCooldown(60);
         setDigits(["", "", "", "", "", ""]);
