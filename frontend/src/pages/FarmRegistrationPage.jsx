@@ -1,5 +1,6 @@
-import { useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { supabase } from "../lib/supabase";
 
 /*  ---------- COMPONENTS ----------  */
 import Section from "../components/layout/Section";
@@ -62,9 +63,22 @@ const INITIAL_FARM = {
     barangayOrDaRef: "",
 };
 
-export default function FarmRegistrationPage() {
+export default function FarmRegistrationPage() {    
     const [searchParams] = useSearchParams();
-    const isVerified = searchParams.get("verified") === "1";
+    const navigate = useNavigate();
+    const [checking, setChecking] = useState(true);
+
+    useEffect(() => {
+        async function checkSession() {
+            const { data: { session } } = await supabase.auth.getSession();
+            if (!session) {
+                navigate("/farmer-signup", { replace: true });
+                return;
+            }
+            setChecking(false);
+        }
+        checkSession();
+    }, [navigate]);
 
     const [farm, setFarm] = useState({
         ...INITIAL_FARM,
@@ -131,6 +145,8 @@ export default function FarmRegistrationPage() {
         }
     }
 
+    if (checking) return null;
+
     return (
         <Section id="FarmSafetyRegister" tone="light" watermark="SAFETY">
             <div className="reg reg--wide">
@@ -139,20 +155,6 @@ export default function FarmRegistrationPage() {
                     <h1>Register your farm</h1>
                     <p className="reg-lede">every partner farm is vetted for student safety</p>
                 </header>
-
-                {!isVerified && (
-                    <div className="reg-banner-card">
-                        <div>
-                            <span className="bento__label">VERIFICATION REQUIRED</span>
-                            <p>
-                                Haven't verified your farmer email yet? Complete Step 1 first so we can link your farm profile.
-                            </p>
-                        </div>
-                        <Link to="/farmer-signup" className="reg-btn">
-                            Verify Farmer Email
-                        </Link>
-                    </div>
-                )}
 
                 <div className="reg-card">
                     <ol className="reg-steps" aria-label="Farmer onboarding progress">

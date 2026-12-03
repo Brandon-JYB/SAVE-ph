@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
-import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { supabase } from "../lib/supabase";
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 
 /*  ---------- COMPONENTS ----------  */
 import Section from "../components/layout/Section";
@@ -56,14 +56,27 @@ export default function FarmerRegisterPage() {
 
         setBusy(true);
         try {
-            // TODO: Wire to FastAPI farmer sign-up endpoint
-            await new Promise((resolve) => setTimeout(resolve, 400));
+            const { error } = await supabase.auth.signInWithOtp({
+                email: farmer.email.trim().toLowerCase(),
+                options: {
+                    shouldCreateUser: true,
+                    data: {
+                        role: "farmer",
+                        full_name: farmer.fullName,
+                        phone: farmer.phone,
+                        farm_name: farmer.farmName,
+                        municipality: farmer.municipality,
+                    },
+                },
+            });
+            if (error) throw error;
+
             navigate(
-                `/verify-email?role=farmer&email=${encodeURIComponent(farmer.email)}&farm=${encodeURIComponent(farmer.farmName)}`
+                `/verify-email?role=farmer&email=${encodeURIComponent(farmer.email.trim().toLowerCase())}&farm=${encodeURIComponent(farmer.farmName)}`
             );
         } catch (err) {
-            setErrors({ form: err.message || "We couldn't create your farmer account. Try again." });
-        } finally {
+            setErrors({ form: err.message || "We couldn't send the code. Try again." });
+        }finally {
             setBusy(false);
         }
     }

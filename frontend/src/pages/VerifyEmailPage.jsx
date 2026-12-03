@@ -1,3 +1,4 @@
+import { supabase } from "../lib/supabase";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate, useSearchParams, Link } from "react-router-dom";
 
@@ -70,7 +71,7 @@ export default function VerifyEmailPage() {
     }
 
     
-    async function handleVerify(event) {
+        async function handleVerify(event) {
         event.preventDefault();
         setError("");
         setInfo("");
@@ -80,7 +81,6 @@ export default function VerifyEmailPage() {
             setError("Enter all 6 digits from your verification email.");
             return;
         }
-
 
         setBusy(true);
         try {
@@ -113,30 +113,30 @@ export default function VerifyEmailPage() {
         } finally {
             setBusy(false);
         }
-
+    }   // <- this closing brace was missing
 
     async function handleResend() {
-    if (cooldown > 0) return;
-    setError("");
-    setInfo("");
+        if (cooldown > 0) return;
+        setError("");
+        setInfo("");
 
-    if (role === "farmer") {
-        const { error: resendError } = await supabase.auth.signInWithOtp({
-            email,
-            options: { shouldCreateUser: true },
-        });
-        if (resendError) {
-            setError(resendError.message || "Could not resend the code. Try again.");
-            return;
+        if (role === "farmer") {
+            const { error: resendError } = await supabase.auth.signInWithOtp({
+                email,
+                options: { shouldCreateUser: true },
+            });
+            if (resendError) {
+                setError(resendError.message || "Could not resend the code. Try again.");
+                return;
+            }
         }
-    }
-    // TODO: student resend
+        // TODO: student resend
 
-    setCooldown(60);
-    setDigits(["", "", "", "", "", ""]);
-    inputRefs.current[0]?.focus();
-    setInfo(`Sent a fresh 6-digit code to ${email || "your inbox"}.`);
-}
+        setCooldown(60);
+        setDigits(["", "", "", "", "", ""]);
+        inputRefs.current[0]?.focus();
+        setInfo(`Sent a fresh 6-digit code to ${email || "your inbox"}.`);
+    }
 
     return (
         <Section id="VerifyEmail" tone="light" watermark="VERIFY">
@@ -226,5 +226,4 @@ export default function VerifyEmailPage() {
             </div>
         </Section>
     );
-    }
 }
