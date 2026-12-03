@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate, useSearchParams, Link } from "react-router-dom";
 
+
 /*  ---------- COMPONENTS ----------  */
 import Section from "../components/layout/Section";
 
@@ -21,7 +22,7 @@ export default function VerifyEmailPage() {
     const [info, setInfo] = useState("");
     const [busy, setBusy] = useState(false);
     const [verified, setVerified] = useState(false);
-    const [cooldown, setCooldown] = useState(0);
+    const [cooldown, setCooldown] = useState(role === "farmer" ? 60 : 0);
     const inputRefs = useRef([]);
 
     useEffect(() => {
@@ -68,6 +69,7 @@ export default function VerifyEmailPage() {
         }
     }
 
+    
     async function handleVerify(event) {
         event.preventDefault();
         setError("");
@@ -79,10 +81,21 @@ export default function VerifyEmailPage() {
             return;
         }
 
+
         setBusy(true);
         try {
-            // TODO: Wire to FastAPI email verification endpoint
-            await new Promise((resolve) => setTimeout(resolve, 500));
+            if (role === "farmer") {
+                const { error: verifyError } = await supabase.auth.verifyOtp({
+                    email,
+                    token: code,
+                    type: "email",
+                });
+                if (verifyError) throw verifyError;
+            } else {
+                // TODO: student verification (not wired yet)
+                await new Promise((resolve) => setTimeout(resolve, 500));
+            }
+
             setVerified(true);
             setTimeout(() => {
                 if (role === "farmer") {
@@ -94,18 +107,36 @@ export default function VerifyEmailPage() {
                 }
             }, 1300);
         } catch (err) {
-            setError(err.message || "Invalid or expired code. Check your inbox and try again.");
+            setError("That code is incorrect or has expired. Check it or request a new one.");
+            setDigits(["", "", "", "", "", ""]);
+            inputRefs.current[0]?.focus();
         } finally {
             setBusy(false);
         }
-    }
 
-    function handleResend() {
-        if (cooldown > 0) return;
-        setError("");
-        setCooldown(60);
-        setInfo(`Sent a fresh 6-digit code to ${email || "your inbox"}.`);
+
+    async function handleResend() {
+    if (cooldown > 0) return;
+    setError("");
+    setInfo("");
+
+    if (role === "farmer") {
+        const { error: resendError } = await supabase.auth.signInWithOtp({
+            email,
+            options: { shouldCreateUser: true },
+        });
+        if (resendError) {
+            setError(resendError.message || "Could not resend the code. Try again.");
+            return;
+        }
     }
+    // TODO: student resend
+
+    setCooldown(60);
+    setDigits(["", "", "", "", "", ""]);
+    inputRefs.current[0]?.focus();
+    setInfo(`Sent a fresh 6-digit code to ${email || "your inbox"}.`);
+}
 
     return (
         <Section id="VerifyEmail" tone="light" watermark="VERIFY">
@@ -195,4 +226,5 @@ export default function VerifyEmailPage() {
             </div>
         </Section>
     );
+    }
 }
