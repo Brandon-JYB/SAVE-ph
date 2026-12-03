@@ -1,6 +1,9 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 
+/*  ---------- COMPONENTS/ACTIONS ----------  */
+import Checkbox from "../components/actions/Checkbox";
+
 /*  ---------- COMPONENTS/LAYOUT ----------  */
 import Section from "../components/layout/Section";
 

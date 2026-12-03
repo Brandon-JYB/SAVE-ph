@@ -10,7 +10,7 @@ import { getFarms, submitRegistration, saveContactPreferences } from "../../api/
 
 /*  ---------- ASSETS ----------  */
 import coconutFarmImg from "../../images/farm-coconut.jpg";
-import riceFarmImg from "../../images/farm-rice.jpg";
+import riceFarmImg from "../../images/farm-rice.png";
 import vegetableFarmImg from "../../images/farm-vegetable.jpg";
 import defaultFarmImg from "../../images/body-bg.jpg";
 

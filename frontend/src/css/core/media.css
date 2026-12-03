@@ -26,13 +26,6 @@
         max-width: 100%;
     }
 
-    /* about: bento grid */
-    .bento__card--statement { grid-column: span 12; grid-row: auto; }
-    .bento__card--stats,
-    .bento__card--pillars   { grid-column: span 6; }
-    .bento__photo           { grid-column: span 6; order: 1; }
-    .bento__card--about     { grid-column: span 12; order: 2; }
-
     /* discover: prediction teaser stacks */
     .teaser {
         grid-template-columns: 1fr;
@@ -68,34 +61,8 @@
 }
 
 
-/* ------------------------------ SMALL TABLET (≤ 768px) ------------------------------ */
+/* ------------------------------ SMALL TABLET & PHONE (≤ 768px) ------------------------------ */
 @media (max-width: 768px) {
-    .partner-strip,
-    .privacy-bento {
-        grid-template-columns: 1fr;
-    }
-
-    .reg-banner-card {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    .about-hero {
-        grid-template-columns: 1fr;
-    }
-
-    .about-collage {
-        min-height: 20rem;
-    }
-
-    .about-pillars {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
-
-/* ------------------------------ PHONE (≤ 760px) ------------------------------ */
-@media (max-width: 760px) {
 
     .navbar {
         left: 1rem;
@@ -179,11 +146,17 @@
         padding-top: 4dvh;
     }
 
-    /* ---- about: bento grid ---- */
-    .bento__card--stats,
-    .bento__card--pillars,
-    .bento__photo {
-        grid-column: span 12;
+    /* ---- about: 3-tier layout ---- */
+    .about-hero {
+        grid-template-columns: 1fr;
+    }
+
+    .about-collage {
+        min-height: 20rem;
+    }
+
+    .about-pillars {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     /* ---- why do it: wider card, smaller peek ---- */
@@ -196,9 +169,8 @@
         gap: 1rem;
     }
 
-    .why__icon {
-        width: 4.5rem;
-        height: 4.5rem;
+    .why__media {
+        height: 10rem;
     }
 
     /* ---- process + faq accordions ---- */
@@ -241,7 +213,17 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    /* ---- contact & registration pages ---- */
+    /* ---- contact, registration & privacy pages ---- */
+    .partner-strip,
+    .privacy-bento {
+        grid-template-columns: 1fr;
+    }
+
+    .reg-banner-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
     .reg-modes {
         width: 100%;
     }
@@ -370,7 +352,7 @@
 }
 
 
-/* ------------------- REDUCED MOTION (all of them) ------------------- */
+/* ------------------- REDUCED MOTION ------------------- */
 @media (prefers-reduced-motion: reduce) {
 
     /* navbar */
@@ -388,7 +370,9 @@
     }
 
     /* about, why do it, accordions, charts */
-    .bento__photo img,
+    .about-collage__main img,
+    .about-collage__inset img,
+    .why__media img,
     .why__track,
     .why__slide,
     .why__dot,

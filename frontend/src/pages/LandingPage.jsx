@@ -1,4 +1,6 @@
+import { useRef } from "react";
 import { Link } from "react-router-dom";
+import { motion, useScroll, useTransform } from "motion/react";
 
 /*  ---------- COMPONENTS/LAYOUT ----------  */
 import Section from "../components/layout/Section";
@@ -10,7 +12,7 @@ import PredictionTeaser from "../components/landing/PredictionTeaser";
 import FaqList from "../components/landing/FaqList";
 
 /*  ---------- IMAGES ----------  */
-import homeBg from "../images/home-bg.jpg";
+import homeBg from "../images/home-bg.png";
 import aboutImg2 from "../images/about-img-2.jpg";
 import aboutImg3 from "../images/about-img-3.jpg";
 
@@ -76,10 +78,29 @@ const CORE_PILLARS = [
 ];
 
 function LandingPage() {
+    const { scrollYProgress } = useScroll();
+    const heroRef = useRef(null);
+    const { scrollYProgress: heroScroll } = useScroll({
+        target: heroRef,
+        offset: ["start start", "end start"],
+    });
+    const heroBgY = useTransform(heroScroll, [0, 1], [0, 140]);
+    const collageRef = useRef(null);
+    const { scrollYProgress: collageScroll } = useScroll({
+        target: collageRef,
+        offset: ["start end", "end start"],
+    });
+    const insetY = useTransform(collageScroll, [0, 1], [24, -24]);
+
     return (
         <>
+            <motion.div
+                className="scroll-progress"
+                style={{ scaleX: scrollYProgress }}
+                aria-hidden="true"
+            />
             {/*  ---------- HOME ----------  */}
-            <section id="Home">
+            <section id="Home" ref={heroRef}>
                 <div className="hero__content">
                     <h1 className="hero__title">
                         {HERO_TITLE_LINES.map((line) => (
@@ -99,9 +120,9 @@ function LandingPage() {
                     </Link>
                 </div>
 
-                <div className="home-image">
+                <motion.div className="home-image" style={{ y: heroBgY }}>
                     <img src={homeBg} alt="" />
-                </div>
+                </motion.div>
             </section>
             
             {/*  ---------- ABOUT INFO ----------  */}
@@ -113,7 +134,6 @@ function LandingPage() {
                 </div>
 
                 <div className="about-layout">
-                    {/* Tier 1: Asymmetric Editorial Split + Layered Collage */}
                     <div className="about-hero">
                         <article className="about-hero__card">
                             <div className="about-hero__top">
@@ -136,7 +156,7 @@ function LandingPage() {
                             </dl>
                         </article>
 
-                        <div className="about-collage">
+                        <div className="about-collage" ref={collageRef}>
                             <figure className="about-collage__main">
                                 <img
                                     src={aboutImg3}
@@ -145,17 +165,19 @@ function LandingPage() {
                                 <figcaption className="bento__chip">VETTED FARMS</figcaption>
                             </figure>
 
-                            <figure className="about-collage__inset">
+                            <motion.figure
+                                className="about-collage__inset"
+                                style={{ y: insetY }}
+                            >
                                 <img
                                     src={aboutImg2}
                                     alt="A volunteer planting a seedling in sunlit soil"
                                 />
                                 <figcaption className="bento__chip">HANDS-ON</figcaption>
-                            </figure>
+                            </motion.figure>
                         </div>
                     </div>
 
-                    {/* Tier 2: Two-Sided Platform Tracks */}
                     <div className="about-tracks">
                         {ECOSYSTEM_TRACKS.map((track) => (
                             <article className="about-track" key={track.audience}>
@@ -174,7 +196,6 @@ function LandingPage() {
                         ))}
                     </div>
 
-                    {/* Tier 3: 4 Core Pillars */}
                     <div className="about-pillars">
                         {CORE_PILLARS.map((pillar) => (
                             <div className="about-pillar" key={pillar.num}>

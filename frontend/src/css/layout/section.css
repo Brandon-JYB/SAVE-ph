@@ -39,19 +39,20 @@
 }
 
 .section__watermark-wrap {
-    position: fixed;
+    position: absolute;
     inset: 0;
+    container-type: inline-size;
     display: flex;
     align-items: center;
     justify-content: center;
     pointer-events: none;
-    z-index: 0;          /* Stays behind .section__content (ensure content has z-index: 1) */
+    z-index: 0;
 }
 
 .section__watermark {
     font-family: var(--font-section), sans-serif;
     font-weight: 700;
-    font-size: 12rem;
+    font-size: clamp(3.25rem, 18.5cqw, 12rem);
     line-height: 1;
     white-space: nowrap;
     user-select: none;
