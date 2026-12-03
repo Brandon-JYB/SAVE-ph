@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { sendConfirmationEmail } from "../../api/sendConfirmationEmail";
 
 /*  ---------- COMPONENTS/FORMS ----------  */
 import FormField from "./FormField";
@@ -116,17 +115,15 @@ export default function VolunteerRegisterForm({ initialStep = 0, initialRef = ""
             const code = result.referenceCode || "";
             setReferenceCode(code);
 
-            try {
-                await sendConfirmationEmail({
-                    name: form.fullName,
-                    email: form.email,
-                    farm: selectedFarm?.name || "",
-                    date: form.preferredDate,
-                    reference: code,
-                });
-            } catch (mailErr) {
-                console.error("Confirmation email failed:", mailErr);
-            }
+            const { error: otpError } = await supabase.auth.signInWithOtp({
+                email: form.email,
+                options: {
+                    shouldCreateUser: true,
+                    emailRedirectTo: `${window.location.origin}/verify-email`,
+                    data: { full_name: form.fullName, reference: code },
+                },
+            });
+            if (otpError) throw new Error(otpError.message);
 
             setStep(3);
             navigate(
