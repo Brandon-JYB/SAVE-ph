@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
+import { PageLink } from "../motion/PageTransition";
 import "../../css/style.css";
 import logo from "../../images/SAVE.png";
 import useActiveSection from "../../hooks/useActiveSection";
@@ -64,8 +65,8 @@ export default function NavBar() {
     return (
         <div className="box">
             <nav className="navbar">
-                <Link to="/#Home" className="logo-container" aria-label="Save Philippines, back to the top">
-                    <img src={logo} alt="Save Philippines logo" />
+                <Link to="/#Home" className="logo-container" aria-label="SAVE Philippines, back to the top">
+                    <img src={logo} alt="SAVE Philippines logo" />
                 </Link>
 
                 <div id="nav-menu" className={"nav-links" + (menuOpen ? " is-open" : "")}>
@@ -92,10 +93,10 @@ export default function NavBar() {
                         </Link>
                     ))}
 
-                    <Link to="/contact" className="contact-link">
+                    <PageLink to="/contact" className="contact-link">
                         <div className="special-bg" />
                         <span>Contact</span>
-                    </Link>
+                    </PageLink>
                 </div>
 
                 <div className="navbar__end">

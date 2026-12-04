@@ -1,0 +1,56 @@
+/*  ---------- PRIVACY BENTO GRID (/privacy) ----------  */
+
+.bento__label {
+    align-self: flex-end;
+    font-family: var(--font-detail), monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    color: var(--color-muted);
+}
+
+.privacy-bento {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.125rem;
+}
+
+.privacy-bento__card .bento__label {
+    align-self: flex-start;
+}
+
+.privacy-bento__card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    padding: clamp(1.25rem, 2.4%, 2rem);
+    background: var(--color-light);
+    border: none;
+    border-radius: 24px;
+    box-shadow:
+        var(--bevel-light-card),
+        var(--bevel-shadow);
+    color: var(--color-dark);
+    overflow: hidden;
+}
+
+.privacy-bento__card:hover {
+    box-shadow:
+        var(--bevel-light-card),
+        var(--bevel-shadow);
+}
+
+.privacy-bento__card .reg-step-title {
+    margin: 0.4rem 0 0.75rem;
+}
+
+.privacy-bento__list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    margin: 0;
+    padding-left: 1.2rem;
+    font-size: 0.94rem;
+    line-height: 1.55;
+    color: var(--color-gray);
+}
