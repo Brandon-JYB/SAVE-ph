@@ -91,12 +91,13 @@ export default function InquiryForm() {
     return (
         <form onSubmit={handleSubmit} noValidate>
             <h2 className="reg-step-title">What would you like to know?</h2>
-            <FormField id="inq-fullName" label="Your name" error={errors.fullName}>
+            <FormField id="inq-fullName" label="Full Name" error={errors.fullName}>
                 <input
                     id="inq-fullName"
                     name="fullName"
                     type="text"
                     autoComplete="name"
+                    placeholder="Alex Reyes"
                     value={inquiry.fullName}
                     onChange={updateInquiry}
                     aria-invalid={!!errors.fullName}
@@ -109,6 +110,7 @@ export default function InquiryForm() {
                     name="email"
                     type="email"
                     autoComplete="email"
+                    placeholder="alex.reyes@email.com"
                     value={inquiry.email}
                     onChange={updateInquiry}
                     aria-invalid={!!errors.email}
@@ -129,11 +131,12 @@ export default function InquiryForm() {
                     ))}
                 </select>
             </FormField>
-            <FormField id="inq-message" label="Your question" error={errors.message}>
+            <FormField id="inq-message" label="What's your question?" error={errors.message}>
                 <textarea
                     id="inq-message"
                     name="message"
                     rows="5"
+                    placeholder="Write your question here and we'll reply by email..."
                     value={inquiry.message}
                     onChange={updateInquiry}
                     aria-invalid={!!errors.message}
