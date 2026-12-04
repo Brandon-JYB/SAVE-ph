@@ -1,11 +1,13 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-
-/*  ---------- COMPONENTS/ACTIONS ----------  */
-import Checkbox from "../components/actions/Checkbox";
+import { AnimatePresence, motion } from "motion/react";
 
 /*  ---------- COMPONENTS/LAYOUT ----------  */
 import Section from "../components/layout/Section";
+
+/*  ---------- COMPONENTS/MOTION ----------  */
+import ScopeTransition from "../components/motion/ScopeTransition";
+import TabSelect from "../components/motion/TabSelect";
 
 /*  ---------- COMPONENTS/FORMS ----------  */
 import VolunteerRegisterForm from "./forms/VolunteerRegisterForm";
@@ -36,6 +38,20 @@ const MODES = [
     },
 ];
 
+const HEADER_VARIANTS = {
+    initial: { opacity: 0, y: 10 },
+    animate: {
+        opacity: 1,
+        y: 0,
+        transition: { duration: 0.24, ease: [0.22, 1, 0.36, 1] },
+    },
+    exit: {
+        opacity: 0,
+        y: -8,
+        transition: { duration: 0.16, ease: [0.4, 0, 1, 1] },
+    },
+};
+
 export default function ContactPage() {
     const [searchParams] = useSearchParams();
     const requestedMode = searchParams.get("mode");
@@ -43,43 +59,15 @@ export default function ContactPage() {
     const refCode = searchParams.get("ref") || "";
     const isValidMode = MODES.some((m) => m.id === requestedMode);
 
-    const [mode, setMode] = useState(isValidMode ? requestedMode : "register");
-    const modesRef = useRef(null);
-    const tabRefs = useRef({});
-    const [indicator, setIndicator] = useState({ left: 0, width: 0, ready: false });
+    const [mode, setMode] = useState(() =>
+        isValidMode ? requestedMode : "register"
+    );
 
     useEffect(() => {
-        if (isValidMode) setMode(requestedMode);
-    }, [requestedMode, isValidMode]);
-
-    useLayoutEffect(() => {
-        const container = modesRef.current;
-        const activeBtn = tabRefs.current[mode];
-        if (!container || !activeBtn) return;
-
-        const updateIndicator = () => {
-            setIndicator((prev) => ({
-                left: activeBtn.offsetLeft,
-                width: activeBtn.offsetWidth,
-                ready: prev.ready,
-            }));
-        };
-
-        updateIndicator();
-
-        const rafId = requestAnimationFrame(() => {
-            setIndicator((prev) => (prev.ready ? prev : { ...prev, ready: true }));
-        });
-
-        const observer = new ResizeObserver(updateIndicator);
-        observer.observe(container);
-        observer.observe(activeBtn);
-
-        return () => {
-            cancelAnimationFrame(rafId);
-            observer.disconnect();
-        };
-    }, [mode]);
+        if (isValidMode && requestedMode !== mode) {
+            setMode(requestedMode);
+        }
+    }, [requestedMode, isValidMode, mode]);
 
     const current = MODES.find((m) => m.id === mode);
 
@@ -87,59 +75,53 @@ export default function ContactPage() {
         <Section id="Contact" tone="dark">
             <div className="reg">
                 <header className="reg-header">
-                    <p className="reg-eyebrow">{current.eyebrow}</p>
-                    <h1>{current.title}</h1>
-                    <p className="reg-lede">{current.lede}</p>
+                    <AnimatePresence mode="wait" initial={false}>
+                        <motion.div
+                            key={current.id}
+                            variants={HEADER_VARIANTS}
+                            initial="initial"
+                            animate="animate"
+                            exit="exit"
+                        >
+                            <p className="reg-eyebrow">{current.eyebrow}</p>
+                            <h1>{current.title}</h1>
+                            <p className="reg-lede">{current.lede}</p>
+                        </motion.div>
+                    </AnimatePresence>
                 </header>
 
-                <div
-                    ref={modesRef}
+                <TabSelect
+                    layoutId="contact-mode-pill"
+                    items={MODES}
+                    activeId={mode}
+                    onSelect={setMode}
+                    ariaLabel="What would you like to do?"
                     className="reg-modes"
-                    role="group"
-                    aria-label="What would you like to do?"
-                >
-                    <span
-                        className={"reg-modes__indicator" + (indicator.ready ? " is-ready" : "")}
-                        aria-hidden="true"
-                        style={{
-                            width: `${indicator.width}px`,
-                            transform: `translateX(${indicator.left}px)`,
-                        }}
-                    />
-                    {MODES.map((m) => (
-                        <button
-                            key={m.id}
-                            ref={(el) => {
-                                tabRefs.current[m.id] = el;
-                            }}
-                            type="button"
-                            className={"reg-mode" + (mode === m.id ? " is-active" : "")}
-                            aria-pressed={mode === m.id}
-                            onClick={() => setMode(m.id)}
-                        >
-                            {m.label}
-                        </button>
-                    ))}
-                </div>
+                    tabClassName="reg-mode"
+                    labelClassName="reg-mode__label"
+                    indicatorClassName="reg-modes__indicator"
+                />
 
                 <div className="reg-card">
-                    {mode === "register" && (
-                        <VolunteerRegisterForm
-                            initialStep={isVerifiedReturn ? 3 : 0}
-                            initialRef={refCode}
-                            initialVerified={isVerifiedReturn}
-                        />
-                    )}
-                    {mode === "feedback" && (
-                        <div className="reg-panel">
-                            <FeedbackForm />
-                        </div>
-                    )}
-                    {mode === "inquiry" && (
-                        <div className="reg-panel">
-                            <InquiryForm />
-                        </div>
-                    )}
+                    <ScopeTransition activeKey={mode}>
+                        {mode === "register" && (
+                            <VolunteerRegisterForm
+                                initialStep={isVerifiedReturn ? 3 : 0}
+                                initialRef={refCode}
+                                initialVerified={isVerifiedReturn}
+                            />
+                        )}
+                        {mode === "feedback" && (
+                            <div className="reg-panel">
+                                <FeedbackForm />
+                            </div>
+                        )}
+                        {mode === "inquiry" && (
+                            <div className="reg-panel">
+                                <InquiryForm />
+                            </div>
+                        )}
+                    </ScopeTransition>
                 </div>
             </div>
         </Section>

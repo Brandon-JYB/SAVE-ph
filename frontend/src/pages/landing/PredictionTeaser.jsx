@@ -1,6 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
-import ArrowCircleIcon from "../../svg/ArrowCircleIcon";
 import {
     DATA_IS_SAMPLE,
     QUARTERS,
@@ -8,6 +6,8 @@ import {
     loadOptions,
     loadRegionForecast,
 } from "../../api/Predictions";
+import CtaButton from "../../components/actions/CtaButton";
+import Select from "../../components/actions/Select";
 
 export default function PredictionTeaser() {
     const rootRef = useRef(null);
@@ -82,10 +82,9 @@ export default function PredictionTeaser() {
                 <p>
                     The latest development in Artificial Intelligence has made it possible for us to help the farmers even more by providing an AI prediction model that predicts which plants are most optimal to plant within that quarter of the year based on historical data regarding weather, price, and other external factors.
                 </p>
-                <Link className="ai-btn" to="/predictions">
-                    <span className="ai-btn__text">Open the predictor</span>
-                    <ArrowCircleIcon className="ai-btn__icon" />
-                </Link>
+                <CtaButton baseClass="ai-btn" to="/predictions">
+                    View Predictions
+                </CtaButton>
             </div>
 
             {showCard && (
@@ -95,20 +94,17 @@ export default function PredictionTeaser() {
                         {DATA_IS_SAMPLE && <span className="teaser__sample">SAMPLE DATA</span>}
                     </div>
 
-                    <label className="teaser__field">
-                        <span className="teaser__sr">Region</span>
-                        <select
+                    <div className="teaser__field">
+                        <Select
                             className="teaser__select"
                             value={region}
-                            onChange={(event) => setRegion(event.target.value)}
+                            onValueChange={setRegion}
+                            options={regions}
+                            placeholder="Loading regions…"
                             disabled={!regions.length}
-                        >
-                            {!regions.length && <option>Loading regions…</option>}
-                            {regions.map((name) => (
-                                <option key={name} value={name}>{name}</option>
-                            ))}
-                        </select>
-                    </label>
+                            ariaLabel="Region"
+                        />
+                    </div>
 
                     <div className="teaser__quarters" role="group" aria-label="Quarter">
                         {QUARTERS.map((q) => (

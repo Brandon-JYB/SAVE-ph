@@ -9,7 +9,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    z-index: 100;
+    z-index: 1000;
 }
 
 .logo-container {
@@ -57,18 +57,19 @@
 
 .nav-indicator {
     position: absolute;
-    top: 7.5px;
-    left: 0;
-    height: 35px;
-    border-radius: 50px;
+    inset: 0;
+    border-radius: inherit;
     background-color: var(--color-major);
     box-shadow:
         inset 1px 2px 1px color-mix(in srgb, var(--color-light) 22%, transparent),
         inset -1px -1px 2px color-mix(in srgb, var(--color-dark) 30%, transparent);
-    opacity: 0;
     pointer-events: none;
     z-index: 0;
-    will-change: transform, width;
+}
+
+.nav-link__label {
+    position: relative;
+    z-index: 1;
 }
 
 .nav-indicator.is-visible {
@@ -100,7 +101,6 @@
     transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, text-shadow 0.2s ease;
 }
 
-/* the pill is the background now; the active link only changes its text color */
 .nav-links > a.is-active {
     color: var(--color-light);
 }
@@ -184,7 +184,6 @@
     background-color: var(--color-minor);
 }
 
-/* two soft rings that expand and fade out, one after the other */
 .status-pill__dot::before,
 .status-pill__dot::after {
     content: "";
@@ -207,15 +206,14 @@
 /* hamburger: hidden on desktop and tablet, shown by media.css on phones */
 .nav-burger {
     display: none;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 5px;
     width: 50px;
     height: 50px;
     padding: 0;
     border: 0;
     border-radius: 50%;
+    color: var(--color-major);
     background-color: var(--color-light);
     box-shadow:
         6px 8px 20px var(--shadow-strong, rgba(0, 0, 0, 0.14)),
@@ -230,14 +228,88 @@
     outline-offset: 3px;
 }
 
-.nav-burger__bar {
-    width: 20px;
-    height: 2.5px;
-    border-radius: 2px;
-    background-color: var(--color-major);
-    transition: transform 0.25s ease, opacity 0.2s ease;
+/* ---------- MOBILE FLOATING MENU ---------- */
+.nav-mobile {
+    position: absolute;
+    top: calc(100% + 0.625rem);
+    right: 0;
+    width: min(16.5rem, calc(100vw - 4%));
+    padding: 0.625rem;
+    box-sizing: border-box;
+    background-color: var(--color-light);
+    border-radius: 28px;
+    box-shadow:
+        6px 8px 20px var(--shadow-strong, rgba(0, 0, 0, 0.14)),
+        2px 3px 8px var(--shadow),
+        inset 1px 2px 1px color-mix(in srgb, var(--color-light) 70%, transparent),
+        inset -1px -1px 2px color-mix(in srgb, var(--color-dark) 20%, transparent);
+    z-index: 2;
 }
 
-.nav-burger[aria-expanded="true"] .nav-burger__bar:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
-.nav-burger[aria-expanded="true"] .nav-burger__bar:nth-child(2) { opacity: 0; }
-.nav-burger[aria-expanded="true"] .nav-burger__bar:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+.nav-mobile__list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.nav-mobile__item {
+    display: flex;
+}
+
+.nav-mobile__item--cta {
+    margin-top: 0.25rem;
+    padding-top: 0.45rem;
+    border-top: 1px solid color-mix(in srgb, var(--color-major) 12%, transparent);
+}
+
+.nav-mobile__link,
+.nav-mobile__contact {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 40px;
+    padding: 0 1rem;
+    box-sizing: border-box;
+    border-radius: 50px;
+    font-family: var(--font-normal), sans-serif;
+    font-size: 0.9375rem;
+    font-weight: 900;
+    text-decoration: none;
+    color: var(--color-major);
+    transition: color 0.2s ease;
+}
+
+.nav-mobile__link.is-active {
+    color: var(--color-light);
+}
+
+.nav-mobile__contact .special-bg {
+    position: absolute;
+    inset: 0;
+    background-color: var(--color-accent);
+    border-radius: 50px;
+    box-shadow:
+        inset 1px 2px 1px color-mix(in srgb, var(--color-light) 45%, transparent),
+        inset -1px -1px 2px color-mix(in srgb, var(--color-dark) 20%, transparent);
+    transition: background-color 0.25s ease;
+}
+
+.nav-mobile__contact span {
+    position: relative;
+    z-index: 2;
+    color: var(--color-major);
+    transition: color 0.25s ease;
+}
+
+.nav-mobile__contact:hover .special-bg {
+    background-color: var(--color-major);
+}
+
+.nav-mobile__contact:hover span {
+    color: var(--color-light);
+}

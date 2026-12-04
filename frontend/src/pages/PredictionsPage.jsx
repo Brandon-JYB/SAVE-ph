@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 
+import Select from "../components/actions/Select";
+
 /*  ---------- COMPONENTS/LAYOUT ----------  */
 import Section from "../components/layout/Section";
 
@@ -260,17 +262,14 @@ export default function PredictionsPage() {
                 <form className="pred-form" onSubmit={(event) => event.preventDefault()}>
                     <div className="pred-field">
                         <label htmlFor="pred-region">Region</label>
-                        <select
+                        <Select
                             id="pred-region"
                             value={region}
-                            onChange={(event) => setRegion(event.target.value)}
+                            onValueChange={setRegion}
+                            options={regions}
+                            placeholder={regions.length ? "Select your region" : "Loading regions…"}
                             disabled={!regions.length}
-                        >
-                            <option value="">{regions.length ? "Select your region" : "Loading regions…"}</option>
-                            {regions.map((name) => (
-                                <option key={name} value={name}>{name}</option>
-                            ))}
-                        </select>
+                        />
                     </div>
 
                     <fieldset className="pred-quarters">

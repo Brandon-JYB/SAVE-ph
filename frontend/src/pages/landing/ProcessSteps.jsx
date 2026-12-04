@@ -1,10 +1,10 @@
 import { useState } from "react";
 import AccordionItem from "../landing/AccordionItem";
-import MailIcon from "../../svg/MailIcon";
-import PinIcon from "../../svg/PinIcon";
-import ConfirmIcon from "../../svg/ConfirmIcon";
-import SendIcon from "../../svg/SendIcon";
-import HeartIcon from "../../svg/HeartIcon";
+import MailIcon from "../../components/svg/MailIcon";
+import PinIcon from "../../components/svg/PinIcon";
+import ConfirmIcon from "../../components/svg/ConfirmIcon";
+import SendIcon from "../../components/svg/SendIcon";
+import HeartIcon from "../../components/svg/HeartIcon";
 
 const PROCESS_STEPS = [
     {

@@ -1,4 +1,13 @@
-export default function PrivacyNotice({ id = "privacyAgreed", checked, onChange, error, purpose = "volunteer coordination" }) {
+/*  ---------- COMPONENTS/ACTIONS ----------  */
+import Checkbox from "../../components/actions/Checkbox";
+
+export default function PrivacyNotice({
+    id = "privacyAgreed",
+    checked,
+    onChange,
+    error,
+    purpose = "volunteer coordination",
+}) {
     return (
         <div className="reg-privacy">
             <p className="reg-privacy__text">
@@ -6,18 +15,19 @@ export default function PrivacyNotice({ id = "privacyAgreed", checked, onChange,
                 personal and contact details solely for {purpose}, email verification, and student-farm
                 safety coordination. Your data will never be sold or shared with unauthorized third parties.
             </p>
-            <label className="reg-check" htmlFor={id}>
-                <input
-                    id={id}
-                    name={id}
-                    type="checkbox"
-                    checked={checked}
-                    onChange={(e) => onChange(e.target.checked)}
-                    aria-invalid={!!error}
-                    aria-describedby={error ? `${id}-error` : undefined}
-                />
-                <span>I have read and agree to the SavePH Data Privacy Notice.</span>
-            </label>
+
+            <Checkbox
+                id={id}
+                name={id}
+                className="reg-check"
+                checked={checked}
+                onCheckedChange={onChange}
+                aria-invalid={!!error}
+                aria-describedby={error ? `${id}-error` : undefined}
+            >
+                I have read and agree to the SavePH Data Privacy Notice.
+            </Checkbox>
+
             {error && (
                 <p className="reg-error" id={`${id}-error`} role="alert">
                     {error}

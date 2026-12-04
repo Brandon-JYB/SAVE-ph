@@ -1,4 +1,4 @@
-import { createContext, useContext, useRef, useState } from "react";
+import { createContext, forwardRef, useContext, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { AnimatePresence, motion } from "motion/react";
 
@@ -8,13 +8,77 @@ export function usePageNavigate() {
     return useContext(PageTransitionContext);
 }
 
-function isSameRoute(to, currentPathname) {
-    const targetPath = new URL(to, window.location.origin).pathname;
-    return targetPath === currentPathname;
+function normalizePath(path) {
+    return path.replace(/\/+$/, "") || "/";
 }
 
-export function PageLink({ to, onClick, children, ...rest }) {
+function isSameRoute(to, currentPathname) {
+    const rawPath =
+        typeof to === "string"
+            ? new URL(to, window.location.origin).pathname
+            : to?.pathname ?? "";
+    return normalizePath(rawPath) === normalizePath(currentPathname);
+}
+
+function scrollToTarget(to, smooth = false, onDone) {
+    const url = new URL(
+        typeof to === "string" ? to : `${to.pathname ?? ""}${to.search ?? ""}${to.hash ?? ""}`,
+        window.location.origin
+    );
+
+    const performScroll = (target) => {
+        if (window.__lenis) {
+            window.__lenis.scrollTo(target, {
+                offset: typeof target === "number" ? 0 : -80,
+                immediate: !smooth,
+                force: true,
+            });
+        } else if (typeof target === "number") {
+            window.scrollTo({ top: target, behavior: smooth ? "smooth" : "auto" });
+        } else {
+            const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY - 80);
+            window.scrollTo({ top, behavior: smooth ? "smooth" : "auto" });
+        }
+    };
+
+    if (!url.hash) {
+        performScroll(0);
+        onDone?.();
+        return;
+    }
+
+    const targetId = decodeURIComponent(url.hash.slice(1));
+    let attempts = 0;
+    let lastTop = null;
+
+    const attemptScroll = () => {
+        const el = document.getElementById(targetId);
+
+        if (el) {
+            const top = Math.round(el.getBoundingClientRect().top + window.scrollY);
+            performScroll(el);
+
+            if (lastTop !== null && Math.abs(top - lastTop) < 2) {
+                onDone?.();
+                return;
+            }
+            lastTop = top;
+        }
+
+        if (attempts < 20) {
+            attempts += 1;
+            requestAnimationFrame(attemptScroll);
+        } else {
+            onDone?.();
+        }
+    };
+
+    requestAnimationFrame(attemptScroll);
+}
+
+export const PageLink = forwardRef(function PageLink({ to, onClick, children, ...rest }, ref) {
     const location = useLocation();
+    const navigate = useNavigate();
     const triggerTransition = usePageNavigate();
 
     const handleClick = (e) => {
@@ -31,18 +95,29 @@ export function PageLink({ to, onClick, children, ...rest }) {
             return;
         }
 
-        if (isSameRoute(to, location.pathname)) return;
+        if (isSameRoute(to, location.pathname)) {
+            e.preventDefault();
+            const target =
+                typeof to === "string"
+                    ? to
+                    : `${to.pathname ?? ""}${to.search ?? ""}${to.hash ?? ""}`;
+            if (target !== `${location.pathname}${location.search}${location.hash}`) {
+                navigate(to, { replace: true });
+            }
+            scrollToTarget(to, true);
+            return;
+        }
 
         e.preventDefault();
         triggerTransition(to);
     };
 
     return (
-        <Link to={to} onClick={handleClick} {...rest}>
+        <Link ref={ref} to={to} onClick={handleClick} {...rest}>
             {children}
         </Link>
     );
-}
+});
 
 export function PageTransitionProvider({ children }) {
     const navigate = useNavigate();
@@ -62,8 +137,9 @@ export function PageTransitionProvider({ children }) {
 
         if (curtain.phase === "covering") {
             navigate(curtain.to);
-            window.scrollTo(0, 0);
-            setCurtain((prev) => (prev ? { ...prev, phase: "revealing" } : null));
+            scrollToTarget(curtain.to, false, () => {
+                setCurtain((prev) => (prev ? { ...prev, phase: "revealing" } : null));
+            });
         } else {
             isTransitioning.current = false;
             setCurtain(null);
