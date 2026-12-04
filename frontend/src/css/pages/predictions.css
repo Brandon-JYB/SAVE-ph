@@ -1,12 +1,12 @@
 /*  ---------- PREDICTIONS PAGE ----------  */
 .pred {
-    max-width: 1040px;
+    max-width: 1080px;
     margin: 0 auto;
     font-family: var(--font-normal), sans-serif;
 }
 
 .pred-header {
-    margin-bottom: 2rem;
+    margin-bottom: 1.75rem;
     text-align: center;
 }
 
@@ -35,30 +35,35 @@
     color: var(--color-gray);
 }
 
-/* ---------- inputs ---------- */
+/* ---------- sticky control bar ---------- */
 .pred-form {
+    position: sticky;
+    top: 5rem;
+    z-index: 20;
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
     gap: 1.25rem;
     align-items: end;
-    padding: 1.5rem;
-    background: var(--color-light);
-    border: 1px solid var(--color-rule);
+    padding: 1.2rem 1.4rem;
+    background: color-mix(in srgb, var(--color-light) 94%, var(--color-mint));
+    backdrop-filter: blur(10px);
+    border: 1.5px solid color-mix(in srgb, var(--color-major) 18%, transparent);
+    border-top: 4px solid var(--color-major);
     border-radius: 1.5rem;
-    box-shadow: 0 8px 24px var(--shadow-medium);
+    box-shadow: 0 12px 28px var(--shadow-medium);
 }
 
 .pred-field select,
 .pred-field .ui-select__trigger {
-    padding: 0.8rem 0.9rem;
-    border-radius: 0.75rem;
+    padding: 0.78rem 0.95rem;
+    border-radius: 0.85rem;
 }
 
 .pred-field,
 .pred-quarters {
     display: flex;
     flex-direction: column;
-    gap: 0.4rem;
+    gap: 0.45rem;
     min-width: 0;
     margin: 0;
     padding: 0;
@@ -68,8 +73,10 @@
 .pred-field label,
 .pred-quarters legend {
     padding: 0;
-    font-weight: 600;
-    color: var(--color-dark);
+    font-family: var(--font-title), sans-serif;
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--color-deep);
 }
 
 .pred-field select {
@@ -80,11 +87,14 @@
     color: var(--color-dark);
     background: var(--color-light);
     border: 1.5px solid var(--color-rule);
-    border-radius: 0.75rem;
+    border-radius: 0.85rem;
 }
 
 .pred-field select:focus-visible,
-.pred-pick:focus-visible {
+.pred-pick:focus-visible,
+.pred-stepper__btn:focus-visible,
+.pred-legend__item:focus-visible,
+.pred-rain-tab:focus-visible {
     outline: 3px solid var(--color-accent);
     outline-offset: 2px;
 }
@@ -92,7 +102,11 @@
 .pred-quarters__row {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0.5rem;
+    gap: 0.4rem;
+    padding: 0.25rem;
+    background: color-mix(in srgb, var(--color-mint) 55%, var(--color-cream));
+    border: 1px solid color-mix(in srgb, var(--color-major) 16%, transparent);
+    border-radius: 0.95rem;
 }
 
 .pred-quarter {
@@ -106,64 +120,67 @@
     pointer-events: none;
 }
 
-.pred-quarter > span {
+.pred-quarter__pill {
+    position: absolute;
+    inset: 0;
+    border-radius: 0.75rem;
+    background: var(--color-major);
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--color-deep) 26%, transparent);
+    z-index: 0;
+}
+
+.pred-quarter__inner {
+    position: relative;
+    z-index: 1;
     display: grid;
     justify-items: center;
-    align-content: start;
+    align-content: center;
     gap: 0.1rem;
     height: 100%;
     box-sizing: border-box;
-    padding: 0.55rem 0.4rem;
-    border: 2px solid var(--color-rule);
-    border-radius: 0.9rem;
-    transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+    padding: 0.48rem 0.35rem;
+    border-radius: 0.75rem;
+    color: var(--color-deep);
+    transition: color 0.18s ease, background-color 0.18s ease;
 }
 
-.pred-quarter strong {
+.pred-quarter:not(.is-checked):hover .pred-quarter__inner {
+    background: color-mix(in srgb, var(--color-light) 65%, transparent);
+}
+
+.pred-quarter__inner strong {
     font-family: var(--font-title), sans-serif;
-    font-size: 1rem;
+    font-size: 0.98rem;
 }
 
-.pred-quarter small {
+.pred-quarter__inner small {
     font-family: var(--font-detail), monospace;
-    font-size: 0.7rem;
+    font-size: 0.68rem;
     color: var(--color-gray);
 }
 
-.pred-quarter em {
-    margin-top: 0.25rem;
-    padding: 0.1rem 0.5rem;
-    border-radius: 999px;
-    background: var(--color-mint);
-    color: var(--color-major);
-    font-family: var(--font-detail), monospace;
-    font-size: 0.65rem;
-    font-style: normal;
-}
-
-.pred-quarter input:checked + span {
-    background: var(--color-major);
-    border-color: var(--color-major);
+.pred-quarter.is-checked .pred-quarter__inner {
     color: var(--color-light);
 }
 
-.pred-quarter input:checked + span small {
+.pred-quarter.is-checked .pred-quarter__inner small {
     color: var(--color-mint);
 }
 
-.pred-quarter input:focus-visible + span {
+.pred-quarter input:focus-visible ~ .pred-quarter__inner {
     outline: 3px solid var(--color-accent);
     outline-offset: 2px;
 }
 
-/* ---------- results ---------- */
+/* ---------- results & summary ---------- */
 .pred-results {
     margin-top: 2rem;
 }
 
 .pred-state {
-    padding: 2.5rem 1.5rem;
+    padding: 2.75rem 1.5rem;
     text-align: center;
+    background: var(--color-light);
     color: var(--color-gray);
     border: 2px dashed var(--color-rule);
     border-radius: 1.5rem;
@@ -173,6 +190,7 @@
     display: block;
     margin-bottom: 0.35rem;
     font-family: var(--font-title), sans-serif;
+    font-size: 1.15rem;
     color: var(--color-deep);
 }
 
@@ -187,40 +205,145 @@
 .pred-summary {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
+    align-items: flex-end;
     justify-content: space-between;
-    gap: 0.75rem 1rem;
+    gap: 0.85rem 1.25rem;
     margin-bottom: 1.25rem;
+}
+
+.pred-summary__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-bottom: 0.2rem;
+    font-family: var(--font-detail), monospace;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-minor);
 }
 
 .pred-summary h2 {
     margin: 0;
     font-family: var(--font-title), sans-serif;
     font-weight: 800;
-    font-size: clamp(1.3rem, 2.6vw, 1.8rem);
+    font-size: clamp(1.35rem, 2.6vw, 1.85rem);
     color: var(--color-deep);
 }
 
 .pred-season {
     margin: 0.25rem 0 0;
-    font-size: 0.95rem;
+    font-size: 0.96rem;
     color: var(--color-gray);
 }
 
+.pred-summary__actions {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+}
+
 .pred-sample {
-    padding: 0.3rem 0.7rem;
+    padding: 0.34rem 0.75rem;
     border-radius: 999px;
     background: var(--color-accent);
-    color: var(--color-major);
+    color: var(--color-deep);
     font-family: var(--font-detail), monospace;
-    font-size: 0.72rem;
+    font-size: 0.7rem;
+    font-weight: 700;
     letter-spacing: 0.12em;
 }
 
+.pred-stepper {
+    display: inline-flex;
+    gap: 0.35rem;
+}
+
+.pred-stepper__btn {
+    padding: 0.42rem 0.8rem;
+    background: var(--color-light);
+    border: 1.5px solid color-mix(in srgb, var(--color-major) 24%, transparent);
+    border-radius: 999px;
+    font-family: var(--font-normal), sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--color-major);
+    cursor: pointer;
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        color 0.18s ease;
+}
+
+.pred-stepper__btn:hover {
+    background: var(--color-major);
+    border-color: var(--color-major);
+    color: var(--color-light);
+}
+
+/* ---------- KPI strip ---------- */
+.pred-kpis {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.pred-kpi {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 1rem 1.25rem;
+    background: var(--color-light);
+    border: 1.5px solid color-mix(in srgb, var(--color-major) 14%, transparent);
+    border-radius: 18px;
+    box-shadow: 0 6px 18px var(--shadow-light);
+}
+
+.pred-kpi--accent {
+    background: color-mix(in srgb, var(--color-mint) 62%, var(--color-light));
+    border-color: color-mix(in srgb, var(--color-major) 28%, transparent);
+}
+
+.pred-kpi__label {
+    font-family: var(--font-detail), monospace;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--color-minor);
+}
+
+.pred-kpi__value {
+    font-family: var(--font-title), sans-serif;
+    font-size: clamp(1.2rem, 2vw, 1.5rem);
+    font-weight: 800;
+    line-height: 1.15;
+    color: var(--color-deep);
+    font-variant-numeric: tabular-nums;
+}
+
+.pred-kpi__value small {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--color-gray);
+}
+
+.pred-kpi__sub {
+    font-size: 0.84rem;
+    color: var(--color-gray);
+}
+
+.pred-kpi__sub b {
+    color: var(--color-major);
+}
+
+/* ---------- 2x2 balanced dashboard grid ---------- */
 .pred-grid {
     display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.25fr);
     gap: 20px;
+    align-items: stretch;
 }
 
 .pred-card {
@@ -229,56 +352,68 @@
     flex-direction: column;
     box-sizing: border-box;
     min-width: 0;
-    padding: clamp(20px, 2.4vw, 32px);
+    padding: clamp(20px, 2.4vw, 28px);
     background: var(--color-light);
-    border: 1px solid var(--shadow-light);
+    border: 1.5px solid color-mix(in srgb, var(--color-major) 12%, transparent);
     border-radius: 24px;
     box-shadow: 0px 8px 24px var(--shadow-light);
     color: var(--color-dark);
 }
 
-.pred-card--picks   { grid-column: span 5; }
-.pred-card--price   { grid-column: span 7; }
-.pred-card--weather { grid-column: span 7; }
-.pred-card--note    { grid-column: span 5; background: var(--color-mint); border-color: var(--color-mint); }
+.pred-card--picks {
+    border-top: 4px solid var(--color-accent);
+}
+
+.pred-card__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
 
 .pred-label {
-    align-self: flex-end;
+    display: block;
     font-family: var(--font-detail), monospace;
-    font-size: 0.7rem;
+    font-size: 0.68rem;
+    font-weight: 700;
     letter-spacing: 0.14em;
     color: var(--color-muted);
 }
 
-.pred-card--note .pred-label {
-    color: var(--color-major);
-}
-
 .pred-card h3 {
-    margin: 0.25rem 0 1rem;
+    margin: 0.2rem 0 0;
     font-family: var(--font-title), sans-serif;
     font-weight: 800;
-    font-size: 1.3rem;
-    color: var(--color-major);
+    font-size: 1.28rem;
+    color: var(--color-deep);
 }
 
-.pred-card--note p {
-    margin: 0 0 0.75rem;
-    font-size: 0.95rem;
-    line-height: 1.55;
-    color: var(--color-dark);
+.pred-hint {
+    flex-shrink: 0;
+    padding: 0.22rem 0.6rem;
+    border-radius: 999px;
+    background: var(--color-cream);
+    font-family: var(--font-detail), monospace;
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--color-minor);
 }
 
 .pred-caption {
-    margin: 0.75rem 0 0;
-    font-size: 0.9rem;
+    margin: auto 0 0;
+    padding-top: 0.75rem;
+    font-size: 0.88rem;
     line-height: 1.5;
     color: var(--color-gray);
 }
 
 /* ---------- top picks ---------- */
 .pred-picks {
+    flex: 1;
     display: grid;
+    align-content: space-between;
     gap: 0.75rem;
     margin: 0;
     padding: 0;
@@ -290,24 +425,28 @@
     align-items: flex-start;
     gap: 0.9rem;
     width: 100%;
-    padding: 0.9rem 1rem;
+    padding: 0.95rem 1rem;
     text-align: left;
     font: inherit;
     color: var(--color-dark);
-    background: var(--color-light);
-    border: 2px solid var(--color-rule);
-    border-radius: 1rem;
+    background: var(--color-cream);
+    border: 2px solid transparent;
+    border-radius: 1.05rem;
     cursor: pointer;
-    transition: border-color 0.15s, background-color 0.15s;
+    transition:
+        border-color 0.18s ease,
+        background-color 0.18s ease,
+        box-shadow 0.18s ease;
 }
 
 .pred-pick:hover {
-    border-color: var(--color-minor);
+    border-color: color-mix(in srgb, var(--color-major) 30%, transparent);
 }
 
 .pred-pick.is-selected {
-    border-color: var(--color-accent);
-    background: var(--color-cream);
+    border-color: var(--color-major);
+    background: color-mix(in srgb, var(--color-mint) 55%, var(--color-light));
+    box-shadow: 0 6px 16px var(--shadow-light);
 }
 
 .pred-pick__rank {
@@ -316,13 +455,13 @@
     flex-shrink: 0;
     width: 2.2rem;
     height: 2.2rem;
-    border-radius: 50%;
+    border-radius: 12px;
     color: var(--color-light);
     font-family: var(--font-title), sans-serif;
     font-weight: 800;
 }
 
-/* same colors as the matching lines in the price chart */
+/* Same colors as the matching lines in the price chart */
 .pred-pick__rank--1 { background: var(--color-major); }
 .pred-pick__rank--2 { background: var(--color-accent-deep); }
 .pred-pick__rank--3 { background: var(--color-minor); }
@@ -330,31 +469,53 @@
 .pred-pick__main {
     display: grid;
     flex: 1;
-    gap: 0.35rem;
+    gap: 0.4rem;
     min-width: 0;
 }
 
 .pred-pick__top {
     display: flex;
-    align-items: baseline;
+    align-items: center;
     justify-content: space-between;
-    gap: 0.75rem;
+    gap: 0.65rem;
+}
+
+.pred-pick__title {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-width: 0;
 }
 
 .pred-pick__name {
     font-family: var(--font-title), sans-serif;
+    font-size: 1.02rem;
     font-weight: 700;
+    color: var(--color-deep);
+}
+
+.pred-pick__badge {
+    padding: 0.14rem 0.45rem;
+    border-radius: 6px;
+    background: var(--color-major);
+    color: var(--color-light);
+    font-family: var(--font-detail), monospace;
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
 }
 
 .pred-score {
     font-family: var(--font-title), sans-serif;
+    font-size: 1.05rem;
     font-weight: 800;
-    color: var(--color-major);
+    font-variant-numeric: tabular-nums;
+    color: var(--color-deep);
 }
 
 .pred-score small {
     font-family: var(--font-detail), monospace;
-    font-size: 0.65rem;
+    font-size: 0.66rem;
     font-weight: 400;
     color: var(--color-muted);
 }
@@ -363,16 +524,22 @@
     display: block;
     height: 8px;
     border-radius: 999px;
-    background: var(--color-mint);
+    background: color-mix(in srgb, var(--color-major) 18%, var(--color-light));
     overflow: hidden;
 }
 
 .pred-conf__fill {
     display: block;
+    width: 100%;
     height: 100%;
     border-radius: 999px;
-    background: var(--color-major);
+    transform-origin: left center;
+    will-change: transform;
 }
+
+.pred-conf__fill--1 { background: var(--color-major); }
+.pred-conf__fill--2 { background: var(--color-accent-deep); }
+.pred-conf__fill--3 { background: var(--color-minor); }
 
 .pred-pick__meta {
     display: flex;
@@ -380,7 +547,7 @@
     justify-content: space-between;
     gap: 0.25rem 0.75rem;
     font-family: var(--font-detail), monospace;
-    font-size: 0.72rem;
+    font-size: 0.73rem;
     letter-spacing: 0.04em;
     color: var(--color-gray);
 }
@@ -388,6 +555,7 @@
 .pred-trend {
     font-family: var(--font-detail), monospace;
     font-size: 0.72rem;
+    font-weight: 700;
     letter-spacing: 0.04em;
 }
 
@@ -395,33 +563,52 @@
 .pred-trend--down { color: var(--color-error); }
 .pred-trend--flat { color: var(--color-gray); }
 
-/* ---------- chart cards ---------- */
+/* ---------- chart cards & interactive legend ---------- */
 .pred-chart-scroll {
-    overflow-x: auto;                 /* on phones the chart scrolls sideways instead of shrinking its text */
+    overflow-x: auto;
 }
 
 .pred-legend {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem 1.25rem;
-    margin: 0.75rem 0 0;
-    padding: 0;
-    list-style: none;
-    font-family: var(--font-detail), monospace;
-    font-size: 0.72rem;
-    letter-spacing: 0.06em;
-    color: var(--color-gray);
+    gap: 0.5rem;
+    margin: auto 0 0;
+    padding-top: 0.85rem;
 }
 
 .pred-legend__item {
-    display: flex;
+    display: inline-flex;
     align-items: center;
     gap: 0.45rem;
+    padding: 0.35rem 0.75rem;
+    background: var(--color-cream);
+    border: 1.5px solid transparent;
+    border-radius: 999px;
+    font-family: var(--font-detail), monospace;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--color-gray);
+    cursor: pointer;
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        color 0.18s ease;
+}
+
+.pred-legend__item:hover {
+    color: var(--color-deep);
+}
+
+.pred-legend__item.is-active {
+    background: color-mix(in srgb, var(--color-mint) 55%, var(--color-light));
+    border-color: var(--line);
+    color: var(--color-deep);
 }
 
 .pred-legend__item::before {
     content: "";
-    width: 1.6rem;
+    width: 1.35rem;
     border-top: 3px solid var(--line);
 }
 
@@ -430,16 +617,91 @@
 .pred-legend__item--3 { --line: var(--color-minor); }
 .pred-legend__item--3::before { border-top-style: dashed; }
 
+/* Interactive quarter pills inside weather card */
+.pred-rain-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.4rem;
+    margin-top: 0.75rem;
+}
+
+.pred-rain-tab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.1rem;
+    padding: 0.42rem 0.3rem;
+    background: var(--color-cream);
+    border: 1.5px solid transparent;
+    border-radius: 0.75rem;
+    font: inherit;
+    color: var(--color-deep);
+    cursor: pointer;
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease;
+}
+
+.pred-rain-tab strong {
+    font-family: var(--font-title), sans-serif;
+    font-size: 0.85rem;
+}
+
+.pred-rain-tab span {
+    font-family: var(--font-detail), monospace;
+    font-size: 0.66rem;
+    color: var(--color-gray);
+}
+
+.pred-rain-tab:hover {
+    border-color: color-mix(in srgb, var(--color-major) 28%, transparent);
+}
+
+.pred-rain-tab.is-active {
+    background: color-mix(in srgb, var(--color-accent) 26%, var(--color-cream));
+    border-color: var(--color-accent-deep);
+}
+
+/* ---------- methodology note (Row 2, Right) ---------- */
+.pred-card--note {
+    background: var(--color-mint);
+    border-color: color-mix(in srgb, var(--color-major) 20%, transparent);
+}
+
+.pred-card--note .pred-label {
+    color: var(--color-major);
+}
+
+.pred-note__body {
+    display: grid;
+    gap: 0.75rem;
+}
+
+.pred-card--note p {
+    margin: 0;
+    font-size: 0.94rem;
+    line-height: 1.58;
+    color: var(--color-deep);
+}
+
+.pred-note__demo {
+    padding: 0.7rem 0.85rem;
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--color-light) 65%, transparent);
+    font-weight: 600;
+    color: var(--color-major);
+}
+
 /* ---------- charts (drawn by PriceChart and RainChart) ---------- */
 .chart {
     display: block;
     width: 100%;
     height: auto;
-    min-width: 440px;
+    min-width: 340px;
 }
 
 .chart--rain {
-    min-width: 320px;
+    min-width: 260px;
 }
 
 .chart__grid {

@@ -49,11 +49,13 @@
         align-self: center;
     }
 
-    .pred-card--picks,
-    .pred-card--price,
-    .pred-card--weather,
-    .pred-card--note {
-        grid-column: span 12;
+    .pred-form {
+        position: static;
+        grid-template-columns: 1fr;
+    }
+
+    .pred-grid {
+        grid-template-columns: 1fr;
     }
 }
 
@@ -78,8 +80,23 @@
     }
 
     #Home {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
         width: 100%;
         max-width: 100%;
+        min-height: 100svh;
+        margin: 0;
+        padding: calc(env(safe-area-inset-top, 0px) + 5.25rem) 1.25rem
+            calc(env(safe-area-inset-bottom, 0px) + 2.5rem);
+        border-radius: 0;
+    }
+
+    .hero__content {
+        width: 100%;
+        max-width: 32rem;
+        margin: 0 auto;
+        padding: 0;
     }
 
     .program-header,
@@ -91,17 +108,22 @@
         margin-bottom: 2.5rem;
     }
 
-    .hero__content {
-        padding-left: 0;
-        padding-top: 4dvh;
-    }
-
     .about-hero {
         grid-template-columns: 1fr;
     }
 
     .about-collage {
         min-height: 20rem;
+    }
+
+    .about-track {
+        grid-template-columns: 1fr;
+    }
+
+    .about-track__list {
+        padding: 1rem 0 0;
+        border-left: 0;
+        border-top: 1px solid var(--color-tagline-opacity);
     }
 
     .about-pillars {
@@ -121,17 +143,21 @@
         height: 10rem;
     }
 
-    .acc--process .acc__head {
-        padding: 0.875rem 1rem;
+    .process-steps-container {
+        --step-pad-x: 1rem;
+        --step-pad-y: 0.875rem;
+        --step-num-w: 1.55rem;
+        --step-icon-w: 2.375rem;
+        --step-gap: 0.75rem;
+        --step-gap-y: 0.65rem;
     }
 
-    .acc--process .acc__label {
-        gap: 0.75rem;
+    .step-rail {
+        display: none;
     }
 
-    .step-icon {
-        width: 2.375rem;
-        height: 2.375rem;
+    .acc--process .step-body {
+        padding: 0 var(--step-pad-x) 1.125rem var(--step-pad-x);
     }
 
     .acc__inner p {
@@ -147,10 +173,12 @@
     }
 
     .teaser__row {
-        grid-template-columns: 1.5rem 4.4rem minmax(0, 1fr) 1.8rem;
+        grid-template-columns: 1.75rem minmax(0, 1fr) auto;
+        gap: 0.6rem;
+        padding: 0.65rem 0.75rem;
     }
 
-    .pred-form {
+    .pred-kpis {
         grid-template-columns: 1fr;
     }
 
@@ -235,6 +263,7 @@
         font-size: 0.6875rem;
         letter-spacing: 0.125rem;
     }
+    
 }
 
 /* ------------------------------ COMPACT PHONE (≤ 640px) ------------------------------ */
@@ -281,7 +310,7 @@
         grid-template-columns: 1fr;
         gap: 0.75rem;
     }
-    
+
     .reg-farms {
         grid-template-columns: 1fr;
         max-height: 24rem;
@@ -320,6 +349,18 @@
 
 /* ------------------------------ SMALL PHONE (≤ 540px) ------------------------------ */
 @media (max-width: 540px) {
+    #Home {
+        padding-inline: 1rem;
+    }
+
+    .farmer-call__highlights {
+        grid-template-columns: 1fr;
+    }
+
+    .farmer-call__perk-top {
+        flex-wrap: wrap;
+    }
+
     .reg-modes {
         box-sizing: border-box;
         width: 100%;
@@ -372,6 +413,11 @@
     .acc__panel,
     .acc__plus,
     .acc__minus,
+    .acc--process,
+    .step-icon,
+    .farmer-call__perk,
+    .pred-pick,
+    .pred-quarter__inner,
     .chart__series,
     .chart__bar {
         transition: none;

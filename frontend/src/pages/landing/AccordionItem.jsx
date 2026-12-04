@@ -1,6 +1,6 @@
 import { useId } from "react";
-import PlusIcon from "../../components/svg/PlusIcon";
-import MinusIcon from "../../components/svg/MinusIcon";
+import UseAnimations from "react-useanimations";
+import plusToX from "react-useanimations/lib/plusToX";
 
 export default function AccordionItem({ className = "", header, open, onToggle, children }) {
     const panelId = useId();
@@ -16,8 +16,13 @@ export default function AccordionItem({ className = "", header, open, onToggle, 
             >
                 <span className="acc__label">{header}</span>
                 <span className="acc__toggle" aria-hidden="true">
-                    <PlusIcon className="acc__plus" />
-                    <MinusIcon className="acc__minus" />
+                    <UseAnimations
+                        animation={plusToX}
+                        size={32}
+                        reverse={open}
+                        strokeColor="currentColor"
+                        wrapperStyle={{ pointerEvents: "none" }}
+                    />
                 </span>
             </button>
 

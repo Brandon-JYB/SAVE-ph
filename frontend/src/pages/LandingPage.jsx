@@ -1,14 +1,12 @@
 import { motion, useScroll } from "motion/react";
 
-/*  ---------- COMPONENTS/ACTIONS ----------  */
-import CtaButton from "../components/actions/CtaButton";
-
 /*  ---------- COMPONENTS/LAYOUT ----------  */
 import Section from "../components/layout/Section";
 
 /*  ---------- COMPONENTS/LANDING ----------  */
 import HeroSection from "./landing/HeroSection";
 import About from "./landing/About";
+import Farmers from "./landing/Farmers";
 import WhyCarousel from "./landing/WhyCarousel";
 import ProcessSteps from "./landing/ProcessSteps";
 import PredictionTeaser from "./landing/PredictionTeaser";
@@ -57,57 +55,7 @@ function LandingPage() {
             </Section>
 
             {/*  ---------- REGISTER FARM ----------  */}
-            <Section id="Farmers" tone="dark" watermark="FARM">
-                <div className="farmer-header">
-                    <span className="subtitle">own a local farm?</span>
-                    <h2>HOST STUDENT VOLUNTEERS</h2>
-                    <p>cultivating stronger harvests together</p>
-                </div>
-
-                <div className="farmer-call">
-                    <div className="farmer-call__copy">
-                        <span className="farmer-call__badge">PARTNER PROGRAM</span>
-                        <p>
-                            Partner with SavePH to welcome safety-vetted college volunteers for planting and harvest seasons, plus unlock quarterly AI crop insights for your region.
-                        </p>
-
-                        <CtaButton to="/farmer-signup" className="farmer-call__btn">
-                            Register Your Farm
-                        </CtaButton>
-                    </div>
-
-                    <div className="farmer-call__card">
-                        <div className="farmer-call__card-head">
-                            <span className="bento__label">PARTNER ONBOARDING</span>
-                            <span className="farmer-call__chip">HOST PERKS</span>
-                        </div>
-
-                        <ul className="farmer-call__perks">
-                            <li className="farmer-call__perk">
-                                <span className="farmer-call__num" aria-hidden="true">1</span>
-                                <div>
-                                    <strong>Extra Hands</strong>
-                                    <span>Scheduled student groups matched to your farm's daily capacity.</span>
-                                </div>
-                            </li>
-                            <li className="farmer-call__perk">
-                                <span className="farmer-call__num" aria-hidden="true">2</span>
-                                <div>
-                                    <strong>Safety-First</strong>
-                                    <span>Clear boundaries: zero heavy machinery or chemical handling.</span>
-                                </div>
-                            </li>
-                            <li className="farmer-call__perk">
-                                <span className="farmer-call__num" aria-hidden="true">3</span>
-                                <div>
-                                    <strong>Crop Analytics</strong>
-                                    <span>Regional quarterly price and rainfall outlooks.</span>
-                                </div>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </Section>
+            <Farmers />
 
             {/*  ---------- QUESTIONS ----------  */}
             <Section id="Questions" tone="mint" watermark="ASK">

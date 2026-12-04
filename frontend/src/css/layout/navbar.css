@@ -16,15 +16,17 @@
     align-items: center;
     color: var(--color-light);
     display: flex;
+    margin-top: 0.625rem;
     position: relative;
     z-index: 1;
 }
 
 .logo-container img {
-    padding-top: 0.625rem;
     width: 60px;
     height: 60px;
     max-width: 60px;
+    aspect-ratio: 1 / 1;
+    flex-shrink: 0;
     border-radius: 50%;
     object-fit: cover;
     filter: drop-shadow(4px 6px 12px var(--shadow));

@@ -53,7 +53,7 @@ const HEADER_VARIANTS = {
 };
 
 export default function ContactPage() {
-    const [searchParams] = useSearchParams();
+    const [searchParams, setSearchParams] = useSearchParams();
     const requestedMode = searchParams.get("mode");
     const isVerifiedReturn = searchParams.get("verified") === "1";
     const refCode = searchParams.get("ref") || "";
@@ -64,10 +64,24 @@ export default function ContactPage() {
     );
 
     useEffect(() => {
-        if (isValidMode && requestedMode !== mode) {
+        if (isValidMode) {
             setMode(requestedMode);
         }
-    }, [requestedMode, isValidMode, mode]);
+    }, [requestedMode, isValidMode]);
+
+    function handleModeChange(nextMode) {
+        setMode(nextMode);
+        setSearchParams(
+            (prev) => {
+                const next = new URLSearchParams(prev);
+                next.set("mode", nextMode);
+                next.delete("verified");
+                next.delete("ref");
+                return next;
+            },
+            { replace: true }
+        );
+    }
 
     const current = MODES.find((m) => m.id === mode);
 
@@ -94,7 +108,7 @@ export default function ContactPage() {
                     layoutId="contact-mode-pill"
                     items={MODES}
                     activeId={mode}
-                    onSelect={setMode}
+                    onSelect={handleModeChange}
                     ariaLabel="What would you like to do?"
                     className="reg-modes"
                     tabClassName="reg-mode"

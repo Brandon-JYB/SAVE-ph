@@ -143,19 +143,3 @@
         var(--bevel-light-card),
         var(--bevel-shadow);
 }
-
-@media (max-width: 540px) {
-    .reg-modes {
-        box-sizing: border-box;
-        width: 100%;
-        border-radius: 16px;
-    }
-
-    .reg-mode {
-        flex: 1;
-        min-width: 0;
-        padding: 0.6rem 0.5rem;
-        font-size: 0.875rem;
-        border-radius: 11px;
-    }
-}
