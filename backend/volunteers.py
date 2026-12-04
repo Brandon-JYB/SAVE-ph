@@ -10,9 +10,8 @@ from fastapi import APIRouter, HTTPException, Query, Response
 from postgrest.exceptions import APIError
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 from pydantic.alias_generators import to_camel
-from fastapi import APIRouter, HTTPException, Query, Request, Response
 
-from db import get_db
+from db import get_db, get_auth_client
 
 router = APIRouter()
 
@@ -93,6 +92,15 @@ class InquiryIn(CamelModel):
         return v
 
 
+class VerifyOtpIn(CamelModel):
+    email: str
+    token: str
+
+
+class ResendOtpIn(CamelModel):
+    email: str
+
+
 def _new_code() -> str:
     return "SAVE-" + "".join(secrets.choice(CODE_ALPHABET) for _ in range(8))
 
@@ -113,8 +121,9 @@ def list_farms(date: Optional[date] = Query(None, description="Show spots left f
 
 @router.post("/registrations", status_code=201)
 def create_registration(body: RegistrationIn):
+    code = None
     for _ in range(3):  # retry in the (very unlikely) event of a reference-code clash
-        code = _new_code()
+        candidate = _new_code()
         try:
             get_db().rpc("register_volunteer", {
                 "p_full_name": body.full_name,
@@ -124,9 +133,10 @@ def create_registration(body: RegistrationIn):
                 "p_preferred_date": body.preferred_date.isoformat(),
                 "p_email_updates": body.email_updates,
                 "p_sms_updates": body.sms_updates,
-                "p_reference_code": code,
+                "p_reference_code": candidate,
             }).execute()
-            return {"referenceCode": code}
+            code = candidate
+            break
         except APIError as exc:
             if exc.message == "farm_not_found":
                 raise HTTPException(404, "That farm isn't available.")
@@ -137,7 +147,24 @@ def create_registration(body: RegistrationIn):
             if exc.code == "23505" and "reference_code" in (exc.message or ""):
                 continue
             raise _db_error(exc)
-    raise HTTPException(500, "Couldn't create a reference code. Please try again.")
+
+    if code is None:
+        raise HTTPException(500, "Couldn't create a reference code. Please try again.")
+
+    # Send the OTP email. The registration is already saved, so a failure here
+    # shouldn't block the user: they can press "Resend" on the verify page.
+    try:
+        get_auth_client().auth.sign_in_with_otp({
+            "email": body.email,
+            "options": {
+                "should_create_user": True,
+                "data": {"full_name": body.full_name, "reference": code},
+            },
+        })
+    except Exception as exc:
+        print(f"OTP send error: {exc}")
+
+    return {"referenceCode": code}
 
 
 @router.patch("/registrations/{reference_code}/contact", status_code=204)
@@ -192,67 +219,11 @@ def create_inquiry(body: InquiryIn):
         raise _db_error(exc)
     return {"ok": True}
 
-@router.post("/registrations", status_code=201)
-def create_registration(body: RegistrationIn, request: Request):
-    frontend_origin = request.headers.get("origin") or "http://localhost:5173"
-
-    for _ in range(3):
-        code = _new_code()
-        try:
-            db = get_db()
-            db.rpc("register_volunteer", {
-                "p_full_name": body.full_name,
-                "p_email": body.email,
-                "p_phone": body.phone,
-                "p_farm_id": str(body.farm_id),
-                "p_preferred_date": body.preferred_date.isoformat(),
-                "p_email_updates": body.email_updates,
-                "p_sms_updates": body.sms_updates,
-                "p_reference_code": code,
-            }).execute()
-
-            # Trigger OTP email from the backend
-            db.auth.sign_in_with_otp({
-                "email": body.email,
-                "options": {
-                    "should_create_user": True,
-                    "data": {
-                        "full_name": body.full_name,
-                        "reference": code,
-                    },
-                },
-            })
-
-            return {"referenceCode": code}
-
-        except APIError as exc:
-            if exc.message == "farm_not_found":
-                raise HTTPException(404, "That farm isn't available.")
-            if exc.message == "farm_full":
-                raise HTTPException(409, "That farm is fully booked on that date. Please pick another farm or date.")
-            if exc.message == "already_registered":
-                raise HTTPException(409, "You're already registered for that farm on that date.")
-            if exc.code == "23505" and "reference_code" in (exc.message or ""):
-                continue
-            raise _db_error(exc)
-        except Exception as exc:
-            # Catches AuthApiError if OTP sending fails (e.g., Supabase email rate limit)
-            print(f"OTP error: {exc}")
-            raise HTTPException(500, "Registration saved, but we couldn't send the verification email. Please try again.")
-
-    raise HTTPException(500, "Couldn't create a reference code. Please try again.")
-
-class VerifyOtpIn(CamelModel):
-    email: str
-    token: str
-
-class ResendOtpIn(CamelModel):
-    email: str
 
 @router.post("/verify-otp")
 def verify_otp(body: VerifyOtpIn):
     try:
-        res = get_db().auth.verify_otp({
+        res = get_auth_client().auth.verify_otp({
             "email": body.email.strip().lower(),
             "token": body.token.strip(),
             "type": "email",
@@ -263,10 +234,11 @@ def verify_otp(body: VerifyOtpIn):
     except Exception:
         raise HTTPException(400, "That code is incorrect or has expired.")
 
+
 @router.post("/resend-otp")
 def resend_otp(body: ResendOtpIn):
     try:
-        get_db().auth.sign_in_with_otp({
+        get_auth_client().auth.sign_in_with_otp({
             "email": body.email.strip().lower(),
             "options": {"should_create_user": True},
         })
