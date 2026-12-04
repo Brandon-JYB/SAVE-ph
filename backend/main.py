@@ -118,3 +118,7 @@ def predict(region: str, quarter: int = Query(..., ge=1, le=4)):
         "price_history": price_history,
         "disclaimer": DISCLAIMER,
     }
+    
+api = app
+app = FastAPI()
+app.mount("/api", api)
