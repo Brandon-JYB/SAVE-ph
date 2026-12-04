@@ -4,7 +4,7 @@ import { supabase } from "../../lib/supabase";
 /*  ---------- COMPONENTS/ACTIONS ----------  */
 import CtaButton from "../../components/actions/CtaButton";
 
-const API_BASE = "http://127.0.0.1:8000";
+fetch("/api/farms?date=" + date)
 const EMPTY_DIGITS = ["", "", "", "", "", ""];
 
 export default function VerifyEmailForm({
