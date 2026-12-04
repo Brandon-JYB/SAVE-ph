@@ -1,0 +1,278 @@
+/*  ---------- WHY DO IT (carousel) ----------  */
+.why {
+    --slide: min(36rem, 82cqi);
+    container-type: inline-size;
+    max-width: 67.5rem;
+    margin: 0 auto;
+    overflow: hidden;
+}
+
+.why__carousel {
+    -webkit-mask-image: linear-gradient(
+        to right,
+        var(--color-clear) 0%,
+        var(--color-dark) calc((100% - var(--slide)) / 2),
+        var(--color-dark) calc(100% - (100% - var(--slide)) / 2),
+        var(--color-clear) 100%
+    );
+    mask-image: linear-gradient(
+        to right,
+        var(--color-clear) 0%,
+        var(--color-dark) calc((100% - var(--slide)) / 2),
+        var(--color-dark) calc(100% - (100% - var(--slide)) / 2),
+        var(--color-clear) 100%
+    );
+}
+
+.why__track {
+    position: relative;
+    left: calc((100% - var(--slide)) / 2);
+    display: grid;
+    width: var(--slide);
+    transform: translate3d(calc(var(--virtual-index, 0) * -100%), 0, 0);
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+}
+
+.why__slot {
+    grid-area: 1 / 1;
+    display: flex;
+    width: 100%;
+    transform: translate3d(calc(var(--v-idx, 0) * 100%), 0, 0);
+}
+
+.why__slide {
+    display: flex;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.375rem 0.75rem 1.875rem;
+    cursor: pointer;
+    transition: opacity 0.25s ease;
+}
+
+.why__slide.is-active {
+    cursor: default;
+}
+
+.why__slide:not(.is-active):hover {
+    opacity: 0.7;
+}
+
+.why__card {
+    --card-radius: 2.25rem;
+    --card-pad: 1.125rem;
+    position: relative;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 1.25rem;
+    box-sizing: border-box;
+    padding: var(--card-pad);
+    background: var(--color-light);
+    border: none;
+    border-radius: var(--card-radius);
+    box-shadow:
+        var(--bevel-light-card),
+        var(--bevel-shadow);
+    color: var(--color-dark);
+}
+
+.why__media {
+    --media-radius: calc(var(--card-radius) - var(--card-pad));
+    position: relative;
+    width: 100%;
+    height: clamp(12.5rem, 26vw, 15.5rem);
+    border-radius: var(--media-radius);
+    overflow: hidden;
+    background: var(--color-deep);
+}
+
+.why__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.45s ease;
+}
+
+.why__media-parallax {
+    width: 100%;
+    height: 100%;
+    scale: 1.22;
+    will-change: transform;
+}
+
+.why__slide.is-active .why__card:hover .why__media img {
+    transform: scale(1.05);
+}
+
+.why__source-btn {
+    --btn-inset: 0.625rem;
+    position: absolute;
+    top: var(--btn-inset);
+    right: var(--btn-inset);
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: calc(var(--media-radius) - var(--btn-inset));
+    background: rgb(0 0 0 / 0.28);
+    color: var(--color-light);
+    will-change: transform;
+    transition:
+        transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.25s ease,
+        border-color 0.25s ease,
+        color 0.25s ease;
+}
+
+.why__source-btn:hover {
+    background: color-mix(in srgb, var(--color-accent) 90%, transparent);
+    border-color: rgb(255 255 255 / 0.45);
+    color: var(--color-deep);
+    transform: scale(1.1);
+}
+
+.why__source-btn:active {
+    transform: scale(0.96);
+}
+
+.why__source-btn:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+.why__slide:not(.is-active) .why__source-btn {
+    pointer-events: none;
+}
+
+.why__source-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    will-change: transform;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.why__source-btn:hover .why__source-icon {
+    transform: scale(1.08);
+}
+
+.why__body h3 {
+    margin: 0 0 0.65rem;
+    font-family: var(--font-title), sans-serif;
+    font-weight: 800;
+    font-size: clamp(1.3rem, 2.4vw, 1.75rem);
+    line-height: 1.15;
+    text-align: left;
+    color: var(--color-major);
+}
+
+.why__body p {
+    margin: 0;
+    font-family: var(--font-normal), sans-serif;
+    font-size: clamp(0.975rem, 1.5vw, 1.1rem);
+    line-height: 1.6;
+    color: var(--color-gray);
+}
+
+.why__body strong {
+    color: var(--color-dark);
+    font-weight: 700;
+}
+
+.why__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.5rem;
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-tagline-opacity);
+}
+
+.why__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.why__tag {
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    background: var(--color-mint);
+    font-family: var(--font-detail), monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-major);
+}
+
+.why__tag--type {
+    background: var(--glow-accent-soft);
+    color: var(--color-accent-deep);
+}
+
+.why__controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.25rem;
+}
+
+.why__nav-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.5rem 1.05rem;
+    border: 0;
+    border-radius: 999px;
+    background: var(--color-clear);
+    color: var(--color-light);
+    font-family: var(--font-title), sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition:
+        color 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.why__nav-btn:hover {
+    background: color-mix(in srgb, var(--color-accent) 12%, transparent);
+    color: var(--color-accent);
+}
+
+.why__nav-btn:focus-visible {
+    outline: 3px solid var(--color-light);
+    outline-offset: 3px;
+}
+
+.why__nav-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.375rem;
+    height: 1.375rem;
+    color: var(--color-accent);
+    will-change: transform;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.why__nav-btn:hover .why__nav-icon {
+    transform: scale(1.12);
+}
+
+.why__page-count {
+    min-width: 4.5rem;
+    text-align: center;
+    font-family: var(--font-detail), monospace;
+    font-size: 0.85rem;
+    letter-spacing: 0.12em;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-accent);
+}

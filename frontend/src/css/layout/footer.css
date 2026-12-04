@@ -1,0 +1,185 @@
+/*  ---------- FOOTER STYLING ----------  */
+.footer {
+    position: relative;
+    display: grid;
+    grid-template-columns: 7fr 1fr 1fr;
+    gap: 2.5rem;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 3.75rem 0 1.25rem;
+    background-color: color-mix(in srgb, var(--color-light) 80%, transparent);
+    border-radius: 50px 50px 0 0;
+    box-shadow:
+        var(--bevel-light-card),
+        var(--bevel-shadow);
+}
+
+.footer__branding {
+    grid-column: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding-left: clamp(1.5rem, 6vw, 5.5rem);
+}
+
+.footer__brand-title {
+    margin: 0;
+    color: var(--color-accent-deep);
+    font-family: var(--font-branding), sans-serif;
+    font-size: 0.9375rem;
+    font-weight: 900;
+    letter-spacing: 0.1em;
+}
+
+.footer__slogan {
+    margin: 0;
+    font-family: var(--font-section), sans-serif;
+    font-size: 2.25rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.footer__slogan-text {
+    color: var(--color-major);
+}
+
+.footer__slogan-highlight {
+    color: var(--color-minor);
+}
+
+.footer__cta-button {
+    position: relative;
+    overflow: hidden;
+    overflow: clip;
+    contain: paint;
+    display: inline-flex;
+    align-items: center;
+    justify-self: start;
+    gap: 0.75rem;
+    width: fit-content;
+    margin-top: 0.9375rem;
+    padding: 0.75rem 1.75rem;
+    background: var(--color-major);
+    border: none;
+    border-radius: 30px;
+    box-shadow:
+        var(--elevation-pill),
+        var(--bevel-light-dark),
+        var(--bevel-shadow);
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.footer__cta-button::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    box-shadow: inset 0 -4px 0 var(--color-accent);
+    pointer-events: none;
+    clip-path: inset(0 50% 0 50%);
+    transition: clip-path 0.3s ease;
+}
+
+.footer__cta-button:hover::after,
+.footer__cta-button:focus-visible::after {
+    clip-path: inset(0 0 0 0);
+}
+
+.footer__cta-button:hover {
+    transform: translateY(2px);
+    box-shadow:
+        var(--elevation-pill-pressed),
+        var(--bevel-light-dark),
+        var(--bevel-shadow);
+}
+
+.footer__cta-button:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
+}
+
+.footer__cta-icon {
+    flex-shrink: 0;
+    width: 1.5rem;
+    height: 1.5rem;
+    color: var(--color-light);
+}
+
+.footer__cta-text {
+    color: var(--color-light);
+    font-family: var(--font-normal), sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.footer__links-section {
+    grid-column: 2 / span 2;
+    display: flex;
+    justify-content: flex-end;
+    gap: clamp(2rem, 4vw, 4rem);
+    padding-right: clamp(1.5rem, 6vw, 5.5rem);
+}
+
+.footer__column {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+}
+
+.footer__column-title {
+    margin: 0 0 0.625rem;
+    color: var(--color-minor);
+    font-family: var(--font-detail), monospace;
+    font-size: 1.125rem;
+    font-weight: 400;
+    letter-spacing: 0.0625rem;
+}
+
+.footer__link {
+    display: inline-block;
+    color: var(--color-text-brand-muted);
+    font-family: var(--font-normal), sans-serif;
+    font-size: 1.125rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.footer__link:hover {
+    color: var(--color-accent);
+    transform: scale(1.02);
+}
+
+.footer__tagline-group {
+    position: relative;
+    grid-column: 1 / -1;
+    width: 100%;
+    margin: 0;
+    padding: 0.3125rem 0;
+    border-top: 2px solid var(--color-tagline-opacity);
+    border-bottom: 2px solid var(--color-tagline-opacity);
+    text-align: center;
+}
+
+.footer__mission-text {
+    margin: 0;
+    color: var(--color-tagline-opacity);
+    font-family: var(--font-title), sans-serif;
+    font-size: 1rem;
+    font-weight: 400;
+    letter-spacing: 0.375rem;
+}
+
+.footer__copyright {
+    grid-column: 1 / -1;
+    margin: 0;
+    color: var(--color-minor);
+    font-family: var(--font-title), sans-serif;
+    font-size: 1rem;
+    font-weight: 300;
+    letter-spacing: 0.125rem;
+    text-align: center;
+}

@@ -1,0 +1,145 @@
+@import "./forms.css";
+
+/*  ---------- CONTACT PAGE SHELL & HEADER ----------  */
+.reg {
+    max-width: 45.625rem;
+    margin: 0 auto;
+    padding: 0 1rem 2rem;
+    font-family: var(--font-normal), sans-serif;
+}
+
+.reg--wide {
+    max-width: 53.75rem;
+}
+
+.reg--narrow {
+    max-width: 33.75rem;
+}
+
+.reg-header {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.reg-eyebrow {
+    margin: 0 0 0.25rem;
+    font-family: var(--font-normal), sans-serif;
+    font-style: italic;
+    font-weight: 600;
+    font-size: 1.15rem;
+    color: var(--color-accent);
+}
+
+.reg-header h1 {
+    margin: 0;
+    font-family: var(--font-section), sans-serif;
+    font-weight: 700;
+    font-size: clamp(1.5rem, 4.5vw, 3rem);
+    line-height: 1.1;
+    text-transform: uppercase;
+    color: var(--color-light);
+}
+
+.reg-lede {
+    margin: 0.75rem 0 0;
+    color: var(--color-minor);
+}
+
+.reg-header--ruled .reg-lede {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    margin: 0.875rem 0 0;
+    font-size: 0.95rem;
+    color: var(--color-minor);
+    overflow-wrap: anywhere;
+}
+
+.reg-header--ruled .reg-lede::before,
+.reg-header--ruled .reg-lede::after {
+    content: "";
+    flex: 1;
+    min-width: 1.25rem;
+    height: 1px;
+    background: var(--color-rule);
+}
+
+/*  ---------- MODE SWITCHER (SHARED LAYOUT PILL) ----------  */
+.reg-modes {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    gap: 0.35rem;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto 1.25rem;
+    padding: 0.35rem;
+    background: var(--color-mint);
+    border: none;
+    border-radius: 999px;
+    box-shadow:
+        var(--bevel-light-card),
+        var(--bevel-shadow);
+}
+
+.reg-modes__indicator {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: inherit;
+    background: var(--color-major);
+    box-shadow:
+        var(--bevel-light-dark),
+        var(--bevel-shadow);
+    pointer-events: none;
+}
+
+.reg-mode {
+    position: relative;
+    padding: 0.65rem 1.4rem;
+    font-family: var(--font-title), sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    white-space: nowrap;
+    color: var(--color-major);
+    background: var(--color-clear);
+    border: 0;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.25s ease;
+}
+
+.reg-mode__label {
+    position: relative;
+    z-index: 1;
+}
+
+.reg-mode:hover:not(.is-active) {
+    background: var(--color-light);
+}
+
+.reg-mode.is-active,
+.reg-mode.is-active:hover {
+    background: var(--color-clear);
+    color: var(--color-light);
+}
+
+/*  ---------- MAIN CARD ----------  */
+.reg-card {
+    background: var(--color-light);
+    border: none;
+    border-radius: 24px;
+    box-shadow:
+        var(--bevel-light-card),
+        var(--bevel-shadow);
+    overflow: hidden;
+    overflow: clip;
+    position: relative;
+}
+
+.reg-card:hover {
+    box-shadow:
+        var(--bevel-light-card),
+        var(--bevel-shadow);
+}

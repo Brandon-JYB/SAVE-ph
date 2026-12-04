@@ -1,0 +1,201 @@
+/*  ---------- SHARED SECTION HEADERS ----------  */
+.program-header,
+.why-do-it-header,
+.process-header,
+.faq-header,
+.farmer-header,
+.ai-header,
+.reg-header {
+    text-align: center;
+    margin-bottom: 3.5rem;
+}
+
+.subtitle,
+.reg-eyebrow {
+    display: block;
+    font-family: var(--font-normal), sans-serif;
+    font-style: italic;
+    font-weight: 600;
+    font-size: 1.15rem;
+    color: var(--color-accent);
+    margin-bottom: 0.375rem;
+}
+
+.program-header h2,
+.why-do-it-header h2,
+.process-header h2,
+.faq-header h2,
+.farmer-header h2,
+.ai-header h2,
+.reg-header h1,
+.reg-header h2,
+.about-title {
+    font-family: var(--font-section), sans-serif;
+    font-weight: 700;
+    font-size: clamp(1.8rem, 4.5vw, 3.2rem);
+    line-height: 1.1;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+.program-header p,
+.why-do-it-header p,
+.process-header p,
+.faq-header p,
+.farmer-header p,
+.ai-header p,
+.reg-header .reg-lede {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 1rem 0 0;
+    font-family: var(--font-normal), sans-serif;
+    font-size: 0.95rem;
+    color: var(--color-minor);
+}
+
+.program-header p::before,
+.program-header p::after,
+.why-do-it-header p::before,
+.why-do-it-header p::after,
+.process-header p::before,
+.process-header p::after,
+.faq-header p::before,
+.faq-header p::after,
+.farmer-header p::before,
+.farmer-header p::after,
+.ai-header p::before,
+.ai-header p::after,
+.reg-header .reg-lede::before,
+.reg-header .reg-lede::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--color-rule);
+}
+
+/*  ---------- ACCORDION (SHARED BY PROCESS & FAQ) ----------  */
+.acc {
+    background: var(--color-light);
+    border: 2px solid var(--color-clear);
+    border-radius: 16px;
+    box-shadow: 0px 6px 16px var(--shadow-light);
+    transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.acc:hover {
+    box-shadow: 0px 10px 22px var(--shadow-medium);
+}
+
+.acc__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    width: 100%;
+    padding: 18px 24px;
+    background: var(--color-clear);
+    border: 0;
+    border-radius: 14px;
+    font-family: var(--font-normal), sans-serif;
+    text-align: left;
+    color: var(--color-dark);
+    cursor: pointer;
+}
+
+.acc__head:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+.acc__label {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+}
+
+.acc__toggle {
+    position: relative;
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    color: var(--color-major);
+}
+
+.acc__plus,
+.acc__minus {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.acc__minus {
+    opacity: 0;
+    transform: rotate(-90deg);
+}
+
+.acc.is-open .acc__plus {
+    opacity: 0;
+    transform: rotate(90deg);
+}
+
+.acc.is-open .acc__minus {
+    opacity: 1;
+    transform: rotate(0deg);
+}
+
+.acc__panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition: grid-template-rows 0.3s ease, visibility 0s linear 0.3s;
+}
+
+.acc.is-open .acc__panel {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    transition-delay: 0s;
+}
+
+.acc__inner {
+    min-height: 0;
+    overflow: hidden;
+}
+
+.acc__inner p {
+    margin: 0;
+    padding: 0 24px 20px;
+    font-family: var(--font-normal), sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--color-gray);
+}
+
+/*  ---------- SHARED TAGS & CHIPS ----------  */
+.bento__label {
+    align-self: flex-end;
+    font-family: var(--font-detail), monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    color: var(--color-muted);
+}
+
+.bento__chip {
+    position: absolute;
+    left: 1rem;
+    bottom: 1rem;
+    z-index: 1;
+    padding: 0.4rem 0.8rem;
+    border-radius: 8px;
+    background: var(--overlay-hero-strong);
+    box-shadow:
+        var(--bevel-light-dark),
+        var(--bevel-shadow);
+    font-family: var(--font-detail), monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    color: var(--color-light);
+}

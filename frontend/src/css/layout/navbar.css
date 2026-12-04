@@ -1,0 +1,317 @@
+/*  ---------- NAVBAR ----------  */
+.navbar {
+    background-color: var(--color-clear);
+    position: fixed;
+    height: 50px;
+    top: 1rem;
+    left: 2%;
+    right: 2%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 1000;
+}
+
+.logo-container {
+    align-items: center;
+    color: var(--color-light);
+    display: flex;
+    margin-top: 0.625rem;
+    position: relative;
+    z-index: 1;
+}
+
+.logo-container img {
+    width: 60px;
+    height: 60px;
+    max-width: 60px;
+    aspect-ratio: 1 / 1;
+    flex-shrink: 0;
+    border-radius: 50%;
+    object-fit: cover;
+    filter: drop-shadow(4px 6px 12px var(--shadow));
+}
+
+.nav-links {
+    background-color: var(--color-light);
+    border-radius: 40px;
+    box-shadow:
+        /* Outer drop shadows (cast toward bottom-right) */
+        6px 8px 20px var(--shadow-strong, rgba(0, 0, 0, 0.14)),
+        2px 3px 8px var(--shadow),
+        /* Glass bevel: top-left highlight & bottom-right inner shadow */
+        inset 1px 2px 1px color-mix(in srgb, var(--color-light) 70%, transparent),
+        inset -1px -1px 2px color-mix(in srgb, var(--color-dark) 20%, transparent);
+    height: 50px;
+    width: 582px;
+    margin: 0;
+    padding-left: 12px;
+    padding-right: 9px;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.nav-indicator {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background-color: var(--color-major);
+    box-shadow:
+        inset 1px 2px 1px color-mix(in srgb, var(--color-light) 22%, transparent),
+        inset -1px -1px 2px color-mix(in srgb, var(--color-dark) 30%, transparent);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.nav-link__label {
+    position: relative;
+    z-index: 1;
+}
+
+.nav-indicator.is-visible {
+    opacity: 1;
+}
+
+.nav-indicator.is-ready {
+    transition:
+        transform 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+        width 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+        opacity 0.2s ease;
+}
+
+.nav-links > a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 35px;
+    padding: 0 1rem;
+    box-sizing: border-box;
+    position: relative;
+    z-index: 1;                                /* text stays above the sliding pill */
+    color: var(--color-major);
+    font-family: var(--font-normal), sans-serif;
+    font-size: 0.9375rem;
+    font-weight: 900;
+    text-decoration: none;
+    border-radius: 50px;
+    transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, text-shadow 0.2s ease;
+}
+
+.nav-links > a.is-active {
+    color: var(--color-light);
+}
+
+.nav-links > a:hover:not(.contact-link) {
+    color: var(--color-accent);
+    text-shadow: 0 0 12px var(--glow-accent);
+    transform: translateY(-1px);
+}
+
+/* ---------- CONTACT (call-to-action pill) ---------- */
+.nav-links .contact-link .special-bg {
+    position: absolute;
+    inset: 0;
+    background-color: var(--color-accent);
+    border-radius: 50px;
+    box-shadow:
+        inset 1px 2px 1px color-mix(in srgb, var(--color-light) 45%, transparent),
+        inset -1px -1px 2px color-mix(in srgb, var(--color-dark) 20%, transparent);
+    transition: background-color 0.3s ease;
+}
+
+.nav-links .contact-link span {
+    position: relative;
+    z-index: 2;
+    color: var(--color-major);
+    font-family: var(--font-normal), sans-serif;
+    font-size: 0.9375rem;
+    font-weight: 900;
+    transition: color 0.3s ease;
+}
+
+.nav-links .contact-link:hover span {
+    color: var(--color-light);
+}
+
+.nav-links .contact-link:hover .special-bg {
+    background-color: var(--color-major);
+}
+
+/* ---------- RIGHT SIDE: status pill (+ hamburger on phones) ---------- */
+.navbar__end {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+}
+
+.status-pill {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    height: 50px;
+    padding: 0 1.4rem 0 1.15rem;
+    box-sizing: border-box;
+    background-color: var(--color-light);
+    border-radius: 40px;
+    box-shadow:
+        6px 8px 20px var(--shadow-strong, rgba(0, 0, 0, 0.14)),
+        2px 3px 8px var(--shadow),
+        inset 1px 2px 1px color-mix(in srgb, var(--color-light) 70%, transparent),
+        inset -1px -1px 2px color-mix(in srgb, var(--color-dark) 20%, transparent);
+    cursor: default;
+}
+
+.status-pill__text {
+    color: var(--color-major);
+    font-family: var(--font-normal), sans-serif;
+    font-size: 0.9375rem;
+    font-weight: 900;
+    white-space: nowrap;
+}
+
+.status-pill__dot {
+    position: relative;
+    flex-shrink: 0;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--color-minor);
+}
+
+.status-pill__dot::before,
+.status-pill__dot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background-color: var(--color-minor);
+    animation: status-ripple 2.4s ease-out infinite;
+}
+
+.status-pill__dot::after {
+    animation-delay: 1.2s;
+}
+
+@keyframes status-ripple {
+    0%   { transform: scale(1);   opacity: 0.55; }
+    100% { transform: scale(3.2); opacity: 0; }
+}
+
+/* hamburger: hidden on desktop and tablet, shown by media.css on phones */
+.nav-burger {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    color: var(--color-major);
+    background-color: var(--color-light);
+    box-shadow:
+        6px 8px 20px var(--shadow-strong, rgba(0, 0, 0, 0.14)),
+        2px 3px 8px var(--shadow),
+        inset 1px 2px 1px color-mix(in srgb, var(--color-light) 70%, transparent),
+        inset -1px -1px 2px color-mix(in srgb, var(--color-dark) 20%, transparent);
+    cursor: pointer;
+}
+
+.nav-burger:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
+}
+
+/* ---------- MOBILE FLOATING MENU ---------- */
+.nav-mobile {
+    position: absolute;
+    top: calc(100% + 0.625rem);
+    right: 0;
+    width: min(16.5rem, calc(100vw - 4%));
+    padding: 0.625rem;
+    box-sizing: border-box;
+    background-color: var(--color-light);
+    border-radius: 28px;
+    box-shadow:
+        6px 8px 20px var(--shadow-strong, rgba(0, 0, 0, 0.14)),
+        2px 3px 8px var(--shadow),
+        inset 1px 2px 1px color-mix(in srgb, var(--color-light) 70%, transparent),
+        inset -1px -1px 2px color-mix(in srgb, var(--color-dark) 20%, transparent);
+    z-index: 2;
+}
+
+.nav-mobile__list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.nav-mobile__item {
+    display: flex;
+}
+
+.nav-mobile__item--cta {
+    margin-top: 0.25rem;
+    padding-top: 0.45rem;
+    border-top: 1px solid color-mix(in srgb, var(--color-major) 12%, transparent);
+}
+
+.nav-mobile__link,
+.nav-mobile__contact {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 40px;
+    padding: 0 1rem;
+    box-sizing: border-box;
+    border-radius: 50px;
+    font-family: var(--font-normal), sans-serif;
+    font-size: 0.9375rem;
+    font-weight: 900;
+    text-decoration: none;
+    color: var(--color-major);
+    transition: color 0.2s ease;
+}
+
+.nav-mobile__link.is-active {
+    color: var(--color-light);
+}
+
+.nav-mobile__contact .special-bg {
+    position: absolute;
+    inset: 0;
+    background-color: var(--color-accent);
+    border-radius: 50px;
+    box-shadow:
+        inset 1px 2px 1px color-mix(in srgb, var(--color-light) 45%, transparent),
+        inset -1px -1px 2px color-mix(in srgb, var(--color-dark) 20%, transparent);
+    transition: background-color 0.25s ease;
+}
+
+.nav-mobile__contact span {
+    position: relative;
+    z-index: 2;
+    color: var(--color-major);
+    transition: color 0.25s ease;
+}
+
+.nav-mobile__contact:hover .special-bg {
+    background-color: var(--color-major);
+}
+
+.nav-mobile__contact:hover span {
+    color: var(--color-light);
+}

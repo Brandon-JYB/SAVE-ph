@@ -1,0 +1,173 @@
+/*  ---------- PROCESS (5 STEPS) ----------  */
+.process-steps-container {
+    --step-border: 2px;
+    --step-pad-x: 1.5rem;
+    --step-pad-y: 1rem;
+    --step-num-w: 1.85rem;
+    --step-icon-w: 2.85rem;
+    --step-gap: 1rem;
+    --step-gap-y: 0.75rem;
+    --step-rail-x: calc(
+        var(--step-border) + var(--step-pad-x) + var(--step-num-w) + var(--step-gap) + (var(--step-icon-w) / 2)
+    );
+    --step-icon-center-y: calc(var(--step-border) + var(--step-pad-y) + (var(--step-icon-w) / 2));
+
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    gap: var(--step-gap-y);
+    max-width: 53.75rem;
+    margin: 0 auto;
+}
+
+.process-step-row {
+    position: relative;
+}
+
+/* Continuous vertical rail connecting icon centers across cards and gaps */
+.step-rail {
+    position: absolute;
+    left: var(--step-rail-x);
+    top: var(--step-icon-center-y);
+    bottom: calc(-1 * var(--step-gap-y) - var(--step-icon-center-y));
+    width: 6px;
+    margin-left: -3px;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.step-rail__base {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 2px;
+    margin-left: -1px;
+    background: color-mix(in srgb, var(--color-major) 26%, transparent);
+}
+
+.step-rail__fill {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 5px;
+    margin-left: -2.5px;
+    border-radius: 999px;
+    background: var(--color-major);
+    transform-origin: top center;
+    will-change: transform;
+}
+
+.acc--process {
+    position: relative;
+    /* Keep z-index: auto so .step-icon (z-index: 2) renders above .step-rail (z-index: 1) */
+    background: var(--color-light);
+    border: var(--step-border) solid transparent;
+    border-radius: 20px;
+    box-shadow:
+        var(--bevel-light-card),
+        var(--bevel-shadow);
+    transition:
+        border-color 0.25s ease,
+        background-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.acc--process:hover {
+    border-color: color-mix(in srgb, var(--color-major) 24%, transparent);
+    box-shadow:
+        var(--bevel-light-card),
+        0 12px 24px var(--shadow-medium);
+}
+
+.acc--process.is-open {
+    background: color-mix(in srgb, var(--color-cream) 55%, var(--color-light));
+    border-color: var(--color-accent);
+    box-shadow:
+        var(--bevel-light-card),
+        0 14px 28px var(--shadow-medium);
+}
+
+.acc--process .acc__head {
+    padding: var(--step-pad-y) var(--step-pad-x);
+}
+
+.acc--process .acc__label {
+    display: grid;
+    grid-template-columns: var(--step-num-w) var(--step-icon-w) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--step-gap);
+}
+
+.step-number {
+    font-family: var(--font-title), sans-serif;
+    font-weight: 800;
+    font-size: 1.3rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-major);
+}
+
+.step-icon {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: var(--step-icon-w);
+    height: var(--step-icon-w);
+    border-radius: 50%;
+    background: var(--color-mint);
+    border: 2px solid transparent;
+    box-shadow:
+        var(--bevel-light-card),
+        var(--bevel-shadow);
+    color: var(--color-major);
+    will-change: transform;
+    transition:
+        background-color 0.25s ease,
+        border-color 0.25s ease,
+        color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.process-step-row.is-reached .step-icon {
+    border-color: var(--color-major);
+}
+
+.step-icon svg {
+    width: 1.45rem;
+    height: 1.45rem;
+}
+
+.acc--process.is-open .step-icon {
+    background: var(--color-accent);
+    border-color: var(--color-major);
+    color: var(--color-deep);
+    box-shadow:
+        var(--bevel-light-accent),
+        var(--bevel-shadow);
+}
+
+.step-title {
+    font-family: var(--font-title), sans-serif;
+    font-weight: 700;
+    font-size: clamp(1.05rem, 2.2vw, 1.4rem);
+    line-height: 1.25;
+    color: var(--color-dark);
+}
+
+/* Expanded Description (aligned directly under the title column) */
+.acc--process .step-body {
+    padding: 0 var(--step-pad-x) 1.25rem
+        calc(var(--step-pad-x) + var(--step-num-w) + var(--step-icon-w) + (var(--step-gap) * 2));
+}
+
+.acc--process .step-body p {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-normal), sans-serif;
+    font-size: 0.98rem;
+    line-height: 1.6;
+    color: var(--color-gray);
+}

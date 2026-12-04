@@ -1,0 +1,20 @@
+/*  ---------- CORE IS ALWAYS ON TOP ----------  */
+@import "./core/actions.css";
+@import "./core/root.css";
+@import "./core/fonts.css";
+@import "./core/base.css";
+
+@import "./layout/navbar.css";
+@import "./layout/footer.css";
+@import "./layout/section.css";
+
+@import "./pages/landing.css";
+@import "./pages/forms.css";
+@import "./pages/contact.css";
+@import "./pages/farm-register.css";
+@import "./pages/otp.css";
+@import "./pages/privacy.css";
+@import "./pages/predictions.css";
+
+/*  ---------- RESPONSIVE (ALWAYS LAST) ----------  */
+@import "./core/media.css";

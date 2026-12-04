@@ -1,0 +1,103 @@
+/*  ---------- FAQ ----------  */
+.faq-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    align-items: stretch;
+}
+
+.acc--faq {
+    display: flex;
+    flex-direction: column;
+    border: none;
+    box-shadow:
+        var(--bevel-light-card),
+        var(--bevel-shadow);
+}
+
+.acc--faq:hover {
+    box-shadow:
+        var(--bevel-light-card),
+        var(--bevel-shadow);
+}
+
+.acc--faq .acc__head {
+    flex: 1;
+    min-height: 4.75rem;
+    padding: 1.25rem 1.5rem;
+}
+
+.faq-question {
+    font-size: 1rem;
+    line-height: 1.4;
+}
+
+.faq-cta {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    height: 100%;
+    box-sizing: border-box;
+    padding: 1.25rem 1.5rem;
+    background: var(--color-accent);
+    border: none;
+    border-radius: 16px;
+    box-shadow:
+        4px 6px 16px var(--shadow-light),
+        var(--bevel-light-accent),
+        var(--bevel-shadow);
+    color: var(--color-major);
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.faq-cta::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    border-bottom: 4px solid var(--color-major);
+    pointer-events: none;
+    clip-path: inset(0 50% 0 50%);
+    transition: clip-path 0.3s ease;
+}
+
+.faq-cta:hover::after,
+.faq-cta:focus-visible::after {
+    clip-path: inset(0 0 0 0);
+}
+
+.faq-cta:hover {
+    transform: translateY(3px);
+    box-shadow:
+        6px 10px 22px var(--shadow-medium),
+        var(--bevel-light-accent),
+        var(--bevel-shadow);
+}
+
+.faq-cta:focus-visible {
+    outline: 3px solid var(--color-major);
+    outline-offset: 3px;
+}
+
+.faq-cta__text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    font-family: var(--font-normal), sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.faq-cta__text strong {
+    font-family: var(--font-title), sans-serif;
+    font-size: 1.05rem;
+    font-weight: 800;
+}
+
+.faq-cta__icon {
+    width: 2rem;
+    height: 2rem;
+}
