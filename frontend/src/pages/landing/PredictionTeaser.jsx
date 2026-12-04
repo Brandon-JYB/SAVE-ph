@@ -91,7 +91,7 @@ export default function PredictionTeaser() {
             {showCard && (
                 <div className="teaser__card" aria-live="polite">
                     <div className="teaser__top">
-                        <span className="teaser__label">TRY IT · LIVE FROM OUR MODEL</span>
+                        <span className="teaser__label">TRY IT · LIVE MODEL</span>
                         {DATA_IS_SAMPLE && <span className="teaser__sample">SAMPLE DATA</span>}
                     </div>
 

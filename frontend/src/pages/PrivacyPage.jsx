@@ -22,14 +22,14 @@ const PRIVACY_CARDS = [
             "Verify email ownership via one-time 6-digit passcodes.",
             "Match student volunteers with safety-vetted local farms and send visit reminders.",
             "Maintain emergency readiness and student safety standards on partner farms.",
-            "Answer pre-volunteer inquiries and improve Save PH programs.",
+            "Answer pre-volunteer inquiries and improve SavePH programs.",
         ],
     },
     {
         tag: "SECTION 03",
         title: "Sharing & Protection",
         items: [
-            "Save PH never sells, rents, or trades personal data to advertisers or outside brokers.",
+            "SavePH never sells, rents, or trades personal data to advertisers or outside brokers.",
             "Visit details (name, date, and emergency contacts) are shared strictly between matched volunteers and their assigned partner farm coordinator.",
         ],
     },
@@ -45,10 +45,10 @@ const PRIVACY_CARDS = [
 
 export default function PrivacyPage() {
     return (
-        <Section id="Privacy" tone="light" watermark="PRIVACY">
+        <Section id="Privacy" tone="dark" watermark="PRIVACY">
             <div className="reg reg--wide">
                 <header className="reg-header reg-header--ruled">
-                    <p className="reg-eyebrow">transparency & data protection</p>
+                    <p className="reg-eyebrow">transparency & protection</p>
                     <h1>Data privacy notice</h1>
                     <p className="reg-lede">protected under republic act no. 10173</p>
                 </header>

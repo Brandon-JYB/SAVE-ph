@@ -1,19 +1,24 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { sendConfirmationEmail } from "../../api/sendConfirmationEmail";
 
 /*  ---------- COMPONENTS/FORMS ----------  */
 import FormField from "./FormField";
 import PrivacyNotice from "./PrivacyNotice";
+import VerifyEmailForm from "./VerifyEmailForm";
 
 /*  ---------- API ----------  */
 import { getFarms, submitRegistration, saveContactPreferences } from "../../api/Client";
+
+/*  ---------- ASSETS ----------  */
+import coconutFarmImg from "../../images/farm-coconut.jpg";
+import riceFarmImg from "../../images/farm-rice.webp";
+import vegetableFarmImg from "../../images/farm-vegetable.jpg";
+import defaultFarmImg from "../../images/body-bg.jpg";
 
 const STEPS = [
     "Email & Number",
     "Farm Selection",
     "Confirm Match",
-    "Confirmation",
+    "Verify Email",
     "Keep In Touch",
 ];
 
@@ -28,14 +33,26 @@ const EMPTY_FORM = {
     privacyAgreed: false,
 };
 
-export default function VolunteerRegisterForm({ initialStep = 0, initialRef = "" }) {
-    const navigate = useNavigate();
+function resolveFarmImage(farm) {
+    if (farm.image) return farm.image;
+    const label = `${farm.name} ${farm.focus}`.toLowerCase();
+    if (label.includes("coconut")) return coconutFarmImg;
+    if (label.includes("rice")) return riceFarmImg;
+    if (label.includes("vegetable")) return vegetableFarmImg;
+    return defaultFarmImg;
+}
 
+export default function VolunteerRegisterForm({
+    initialStep = 0,
+    initialRef = "",
+    initialVerified = false,
+}) {
     const [step, setStep] = useState(initialStep);
     const [form, setForm] = useState(EMPTY_FORM);
     const [errors, setErrors] = useState({});
     const [busy, setBusy] = useState(false);
     const [referenceCode, setReferenceCode] = useState(initialRef);
+    const [emailVerified, setEmailVerified] = useState(initialVerified);
     const [registrationDone, setRegistrationDone] = useState(false);
 
     const [farms, setFarms] = useState([]);
@@ -62,6 +79,7 @@ export default function VolunteerRegisterForm({ initialStep = 0, initialRef = ""
         setForm(EMPTY_FORM);
         setStep(0);
         setReferenceCode("");
+        setEmailVerified(false);
         setRegistrationDone(false);
         setErrors({});
     }
@@ -70,8 +88,8 @@ export default function VolunteerRegisterForm({ initialStep = 0, initialRef = ""
         const next = {};
         if (!form.fullName.trim()) next.fullName = "Enter your full name.";
         if (!/^\S+@\S+\.\S+$/.test(form.email)) next.email = "Enter a valid email address.";
-        const digits = form.phone.replace(/[\s-]/g, "");
-        if (!/^(\+63|0)?9\d{9}$/.test(digits)) {
+        const digitsOnly = form.phone.replace(/[\s-]/g, "");
+        if (!/^(\+63|0)?9\d{9}$/.test(digitsOnly)) {
             next.phone = "Enter a valid mobile number, like 0917 123 4567.";
         }
         if (!form.preferredDate) next.preferredDate = "Pick the date you'd like to join.";
@@ -103,6 +121,12 @@ export default function VolunteerRegisterForm({ initialStep = 0, initialRef = ""
         setStep((s) => Math.max(0, s - 1));
     }
 
+    function goFixEmail() {
+        setEmailVerified(false);
+        setErrors({});
+        setStep(0);
+    }
+
     async function confirmMatch() {
         const found = validateStep3();
         if (Object.keys(found).length) {
@@ -110,28 +134,13 @@ export default function VolunteerRegisterForm({ initialStep = 0, initialRef = ""
             return;
         }
 
-                setBusy(true);
+        setBusy(true);
         try {
             const result = await submitRegistration(form);
             const code = result.referenceCode || "";
             setReferenceCode(code);
-
-            try {
-                await sendConfirmationEmail({
-                    name: form.fullName,
-                    email: form.email,
-                    farm: selectedFarm?.name || "",
-                    date: form.preferredDate,
-                    reference: code,
-                });
-            } catch (mailErr) {
-                console.error("Confirmation email failed:", mailErr);
-            }
-
+            setEmailVerified(false);
             setStep(3);
-            navigate(
-                `/verify-email?role=student&email=${encodeURIComponent(form.email)}&ref=${encodeURIComponent(code)}`
-            );
         } catch (err) {
             setErrors({
                 form: err.message || "We couldn't submit your registration. Try again.",
@@ -163,25 +172,32 @@ export default function VolunteerRegisterForm({ initialStep = 0, initialRef = ""
             case 0:
                 return (
                     <>
-                        <h2 className="reg-step-title">Your contact details</h2>
-                        <FormField id="fullName" label="Full name" error={errors.fullName}>
+                        <h2 className="reg-step-title">YOUR DETAILS GO HERE</h2>
+                        <FormField id="fullName" label="Full Name" error={errors.fullName}>
                             <input
                                 id="fullName"
                                 name="fullName"
                                 type="text"
                                 autoComplete="name"
+                                placeholder="Juan Dela Cruz"
                                 value={form.fullName}
                                 onChange={updateForm}
                                 aria-invalid={!!errors.fullName}
                                 aria-describedby={errors.fullName ? "fullName-error" : undefined}
                             />
                         </FormField>
-                        <FormField id="email" label="Email" error={errors.email}>
+                        <FormField
+                            id="email"
+                            label="Email"
+                            error={errors.email}
+                            hint="We use this to confirm your match."
+                        >
                             <input
                                 id="email"
                                 name="email"
                                 type="email"
                                 autoComplete="email"
+                                placeholder="juan.delacruz@university.edu.ph"
                                 value={form.email}
                                 onChange={updateForm}
                                 aria-invalid={!!errors.email}
@@ -190,22 +206,22 @@ export default function VolunteerRegisterForm({ initialStep = 0, initialRef = ""
                         </FormField>
                         <FormField
                             id="phone"
-                            label="Mobile number"
+                            label="Mobile Number"
                             error={errors.phone}
-                            hint="We use this to confirm your match."
                         >
                             <input
                                 id="phone"
                                 name="phone"
                                 type="tel"
                                 autoComplete="tel"
+                                placeholder="0917 123 4567"
                                 value={form.phone}
                                 onChange={updateForm}
                                 aria-invalid={!!errors.phone}
                                 aria-describedby={errors.phone ? "phone-error" : undefined}
                             />
                         </FormField>
-                        <FormField id="preferredDate" label="Preferred date" error={errors.preferredDate}>
+                        <FormField id="preferredDate" label="Preferred Date" error={errors.preferredDate}>
                             <input
                                 id="preferredDate"
                                 name="preferredDate"
@@ -225,9 +241,9 @@ export default function VolunteerRegisterForm({ initialStep = 0, initialRef = ""
             case 1:
                 return (
                     <>
-                        <h2 className="reg-step-title">Choose a farm</h2>
+                        <h2 className="reg-step-title">CHOOSE A FARM</h2>
                         <fieldset className="reg-farms">
-                            <legend className="reg-sr-only">Available farms</legend>
+                            <legend className="reg-sr-only">Available Farms</legend>
                             {farmsError && (
                                 <p className="reg-error" role="alert">
                                     {farmsError}
@@ -243,12 +259,21 @@ export default function VolunteerRegisterForm({ initialStep = 0, initialRef = ""
                                         onChange={updateForm}
                                     />
                                     <span className="reg-farm__body">
-                                        <span className="reg-farm__name">{farm.name}</span>
-                                        <span className="reg-farm__meta">
-                                            {farm.location} · {farm.focus}
+                                        <span className="reg-farm__media">
+                                            <img
+                                                src={resolveFarmImage(farm)}
+                                                alt=""
+                                                loading="lazy"
+                                            />
                                         </span>
-                                        <span className="reg-farm__slots">
-                                            {farm.slots} spots left
+                                        <span className="reg-farm__info">
+                                            <span className="reg-farm__name">{farm.name}</span>
+                                            <span className="reg-farm__meta">
+                                                {farm.location} · {farm.focus}
+                                            </span>
+                                            <span className="reg-farm__slots">
+                                                {farm.slots} spots left
+                                            </span>
                                         </span>
                                     </span>
                                 </label>
@@ -265,7 +290,7 @@ export default function VolunteerRegisterForm({ initialStep = 0, initialRef = ""
             case 2:
                 return (
                     <>
-                        <h2 className="reg-step-title">Confirm your match</h2>
+                        <h2 className="reg-step-title">CONFIRM YOUR MATCH</h2>
                         <dl className="reg-summary">
                             <div>
                                 <dt>Name</dt>
@@ -310,13 +335,14 @@ export default function VolunteerRegisterForm({ initialStep = 0, initialRef = ""
                 );
 
             case 3:
-                return (
+                return emailVerified ? (
                     <div className="reg-center">
+                        <span className="reg-code">VERIFIED ✓</span>
                         <h2 className="reg-step-title">You're registered</h2>
                         <p>
                             {form.email ? (
                                 <>
-                                    We sent a confirmation to <strong>{form.email}</strong>.
+                                    We confirmed <strong>{form.email}</strong> and locked in your slot.
                                 </>
                             ) : (
                                 "Your email is verified and your volunteer slot is confirmed."
@@ -331,17 +357,27 @@ export default function VolunteerRegisterForm({ initialStep = 0, initialRef = ""
                             Keep this code. You'll need it if you want to change your registration.
                         </p>
                     </div>
+                ) : (
+                    <VerifyEmailForm
+                        email={form.email}
+                        role="student"
+                        onVerified={() => setEmailVerified(true)}
+                        onFixEmail={goFixEmail}
+                    />
                 );
 
             case 4:
                 return registrationDone ? (
                     <div className="reg-center">
-                        <h2 className="reg-step-title">All set</h2>
-                        <p>We'll be in touch before your visit to {selectedFarm?.name || "the farm"}.</p>
+                        <h2 className="reg-step-title">All set!</h2>
+                        <p>
+                            We'll be in touch before your visit to{" "}
+                            {selectedFarm?.name || "the farm"}.
+                        </p>
                     </div>
                 ) : (
                     <>
-                        <h2 className="reg-step-title">Keep in touch</h2>
+                        <h2 className="reg-step-title">KEEP IN TOUCH</h2>
                         <p>How should we reach you about your visit?</p>
                         <label className="reg-check">
                             <input
@@ -406,12 +442,16 @@ export default function VolunteerRegisterForm({ initialStep = 0, initialRef = ""
                         onClick={confirmMatch}
                         disabled={busy}
                     >
-                        {busy ? "Confirming…" : "Confirm & verify email"}
+                        {busy ? "Sending code…" : "Confirm & verify email"}
                     </button>
                 </>
             );
         }
-        if (step === 3) {
+        if (step === 3 && !emailVerified) {
+            // VerifyEmailForm renders its own Resend and Confirm buttons
+            return null;
+        }
+        if (step === 3 && emailVerified) {
             return (
                 <button type="button" className="reg-btn" onClick={() => setStep(4)}>
                     Set contact preferences
@@ -436,6 +476,8 @@ export default function VolunteerRegisterForm({ initialStep = 0, initialRef = ""
             </button>
         );
     }
+
+    const actions = renderActions();
 
     return (
         <>
@@ -462,7 +504,7 @@ export default function VolunteerRegisterForm({ initialStep = 0, initialRef = ""
                         {errors.form}
                     </p>
                 )}
-                <div className="reg-actions">{renderActions()}</div>
+                {actions && <div className="reg-actions">{actions}</div>}
             </div>
         </>
     );
