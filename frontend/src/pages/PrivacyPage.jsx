@@ -1,10 +1,8 @@
-import { Link } from "react-router-dom";
+/*  ---------- COMPONENTS/ACTIONS ----------  */
+import CtaButton from "../components/actions/CtaButton";
 
 /*  ---------- COMPONENTS/LAYOUT ----------  */
 import Section from "../components/layout/Section";
-
-/*  ---------- SVG ----------  */
-import ArrowCircleIcon from "../svg/ArrowCircleIcon";
 
 const PRIVACY_CARDS = [
     {
@@ -74,10 +72,9 @@ export default function PrivacyPage() {
                             Need to update or delete your records? Send a request via our inquiry form using your registered email.
                         </p>
                     </div>
-                    <Link to="/contact?mode=inquiry" className="cta-btn reg-cta-submit">
-                        <span className="cta-btn__text">Request</span>
-                        <ArrowCircleIcon className="cta-btn__icon" />
-                    </Link>
+                    <CtaButton to="/contact?mode=inquiry" size="sm">
+                        Request
+                    </CtaButton>
                 </div>
             </div>
         </Section>

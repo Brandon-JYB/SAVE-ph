@@ -1,14 +1,12 @@
 import { supabase } from "../lib/supabase";
 import { useEffect, useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { useSearchParams } from "react-router-dom";
 
 /*  ---------- COMPONENTS ----------  */
+import CtaButton from "../components/actions/CtaButton";
 import Section from "../components/layout/Section";
 import PrivacyNotice from "./forms/PrivacyNotice";
 import VerifyEmailForm from "./forms/VerifyEmailForm";
-
-/*  ---------- SVG ----------  */
-import ArrowCircleIcon from "../svg/ArrowCircleIcon";
 
 const FARMER_STEPS = [
     "Owner & Farm Info",
@@ -342,10 +340,9 @@ export default function FarmerRegisterPage() {
                                     standards before opening student volunteer slots.
                                 </p>
                                 <div className="reg-actions reg-actions--center">
-                                    <Link to="/" className="cta-btn reg-cta-submit">
-                                        <span className="cta-btn__text">Back to Home</span>
-                                        <ArrowCircleIcon className="cta-btn__icon" />
-                                    </Link>
+                                    <CtaButton to="/" size="sm" variant="ghost" direction="left">
+                                        Back to Home
+                                    </CtaButton>
                                 </div>
                             </div>
                         ) : step === 0 ? (
@@ -460,20 +457,13 @@ export default function FarmerRegisterPage() {
                                 )}
 
                                 <div className="reg-actions">
-                                    <button
-                                        type="submit"
-                                        className="cta-btn reg-cta-submit"
-                                        disabled={busy}
-                                    >
-                                        <span className="cta-btn__text">
-                                            {busy
-                                                ? "Sending code…"
-                                                : isCurrentEmailVerified
-                                                    ? "Next: Farm & Emergency"
-                                                    : "Verify Email"}
-                                        </span>
-                                        <ArrowCircleIcon className="cta-btn__icon" />
-                                    </button>
+                                    <CtaButton type="submit" size="sm" disabled={busy}>
+                                        {busy
+                                            ? "Sending code…"
+                                            : isCurrentEmailVerified
+                                                ? "Next: Farm & Emergency"
+                                                : "Verify Email"}
+                                    </CtaButton>
                                 </div>
                             </form>
                         ) : step === 1 ? (
@@ -625,20 +615,20 @@ export default function FarmerRegisterPage() {
                                 </div>
 
                                 <div className="reg-actions reg-actions--between">
-                                    <button
-                                        type="button"
-                                        className="reg-btn reg-btn--ghost"
+                                    <CtaButton
+                                        size="sm"
+                                        variant="ghost"
+                                        direction="left"
                                         onClick={() => {
                                             setErrors({});
                                             setStep(0);
                                         }}
                                     >
                                         Back
-                                    </button>
-                                    <button type="submit" className="cta-btn reg-cta-submit">
-                                        <span className="cta-btn__text">Next: Safety Standards</span>
-                                        <ArrowCircleIcon className="cta-btn__icon" />
-                                    </button>
+                                    </CtaButton>
+                                    <CtaButton type="submit" size="sm">
+                                        Next: Safety Standards
+                                    </CtaButton>
                                 </div>
                             </form>
                         ) : (
@@ -717,9 +707,10 @@ export default function FarmerRegisterPage() {
                                 )}
 
                                 <div className="reg-actions reg-actions--between">
-                                    <button
-                                        type="button"
-                                        className="reg-btn reg-btn--ghost"
+                                    <CtaButton
+                                        size="sm"
+                                        variant="ghost"
+                                        direction="left"
                                         onClick={() => {
                                             setErrors({});
                                             setStep(2);
@@ -727,17 +718,10 @@ export default function FarmerRegisterPage() {
                                         disabled={busy}
                                     >
                                         Back
-                                    </button>
-                                    <button
-                                        type="submit"
-                                        className="cta-btn reg-cta-submit"
-                                        disabled={busy}
-                                    >
-                                        <span className="cta-btn__text">
-                                            {busy ? "Submitting…" : "Submit Farm for Review"}
-                                        </span>
-                                        <ArrowCircleIcon className="cta-btn__icon" />
-                                    </button>
+                                    </CtaButton>
+                                    <CtaButton type="submit" size="sm" disabled={busy}>
+                                        {busy ? "Submitting…" : "Submit Profile for Review"}
+                                    </CtaButton>
                                 </div>
                             </form>
                         )}

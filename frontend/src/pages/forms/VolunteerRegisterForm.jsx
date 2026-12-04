@@ -1,5 +1,9 @@
 import { useEffect, useState } from "react";
 
+/*  ---------- COMPONENTS/ACTIONS ----------  */
+import CtaButton from "../../components/actions/CtaButton";
+import Checkbox from "../../components/actions/Checkbox";
+
 /*  ---------- COMPONENTS/FORMS ----------  */
 import FormField from "./FormField";
 import PrivacyNotice from "./PrivacyNotice";
@@ -67,7 +71,7 @@ export default function VolunteerRegisterForm({
             );
     }, [form.preferredDate]);
 
-    const selectedFarm = farms.find((farm) => farm.id === form.farmId);
+const selectedFarm = farms.find((farm) => String(farm.id) === String(form.farmId));
 
     function updateForm(event) {
         const { name, value, type, checked } = event.target;
@@ -172,7 +176,7 @@ export default function VolunteerRegisterForm({
             case 0:
                 return (
                     <>
-                        <h2 className="reg-step-title">YOUR DETAILS GO HERE</h2>
+                        <h2 className="reg-step-title">Your details go here!</h2>
                         <FormField id="fullName" label="Full Name" error={errors.fullName}>
                             <input
                                 id="fullName"
@@ -241,7 +245,7 @@ export default function VolunteerRegisterForm({
             case 1:
                 return (
                     <>
-                        <h2 className="reg-step-title">CHOOSE A FARM</h2>
+                        <h2 className="reg-step-title">Choose your farm!</h2>
                         <fieldset className="reg-farms">
                             <legend className="reg-sr-only">Available Farms</legend>
                             {farmsError && (
@@ -255,7 +259,7 @@ export default function VolunteerRegisterForm({
                                         type="radio"
                                         name="farmId"
                                         value={farm.id}
-                                        checked={form.farmId === farm.id}
+                                        checked={String(form.farmId) === String(farm.id)}
                                         onChange={updateForm}
                                     />
                                     <span className="reg-farm__body">
@@ -290,7 +294,7 @@ export default function VolunteerRegisterForm({
             case 2:
                 return (
                     <>
-                        <h2 className="reg-step-title">CONFIRM YOUR MATCH</h2>
+                        <h2 className="reg-step-title">Is it a match?</h2>
                         <dl className="reg-summary">
                             <div>
                                 <dt>Name</dt>
@@ -338,7 +342,7 @@ export default function VolunteerRegisterForm({
                 return emailVerified ? (
                     <div className="reg-center">
                         <span className="reg-code">VERIFIED ✓</span>
-                        <h2 className="reg-step-title">You're registered</h2>
+                        <h2 className="reg-step-title">Thank you for registering!</h2>
                         <p>
                             {form.email ? (
                                 <>
@@ -377,26 +381,28 @@ export default function VolunteerRegisterForm({
                     </div>
                 ) : (
                     <>
-                        <h2 className="reg-step-title">KEEP IN TOUCH</h2>
+                        <h2 className="reg-step-title">Let's keep in touch?</h2>
                         <p>How should we reach you about your visit?</p>
-                        <label className="reg-check">
-                            <input
-                                type="checkbox"
-                                name="emailUpdates"
-                                checked={form.emailUpdates}
-                                onChange={updateForm}
-                            />
-                            <span>Email me reminders and updates</span>
-                        </label>
-                        <label className="reg-check">
-                            <input
-                                type="checkbox"
-                                name="smsUpdates"
-                                checked={form.smsUpdates}
-                                onChange={updateForm}
-                            />
-                            <span>Text me reminders</span>
-                        </label>
+                        <Checkbox
+                            className="reg-check"
+                            name="emailUpdates"
+                            checked={form.emailUpdates}
+                            onCheckedChange={(checked) =>
+                                setForm((prev) => ({ ...prev, emailUpdates: checked }))
+                            }
+                        >
+                            Email me reminders and updates
+                        </Checkbox>
+                        <Checkbox
+                            className="reg-check"
+                            name="smsUpdates"
+                            checked={form.smsUpdates}
+                            onCheckedChange={(checked) =>
+                                setForm((prev) => ({ ...prev, smsUpdates: checked }))
+                            }
+                        >
+                            Text me reminders
+                        </Checkbox>
                     </>
                 );
 
@@ -408,42 +414,38 @@ export default function VolunteerRegisterForm({
     function renderActions() {
         if (step === 0) {
             return (
-                <button type="button" className="reg-btn" onClick={goNext}>
-                    Choose a farm
-                </button>
+                <CtaButton size="sm" onClick={goNext}>
+                    Choose Farm
+                </CtaButton>
             );
         }
         if (step === 1) {
             return (
                 <>
-                    <button type="button" className="reg-btn reg-btn--ghost" onClick={goBack}>
+                    <CtaButton size="sm" variant="ghost" direction="left" onClick={goBack}>
                         Back
-                    </button>
-                    <button type="button" className="reg-btn" onClick={goNext}>
+                    </CtaButton>
+                    <CtaButton size="sm" onClick={goNext}>
                         Review match
-                    </button>
+                    </CtaButton>
                 </>
             );
         }
         if (step === 2) {
             return (
                 <>
-                    <button
-                        type="button"
-                        className="reg-btn reg-btn--ghost"
+                    <CtaButton
+                        size="sm"
+                        variant="ghost"
+                        direction="left"
                         onClick={goBack}
                         disabled={busy}
                     >
                         Back
-                    </button>
-                    <button
-                        type="button"
-                        className="reg-btn"
-                        onClick={confirmMatch}
-                        disabled={busy}
-                    >
+                    </CtaButton>
+                    <CtaButton size="sm" onClick={confirmMatch} disabled={busy}>
                         {busy ? "Sending code…" : "Confirm & verify email"}
-                    </button>
+                    </CtaButton>
                 </>
             );
         }
@@ -453,30 +455,24 @@ export default function VolunteerRegisterForm({
         }
         if (step === 3 && emailVerified) {
             return (
-                <button type="button" className="reg-btn" onClick={() => setStep(4)}>
+                <CtaButton size="sm" onClick={() => setStep(4)}>
                     Set contact preferences
-                </button>
+                </CtaButton>
             );
         }
         if (step === 4 && !registrationDone) {
             return (
-                <button
-                    type="button"
-                    className="reg-btn"
-                    onClick={finishContactPrefs}
-                    disabled={busy}
-                >
+                <CtaButton size="sm" onClick={finishContactPrefs} disabled={busy}>
                     {busy ? "Saving…" : "Save preferences"}
-                </button>
+                </CtaButton>
             );
         }
         return (
-            <button type="button" className="reg-btn reg-btn--ghost" onClick={resetForm}>
+            <CtaButton size="sm" variant="ghost" direction="left" onClick={resetForm}>
                 Register someone else
-            </button>
+            </CtaButton>
         );
     }
-
     const actions = renderActions();
 
     return (

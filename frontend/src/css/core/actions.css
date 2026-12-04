@@ -1,0 +1,450 @@
+/*  ---------- SHARED CTA BUTTON ----------  */
+.cta-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    height: 3.5rem;
+    padding: 0 1rem 0 2rem;
+    box-sizing: border-box;
+    background: var(--color-accent);
+    border: 0;
+    border-radius: 999px;
+    box-shadow:
+        6px 8px 20px var(--shadow-strong, rgba(0, 0, 0, 0.22)),
+        2px 3px 8px var(--shadow),
+        inset 1px 1px 1px color-mix(in srgb, var(--color-light) 40%, transparent),
+        inset -1px -1px 2px color-mix(in srgb, var(--color-dark) 22%, transparent);
+    color: var(--color-text-brand-muted);
+    font-family: var(--font-normal), sans-serif;
+    font-size: clamp(1rem, 1.5vw, 1.25rem);
+    font-weight: 800;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cta-btn::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    border-bottom: 4px solid var(--color-major);
+    pointer-events: none;
+    clip-path: inset(0 50% 0 50%);
+    transition: clip-path 0.3s ease;
+}
+
+.cta-btn:hover:not(:disabled)::after,
+.cta-btn:focus-visible::after {
+    clip-path: inset(0 0 0 0);
+}
+
+.cta-btn:hover:not(:disabled) {
+    transform: translateY(2px);
+    box-shadow:
+        2px 3px 8px var(--shadow),
+        inset 1px 1px 1px color-mix(in srgb, var(--color-light) 40%, transparent),
+        inset -1px -1px 2px color-mix(in srgb, var(--color-dark) 22%, transparent);
+}
+
+.cta-btn:focus-visible {
+    outline: 3px solid var(--color-light);
+    outline-offset: 3px;
+}
+
+.cta-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.cta-btn__icon {
+    width: 2rem;
+    height: 2rem;
+    color: var(--color-major);
+    opacity: 0.95;
+}
+
+.cta-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.cta-icon svg {
+    overflow: visible;
+}
+
+.cta-icon svg g,
+.cta-icon svg path,
+.cta-icon svg line,
+.cta-icon svg polyline {
+    stroke-width: 2.8;
+}
+
+.cta-btn--left {
+    padding: 0 2rem 0 1rem;
+}
+
+.cta-btn--sm {
+    height: 3.15rem;
+    padding: 0 0.85rem 0 1.5rem;
+    font-size: 1rem;
+    box-shadow:
+        var(--bevel-light-accent),
+        var(--bevel-shadow);
+}
+
+.cta-btn--sm:hover:not(:disabled) {
+    transform: none;
+    box-shadow:
+        var(--bevel-light-accent),
+        var(--bevel-shadow);
+}
+
+.cta-btn--sm.cta-btn--left {
+    padding: 0 1.5rem 0 0.85rem;
+}
+
+.cta-btn--sm .cta-btn__icon {
+    width: 1.65rem;
+    height: 1.65rem;
+}
+
+.cta-btn--ghost {
+    background: color-mix(in srgb, var(--color-major) 14%, var(--color-mint));
+    color: var(--color-major);
+    border: 0;
+    box-shadow:
+        var(--bevel-light-card),
+        var(--bevel-shadow);
+}
+
+.cta-btn--ghost::after {
+    border-bottom-color: var(--color-major);
+}
+
+.cta-btn--ghost:hover:not(:disabled) {
+    transform: none;
+    background: color-mix(in srgb, var(--color-major) 12%, var(--color-mint));
+    box-shadow:
+        var(--bevel-light-card),
+        var(--bevel-shadow);
+}
+
+/*  ---------- CHECKBOX ----------  */
+
+.ui-checkbox {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    cursor: pointer;
+    user-select: none;
+}
+
+.ui-checkbox.is-disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.ui-checkbox__box {
+    appearance: none;
+    flex-shrink: 0;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-top: 0.12rem;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    border: 2px solid color-mix(in srgb, var(--color-major) 45%, transparent);
+    background: transparent;
+    color: var(--color-light);
+    cursor: inherit;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.12s ease;
+}
+
+.ui-checkbox__box:hover:not([data-disabled]) {
+    border-color: var(--color-major);
+}
+
+.ui-checkbox__box:active:not([data-disabled]) {
+    transform: scale(0.93);
+}
+
+.ui-checkbox__box:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+.ui-checkbox__box[data-checked] {
+    background: var(--color-major);
+    border-color: var(--color-major);
+}
+
+.ui-checkbox__indicator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+}
+
+.ui-checkbox__svg {
+    width: 0.85rem;
+    height: 0.85rem;
+    display: block;
+}
+
+.ui-checkbox__label {
+    line-height: 1.4;
+}
+
+.ui-checkbox__box[data-disabled] {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+/*  ---------- SELECT ----------  */
+.ui-select__trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.7rem 0.9rem;
+    font: inherit;
+    font-family: var(--font-normal), sans-serif;
+    text-align: left;
+    color: var(--color-dark);
+    background: var(--color-light);
+    border: 1.5px solid var(--color-rule);
+    border-radius: 12px;
+    cursor: pointer;
+    transition:
+        border-color 0.15s ease,
+        background-color 0.15s ease,
+        box-shadow 0.15s ease;
+}
+
+.ui-select__trigger:hover:not([data-disabled]),
+.ui-select__trigger[data-popup-open] {
+    border-color: var(--color-major);
+}
+
+.ui-select__trigger[aria-invalid="true"] {
+    border-color: var(--color-error);
+}
+
+.ui-select__trigger[data-disabled] {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.ui-select__trigger:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+.ui-select__value {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ui-select__value[data-placeholder] {
+    color: var(--color-minor);
+    opacity: 0.9;
+}
+
+.ui-select__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: var(--color-major);
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ui-select__trigger[data-popup-open] .ui-select__icon {
+    transform: rotate(180deg);
+}
+
+.ui-select__positioner {
+    z-index: 1100;
+    width: var(--anchor-width);
+}
+
+.ui-select__popup {
+    box-sizing: border-box;
+    width: 100%;
+    max-height: min(18rem, var(--available-height, 18rem));
+    overflow-y: auto;
+    padding: 0.35rem;
+    background: var(--color-light);
+    border: 1.5px solid var(--color-rule);
+    border-radius: 14px;
+    box-shadow:
+        0 14px 32px var(--shadow-strong, rgba(0, 0, 0, 0.18)),
+        0 4px 10px var(--shadow, rgba(0, 0, 0, 0.08));
+    transform-origin: var(--transform-origin);
+}
+
+.ui-select__list {
+    display: grid;
+    gap: 0.2rem;
+}
+
+.ui-select__item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.6rem 0.75rem;
+    border-radius: 10px;
+    font-family: var(--font-normal), sans-serif;
+    font-size: 0.95rem;
+    color: var(--color-dark);
+    cursor: pointer;
+    user-select: none;
+    outline: none;
+    transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.ui-select__item[data-highlighted] {
+    background: var(--color-mint);
+    color: var(--color-deep);
+}
+
+.ui-select__item[data-selected] {
+    font-weight: 700;
+    color: var(--color-major);
+}
+
+.ui-select__item[data-selected][data-highlighted] {
+    background: var(--color-major);
+    color: var(--color-light);
+}
+
+.ui-select__item[data-disabled] {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.ui-select__item-text {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.ui-select__check {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+/*  ---------- ACCORDION (SHARED BY PROCESS & FAQ) ----------  */
+.acc {
+    background: var(--color-light);
+    border: 2px solid var(--color-clear);
+    border-radius: 16px;
+    box-shadow: 0px 6px 16px var(--shadow-light);
+    transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.acc:hover {
+    box-shadow: 0px 10px 22px var(--shadow-medium);
+}
+
+.acc__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    width: 100%;
+    padding: 18px 24px;
+    background: var(--color-clear);
+    border: 0;
+    border-radius: 14px;
+    font-family: var(--font-normal), sans-serif;
+    text-align: left;
+    color: var(--color-dark);
+    cursor: pointer;
+}
+
+.acc__head:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+.acc__label {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+}
+
+.acc__toggle {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    line-height: 0;
+    color: var(--color-major);
+}
+
+.acc__toggle > div {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 0;
+}
+
+.acc__toggle svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.acc__toggle svg path {
+    stroke-width: 2.8px;
+    stroke-linecap: round;
+}
+
+.acc__panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition: grid-template-rows 0.3s ease, visibility 0s linear 0.3s;
+}
+
+.acc.is-open .acc__panel {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    transition-delay: 0s;
+}
+
+.acc__inner {
+    min-height: 0;
+    overflow: hidden;
+}
+
+.acc__inner p {
+    margin: 0;
+    padding: 0 24px 20px;
+    font-family: var(--font-normal), sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--color-gray);
+}

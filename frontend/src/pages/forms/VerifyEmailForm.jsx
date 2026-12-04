@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { supabase } from "../../lib/supabase";
-import ArrowCircleIcon from "../../svg/ArrowCircleIcon";
+
+/*  ---------- COMPONENTS/ACTIONS ----------  */
+import CtaButton from "../../components/actions/CtaButton";
 
 const API_BASE = "http://127.0.0.1:8000";
 const EMPTY_DIGITS = ["", "", "", "", "", ""];
@@ -148,7 +150,7 @@ export default function VerifyEmailForm({
     return (
         <form onSubmit={handleSubmit} noValidate>
             <div className="reg-panel__head">
-                <h2 className="reg-step-title">Verify your email</h2>
+                <h2 className="reg-step-title">Verify your email!</h2>
             </div>
 
             <div className="reg-center">
@@ -187,40 +189,36 @@ export default function VerifyEmailForm({
                     </p>
                 )}
                 {info && <p className="reg-hint reg-center">{info}</p>}
-
-                {onFixEmail && (
-                    <p className="reg-switch-link">
-                        Entered the wrong email?{" "}
-                        <button
-                            type="button"
-                            className="reg-link-btn"
-                            onClick={onFixEmail}
-                        >
-                            Go back and fix it
-                        </button>
-                    </p>
-                )}
             </div>
 
-            <div className="reg-actions reg-actions--between">
-                <button
+            <div className="reg-actions reg-actions--otp">
+                {onFixEmail ? (
+                    <CtaButton
+                        type="button"
+                        size="sm"
+                        variant="ghost"
+                        direction="left"
+                        onClick={onFixEmail}
+                    >
+                        Fix Email
+                    </CtaButton>
+                ) : (
+                    <span aria-hidden="true" />
+                )}
+
+                <CtaButton
                     type="button"
-                    className="reg-btn reg-btn--ghost"
+                    size="sm"
+                    variant="ghost"
                     onClick={handleResend}
                     disabled={cooldown > 0 || busy}
                 >
                     {cooldown > 0 ? `Resend in ${cooldown}s` : "Resend code"}
-                </button>
-                <button
-                    type="submit"
-                    className="cta-btn reg-cta-submit"
-                    disabled={busy}
-                >
-                    <span className="cta-btn__text">
-                        {busy ? "Checking…" : "Confirm"}
-                    </span>
-                    <ArrowCircleIcon className="cta-btn__icon" />
-                </button>
+                </CtaButton>
+
+                <CtaButton type="submit" size="sm" disabled={busy}>
+                    {busy ? "Checking…" : "Confirm"}
+                </CtaButton>
             </div>
         </form>
     );
