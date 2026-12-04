@@ -29,7 +29,7 @@
 
 <div align="justify">
 
-<strong>Save Philippines (SAVE PH)</strong> is a community website that connects college students with local Philippine farms for hands-on volunteer work, while helping partner farmers plan ahead with smart crop insights. Built as a working prototype for a school project with hypothetical clients, SAVE PH is designed to be welcoming, informative, and inspiring enough to turn curiosity into real agricultural action.
+<strong>SAVE Philippines (SavePH)</strong> is a community website that connects college students with local Philippine farms for hands-on volunteer work, while helping partner farmers plan ahead with smart crop insights. Built as a working prototype for a school project with hypothetical clients, SAVE PH is designed to be welcoming, informative, and inspiring enough to turn curiosity into real agricultural action.
 
 Whether you're a <strong>Student Volunteer</strong> ready to lend a hand in the fields or a <strong>Local Farmer</strong> looking for extra help during planting and harvest seasons, SAVE PH brings both sides together safely and simply.
 
