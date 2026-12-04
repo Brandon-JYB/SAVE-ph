@@ -1,10 +1,8 @@
 import { useState } from "react";
-import WheatIcon from "../../svg/WheatIcon";
-import OldPersonIcon from "../../svg/OldPersonIcon";
-import MythIcon from "../../svg/MythIcon";
 import ArrowLeftCircleIcon from "../../svg/ArrowLeftCircleIcon";
 import ArrowRightCircleIcon from "../../svg/ArrowRightCircleIcon";
 import ArrowUpRightIcon from "../../svg/ArrowUpRightIcon";
+import aboutImg1 from "../../images/about-img-1.jpg";
 
 /*
     Every card links to its source, for transparency.
@@ -16,7 +14,7 @@ const WHY_CARDS = [
     {
         id: "food",
         title: "GROWING FOOD INSECURITY",
-        Icon: WheatIcon,
+        image: aboutImg1,
         source: {
             name: "PIDS · BusinessWorld",
             type: "News",
@@ -31,7 +29,7 @@ const WHY_CARDS = [
     {
         id: "workforce",
         title: "GRAYING WORKFORCE",
-        Icon: OldPersonIcon,
+        image: aboutImg1,
         source: {
             name: "Manila Times via SEARCA",
             type: "Editorial",
@@ -46,7 +44,7 @@ const WHY_CARDS = [
     {
         id: "stereotypes",
         title: "BREAKING STEREOTYPES",
-        Icon: MythIcon,
+        image: aboutImg1,
         source: {
             name: "Mercado & Osbahr, 2023",
             type: "Study",
@@ -100,7 +98,7 @@ export default function WhyCarousel() {
                 onTouchEnd={handleTouchEnd}
             >
                 <div className="why__track" style={{ "--active": active }}>
-                    {WHY_CARDS.map(({ id, title, Icon, body, source }, index) => {
+                    {WHY_CARDS.map(({ id, title, image, body, source }, index) => {
                         const isActive = index === active;
 
                         return (
@@ -112,7 +110,7 @@ export default function WhyCarousel() {
                                 aria-label={`${index + 1} of ${total}`}
                                 aria-hidden={!isActive}
                                 onClick={() => {
-                                    if (!isActive) goTo(index);   // tapping a peeking card brings it forward
+                                    if (!isActive) goTo(index);
                                 }}
                             >
                                 <article className="why__card">
@@ -130,9 +128,9 @@ export default function WhyCarousel() {
                                         </a>
                                     )}
 
-                                    <span className="why__icon">
-                                        <Icon />
-                                    </span>
+                                    <div className="why__media">
+                                        <img src={image} alt="" loading="lazy" />
+                                    </div>
 
                                     <div className="why__body">
                                         <h3>{title}</h3>

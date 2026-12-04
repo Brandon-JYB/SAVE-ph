@@ -39,7 +39,7 @@
 .teaser__copy p {
     margin: 1rem 0 0;
     font-family: var(--font-title), sans-serif;
-    font-size: 1.1rem;
+    font-size: 1rem;
     line-height: 1.7;
     text-shadow: 0px 2px 8px var(--shadow-text);
 }
