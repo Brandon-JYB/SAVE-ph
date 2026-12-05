@@ -4,12 +4,13 @@ import joblib
 import pandas as pd
 from fastapi import APIRouter, FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
+from crop_data import load_crops
 
 from volunteers import router as volunteers_router
 
 BASE = Path(__file__).parent
 model = joblib.load(BASE / "model.pkl")
-data = pd.read_csv(BASE / "data" / "crops.csv")
+data = load_crops()
 
 CROPS = sorted(data["crop"].unique())
 REGIONS = sorted(data["region"].unique())
@@ -64,7 +65,6 @@ def options():
     return {"regions": REGIONS, "quarters": [1, 2, 3, 4]}
 
 
-@api_router.get("/predict")
 @api_router.get("/predictions")
 def predict(region: str, quarter: int = Query(..., ge=1, le=4)):
     if region not in REGIONS:
