@@ -176,7 +176,7 @@ export default function PredictionTeaser() {
                         <span className="teaser__label">
                             TRY IT · LIVE MODEL
                         </span>
-                        {DATA_IS_SAMPLE && <span className="teaser__sample">SAMPLE DATA</span>}
+                        {DATA_IS_SAMPLE && <span className="teaser__sample">HISTORICAL DATA</span>}
                     </div>
 
                     <div className="teaser__field">
