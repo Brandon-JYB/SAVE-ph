@@ -1,9 +1,4 @@
-import { useRef, useState } from "react";
-import { motion, useScroll, useTransform } from "motion/react";
-import UseAnimations from "react-useanimations";
-import arrowLeft from "react-useanimations/lib/arrowLeft";
-import arrowRight from "react-useanimations/lib/arrowRight";
-import externalLink from "react-useanimations/lib/externalLink";
+import { motion, useReducedMotion } from "motion/react";
 
 /*  ---------- IMAGES ----------  */
 import whyBreakImg from "../../images/why-break.png";
@@ -13,8 +8,10 @@ import whyWorkforceImg from "../../images/why-workforce.jpg";
 const WHY_CARDS = [
     {
         id: "workforce",
+        stat: "57–59 YRS OLD",
         title: "GRAYING WORKFORCE",
         image: whyWorkforceImg,
+        alt: "An older Filipino farmer working in the field",
         source: {
             name: "Manila Times via SEARCA",
             type: "Editorial",
@@ -28,8 +25,10 @@ const WHY_CARDS = [
     },
     {
         id: "food",
+        stat: "FOOD SECURITY",
         title: "GROWING FOOD INSECURITY",
         image: whyFoodImg,
+        alt: "Freshly harvested rice grains",
         source: {
             name: "PIDS · BusinessWorld",
             type: "News",
@@ -43,8 +42,10 @@ const WHY_CARDS = [
     },
     {
         id: "stereotypes",
+        stat: "SHIFTING MINDSETS",
         title: "BREAKING STEREOTYPES",
         image: whyBreakImg,
+        alt: "Young volunteers smiling while working on a local farm",
         source: {
             name: "Mercado & Osbahr, 2023",
             type: "Study",
@@ -58,205 +59,66 @@ const WHY_CARDS = [
     },
 ];
 
-const OFFSETS = [-2, -1, 0, 1, 2];
+const EASE_OUT = [0.22, 1, 0.36, 1];
 
-export default function WhyCarousel() {
-    const [virtualIndex, setVirtualIndex] = useState(0);
-    const sectionRef = useRef(null);
-    const touchStartX = useRef(0);
-
-    const { scrollYProgress } = useScroll({
-        target: sectionRef,
-        offset: ["start end", "end start"],
-    });
-    const imageY = useTransform(scrollYProgress, [0, 1], ["-10%", "10%"]);
-
-    const total = WHY_CARDS.length;
-    const active = ((virtualIndex % total) + total) % total;
-
-    const next = () => setVirtualIndex((v) => v + 1);
-    const prev = () => setVirtualIndex((v) => v - 1);
-
-    function handleKeyDown(event) {
-        if (event.key === "ArrowRight") next();
-        if (event.key === "ArrowLeft") prev();
-    }
-
-    function handleTouchEnd(event) {
-        const dx = event.changedTouches[0].clientX - touchStartX.current;
-        if (dx < -40) next();
-        else if (dx > 40) prev();
-    }
+export default function WhyGrid() {
+    const prefersReducedMotion = useReducedMotion();
 
     return (
-        <div
-            ref={sectionRef}
-            className="why"
-            role="region"
-            aria-roledescription="carousel"
-            aria-label="Why your community needs you"
-            onKeyDown={handleKeyDown}
-        >
-            <div
-                className="why__carousel"
-                onTouchStart={(e) => {
-                    touchStartX.current = e.touches[0].clientX;
-                }}
-                onTouchEnd={handleTouchEnd}
-            >
-                <div
-                    className="why__track"
-                    style={{ "--virtual-index": virtualIndex }}
+        <div className="why-grid">
+            {WHY_CARDS.map((card, index) => (
+                <motion.article
+                    key={card.id}
+                    className="why-card"
+                    initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{
+                        duration: 0.45,
+                        delay: index * 0.08,
+                        ease: EASE_OUT,
+                    }}
                 >
-                    {OFFSETS.map((offset) => {
-                        const vIdx = virtualIndex + offset;
-                        const index = ((vIdx % total) + total) % total;
-                        const { title, image, body, source } = WHY_CARDS[index];
-                        const isActive = offset === 0;
+                    <div className="why-card__media">
+                        <img src={card.image} alt={card.alt} loading="lazy" />
+                        <span className="why-card__stat">{card.stat}</span>
+                    </div>
 
-                        return (
-                            <div
-                                key={vIdx}
-                                className="why__slot"
-                                style={{ "--v-idx": vIdx }}
+                    <div className="why-card__body">
+                        <h3>{card.title}</h3>
+                        <p>{card.body}</p>
+                    </div>
+
+                    {card.source && (
+                        <div className="why-card__foot">
+                            <span className="why-card__type">{card.source.type}</span>
+                            <a
+                                className="why-card__source-link"
+                                href={card.source.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label={`Read source: ${card.source.name} (opens in a new tab)`}
                             >
-                                <div
-                                    className={"why__slide" + (isActive ? " is-active" : "")}
-                                    role="group"
-                                    aria-roledescription="slide"
-                                    aria-label={`${index + 1} of ${total}`}
-                                    aria-hidden={!isActive}
-                                    onClick={() => !isActive && setVirtualIndex(vIdx)}
+                                <span>{card.source.name}</span>
+                                <svg
+                                    width="13"
+                                    height="13"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    strokeWidth="2.4"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    aria-hidden="true"
                                 >
-                                    <article className="why__card">
-                                        <div className="why__media">
-                                            <motion.div
-                                                className="why__media-parallax"
-                                                style={{ y: imageY }}
-                                            >
-                                                <img
-                                                    src={image}
-                                                    alt=""
-                                                    loading="lazy"
-                                                    draggable={false}
-                                                />
-                                            </motion.div>
-                                            {source && (
-                                                <UseAnimations
-                                                    animation={externalLink}
-                                                    size={28}
-                                                    render={(eventProps, animationProps) => (
-                                                        <a
-                                                            className="why__source-btn"
-                                                            href={source.url}
-                                                            target="_blank"
-                                                            rel="noopener noreferrer"
-                                                            aria-label={`Read the source: ${source.name} (opens in a new tab)`}
-                                                            title={`Read the source: ${source.name}`}
-                                                            tabIndex={isActive ? 0 : -1}
-                                                            onMouseEnter={eventProps.onMouseEnter}
-                                                            onMouseLeave={eventProps.onMouseLeave}
-                                                            onFocus={eventProps.onFocus}
-                                                        >
-                                                            <span className="cta-icon why__source-icon" aria-hidden="true">
-                                                                <span
-                                                                    {...animationProps}
-                                                                    style={{
-                                                                        ...animationProps?.style,
-                                                                        display: "inline-flex",
-                                                                        alignItems: "center",
-                                                                        justifyContent: "center",
-                                                                    }}
-                                                                />
-                                                            </span>
-                                                        </a>
-                                                    )}
-                                                />
-                                            )}
-                                        </div>
-
-                                        <div className="why__body">
-                                            <h3>{title}</h3>
-                                            <p>{body}</p>
-                                        </div>
-
-                                        {source && (
-                                            <div className="why__foot">
-                                                <span className="why__tags">
-                                                    <span className="why__tag why__tag--type">
-                                                        {source.type}
-                                                    </span>
-                                                    <span className="why__tag">{source.name}</span>
-                                                </span>
-                                            </div>
-                                        )}
-                                    </article>
-                                </div>
-                            </div>
-                        );
-                    })}
-                </div>
-            </div>
-
-            <div className="why__controls">
-                <UseAnimations
-                    animation={arrowLeft}
-                    size={22}
-                    render={(eventProps, animationProps) => (
-                        <button
-                            type="button"
-                            className="why__nav-btn"
-                            onClick={prev}
-                            onMouseEnter={eventProps.onMouseEnter}
-                            onMouseLeave={eventProps.onMouseLeave}
-                            aria-label="Previous card"
-                        >
-                            <span className="cta-icon why__nav-icon" aria-hidden="true">
-                                <span
-                                    {...animationProps}
-                                    style={{
-                                        ...animationProps?.style,
-                                        display: "inline-flex",
-                                        alignItems: "center",
-                                        justifyContent: "center",
-                                    }}
-                                />
-                            </span>
-                        </button>
+                                    <path d="M7 17L17 7" />
+                                    <path d="M7 7h10v10" />
+                                </svg>
+                            </a>
+                        </div>
                     )}
-                />
-
-                <span className="why__page-count" aria-live="polite">
-                    {String(active + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
-                </span>
-
-                <UseAnimations
-                    animation={arrowRight}
-                    size={22}
-                    render={(eventProps, animationProps) => (
-                        <button
-                            type="button"
-                            className="why__nav-btn"
-                            onClick={next}
-                            onMouseEnter={eventProps.onMouseEnter}
-                            onMouseLeave={eventProps.onMouseLeave}
-                            aria-label="Next card"
-                        >
-                            <span className="cta-icon why__nav-icon" aria-hidden="true">
-                                <span
-                                    {...animationProps}
-                                    style={{
-                                        ...animationProps?.style,
-                                        display: "inline-flex",
-                                        alignItems: "center",
-                                        justifyContent: "center",
-                                    }}
-                                />
-                            </span>
-                        </button>
-                    )}
-                />
-            </div>
+                </motion.article>
+            ))}
         </div>
     );
 }

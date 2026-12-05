@@ -1,5 +1,4 @@
-import { useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 
 /*  ---------- COMPONENTS/LAYOUT ----------  */
 import Section from "../../components/layout/Section";
@@ -9,23 +8,22 @@ import aboutImg2 from "../../images/about-img-2.jpg";
 import aboutImg3 from "../../images/about-img-3.jpg";
 
 const ABOUT_METRICS = [
-    { value: "5 Steps", label: "Guided Sign-Up" },
+    { value: "Fast", label: "Sign-Up" },
     { value: "Live", label: "Daily Farm Slots" },
     { value: "100%", label: "Supervised Shifts" },
 ];
 
-const COLLAGE_PHOTOS = [
-    {
-        src: aboutImg3,
-        alt: "A smiling farmer holding freshly harvested rice",
-        chip: "LOCAL FARMS",
-    },
-    {
-        src: aboutImg2,
-        alt: "A volunteer planting a seedling in sunlit soil",
-        chip: "HANDS-ON",
-    },
-];
+const MAIN_PHOTO = {
+    src: aboutImg3,
+    alt: "A smiling farmer holding freshly harvested rice",
+    chip: "LOCAL FARMS",
+};
+
+const INSET_PHOTO = {
+    src: aboutImg2,
+    alt: "A volunteer planting a seedling in sunlit soil",
+    chip: "HANDS-ON",
+};
 
 const ECOSYSTEM_TRACKS = [
     {
@@ -64,28 +62,19 @@ const CORE_PILLARS = [
 ];
 
 const EASE_OUT = [0.22, 1, 0.36, 1];
-const SPRING_SNAPPY = { type: "spring", stiffness: 420, damping: 30 };
 
 export default function About() {
-    const [activePhoto, setActivePhoto] = useState(0);
     const prefersReducedMotion = useReducedMotion();
-
-    const mainPhoto = COLLAGE_PHOTOS[activePhoto];
-    const insetPhoto = COLLAGE_PHOTOS[(activePhoto + 1) % COLLAGE_PHOTOS.length];
 
     const revealProps = (delay = 0) =>
         prefersReducedMotion
             ? {}
             : {
-                  initial: { opacity: 0, y: 18 },
-                  whileInView: { opacity: 1, y: 0 },
-                  viewport: { once: true, amount: 0.2 },
-                  transition: { duration: 0.45, delay, ease: EASE_OUT },
-              };
-
-    function swapPhoto() {
-        setActivePhoto((prev) => (prev + 1) % COLLAGE_PHOTOS.length);
-    }
+                initial: { opacity: 0, y: 18 },
+                whileInView: { opacity: 1, y: 0 },
+                viewport: { once: true, amount: 0.2 },
+                transition: { duration: 0.45, delay, ease: EASE_OUT },
+            };
 
     return (
         <Section id="About" tone="mint" watermark="ABOUT">
@@ -120,32 +109,14 @@ export default function About() {
 
                     <motion.div className="about-collage" {...revealProps(0.08)}>
                         <figure className="about-collage__main">
-                            <AnimatePresence mode="wait" initial={false}>
-                                <motion.img
-                                    key={mainPhoto.src}
-                                    src={mainPhoto.src}
-                                    alt={mainPhoto.alt}
-                                    initial={prefersReducedMotion ? false : { opacity: 0, scale: 1.04 }}
-                                    animate={{ opacity: 1, scale: 1 }}
-                                    exit={prefersReducedMotion ? undefined : { opacity: 0 }}
-                                    transition={{ duration: 0.28, ease: EASE_OUT }}
-                                />
-                            </AnimatePresence>
-                            <figcaption className="bento__chip">{mainPhoto.chip}</figcaption>
+                            <img src={MAIN_PHOTO.src} alt={MAIN_PHOTO.alt} />
+                            <figcaption className="bento__chip">{MAIN_PHOTO.chip}</figcaption>
                         </figure>
 
-                        <motion.button
-                            type="button"
-                            className="about-collage__inset"
-                            onClick={swapPhoto}
-                            aria-label={`Switch featured photo to ${insetPhoto.chip.toLowerCase()}`}
-                            whileHover={prefersReducedMotion ? undefined : { scale: 1.05, y: -4 }}
-                            whileTap={prefersReducedMotion ? undefined : { scale: 0.97 }}
-                            transition={SPRING_SNAPPY}
-                        >
-                            <img src={insetPhoto.src} alt="" />
-                            <span className="bento__chip">{insetPhoto.chip}</span>
-                        </motion.button>
+                        <figure className="about-collage__inset">
+                            <img src={INSET_PHOTO.src} alt={INSET_PHOTO.alt} />
+                            <figcaption className="bento__chip">{INSET_PHOTO.chip}</figcaption>
+                        </figure>
                     </motion.div>
                 </div>
 
@@ -155,8 +126,6 @@ export default function About() {
                             className="about-track"
                             key={track.audience}
                             {...revealProps(0.06)}
-                            whileHover={prefersReducedMotion ? undefined : { y: -3 }}
-                            transition={SPRING_SNAPPY}
                         >
                             <div className="about-track__head">
                                 <span className="about-track__badge">{track.audience}</span>
@@ -179,8 +148,6 @@ export default function About() {
                             className="about-pillar"
                             key={pillar.num}
                             {...revealProps(index * 0.05)}
-                            whileHover={prefersReducedMotion ? undefined : { y: -4 }}
-                            transition={SPRING_SNAPPY}
                         >
                             <span className="about-pillar__num">{pillar.num}</span>
                             <h4 className="about-pillar__title">{pillar.title}</h4>

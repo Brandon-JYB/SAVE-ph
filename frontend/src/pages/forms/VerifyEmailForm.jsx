@@ -1,17 +1,14 @@
 import { useEffect, useRef, useState } from "react";
-import { supabase } from "../../lib/supabase";
 
 /*  ---------- COMPONENTS/ACTIONS ----------  */
 import CtaButton from "../../components/actions/CtaButton";
 
 const API_BASE = "/api";
-
 const EMPTY_DIGITS = ["", "", "", "", "", ""];
 
 export default function VerifyEmailForm({
     email = "",
     role = "farmer",
-    resendMeta,
     initialCooldown = 60,
     onVerified,
     onFixEmail,
@@ -81,28 +78,27 @@ export default function VerifyEmailForm({
         setBusy(true);
 
         try {
-            if (role === "farmer") {
-                const { error: verifyError } = await supabase.auth.verifyOtp({
+            const res = await fetch(`${API_BASE}/verify-otp`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
                     email: normalizedEmail,
                     token: code,
-                    type: "email",
-                });
-                if (verifyError) throw verifyError;
-            } else {
-                const res = await fetch(`${API_BASE}/verify-otp`, {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ email: normalizedEmail, token: code }),
-                });
-                if (!res.ok) {
-                    const errData = await res.json().catch(() => ({}));
-                    throw new Error(errData.detail || "Invalid or expired code.");
-                }
+                    role,
+                }),
+            });
+
+            if (!res.ok) {
+                const errData = await res.json().catch(() => ({}));
+                throw new Error(errData.detail || "Invalid or expired code.");
             }
 
             onVerified?.(normalizedEmail);
-        } catch {
-            setError("That code is incorrect or has expired. Check it or request a new one.");
+        } catch (err) {
+            setError(
+                err.message ||
+                    "That code is incorrect or has expired. Check it or request a new one."
+            );
             setDigits(EMPTY_DIGITS);
             inputRefs.current[0]?.focus();
         } finally {
@@ -116,36 +112,32 @@ export default function VerifyEmailForm({
         setInfo("");
 
         const normalizedEmail = email.trim().toLowerCase();
+        setBusy(true);
 
-        if (role === "farmer") {
-            const { error: resendError } = await supabase.auth.signInWithOtp({
-                email: normalizedEmail,
-                options: {
-                    shouldCreateUser: true,
-                    ...(resendMeta ? { data: resendMeta } : {}),
-                },
-            });
-            if (resendError) {
-                setError(resendError.message || "Could not resend the code. Try again.");
-                return;
-            }
-        } else {
+        try {
             const res = await fetch(`${API_BASE}/resend-otp`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ email: normalizedEmail }),
+                body: JSON.stringify({
+                    email: normalizedEmail,
+                    role,
+                }),
             });
+
             if (!res.ok) {
                 const errData = await res.json().catch(() => ({}));
-                setError(errData.detail || "Could not resend the code. Try again.");
-                return;
+                throw new Error(errData.detail || "Could not resend the code. Try again.");
             }
-        }
 
-        setCooldown(60);
-        setDigits(EMPTY_DIGITS);
-        inputRefs.current[0]?.focus();
-        setInfo(`Sent a fresh 6-digit code to ${email || "your inbox"}.`);
+            setCooldown(60);
+            setDigits(EMPTY_DIGITS);
+            inputRefs.current[0]?.focus();
+            setInfo(`Sent a fresh 6-digit code to ${email || "your inbox"}.`);
+        } catch (err) {
+            setError(err.message || "Could not resend the code. Try again.");
+        } finally {
+            setBusy(false);
+        }
     }
 
     return (

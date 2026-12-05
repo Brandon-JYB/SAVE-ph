@@ -52,4 +52,4 @@ export const submitInquiry = (data) =>
 export const getOptions = () => request("/options");
 
 export const getPrediction = (params) =>
-    request(`/predict?${new URLSearchParams(params)}`);
+    request(`/predictions?${new URLSearchParams(params)}`);

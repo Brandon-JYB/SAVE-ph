@@ -39,7 +39,7 @@ class RegistrationIn(CamelModel):
     phone: str
     preferred_date: date
     farm_id: UUID
-    email_updates: bool = True
+    email_updates: bool = False
     sms_updates: bool = False
 
     _email = field_validator("email")(_check_email)
@@ -121,18 +121,19 @@ def list_farms(date: Optional[date] = Query(None, description="Show spots left f
 
 @router.post("/registrations", status_code=201)
 def create_registration(body: RegistrationIn):
+    db = get_db()
     code = None
     for _ in range(3):  # retry in the (very unlikely) event of a reference-code clash
         candidate = _new_code()
         try:
-            get_db().rpc("register_volunteer", {
+            db.rpc("register_volunteer", {
                 "p_full_name": body.full_name,
                 "p_email": body.email,
                 "p_phone": body.phone,
                 "p_farm_id": str(body.farm_id),
                 "p_preferred_date": body.preferred_date.isoformat(),
-                "p_email_updates": body.email_updates,
-                "p_sms_updates": body.sms_updates,
+                "p_email_updates": False,
+                "p_sms_updates": False,
                 "p_reference_code": candidate,
             }).execute()
             code = candidate
@@ -151,18 +152,16 @@ def create_registration(body: RegistrationIn):
     if code is None:
         raise HTTPException(500, "Couldn't create a reference code. Please try again.")
 
-    # Send the OTP email. The registration is already saved, so a failure here
-    # shouldn't block the user: they can press "Resend" on the verify page.
+    # Ensure the volunteers table also stores farm_id and preferred_date
     try:
-        get_auth_client().auth.sign_in_with_otp({
-            "email": body.email,
-            "options": {
-                "should_create_user": True,
-                "data": {"full_name": body.full_name, "reference": code},
-            },
-        })
-    except Exception as exc:
-        print(f"OTP send error: {exc}")
+        db.table("volunteers").update({
+            "full_name": body.full_name,
+            "phone": body.phone,
+            "farm_id": str(body.farm_id),
+            "preferred_date": body.preferred_date.isoformat(),
+        }).eq("email", body.email).execute()
+    except APIError as exc:
+        raise _db_error(exc)
 
     return {"referenceCode": code}
 
@@ -172,16 +171,27 @@ def update_contact_prefs(reference_code: str, body: ContactPrefsIn):
     code = reference_code.upper()
     if not CODE_RE.match(code):
         raise HTTPException(404, "Registration not found.")
+    db = get_db()
     try:
         res = (
-            get_db().table("registrations")
+            db.table("registrations")
             .update({"email_updates": body.email_updates, "sms_updates": body.sms_updates})
-            .eq("reference_code", code).execute()
+            .eq("reference_code", code)
+            .execute()
         )
+        if not res.data:
+            raise HTTPException(404, "Registration not found.")
+
+        volunteer_id = res.data[0].get("volunteer_id")
+        if volunteer_id:
+            db.table("volunteers").update({
+                "email_updates": body.email_updates,
+                "sms_updates": body.sms_updates,
+            }).eq("id", volunteer_id).execute()
+
     except APIError as exc:
         raise _db_error(exc)
-    if not res.data:
-        raise HTTPException(404, "Registration not found.")
+
     return Response(status_code=204)
 
 

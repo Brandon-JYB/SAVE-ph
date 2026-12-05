@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 
 /*  ---------- COMPONENTS/ACTIONS ----------  */
@@ -29,10 +28,8 @@ const FARMER_PERKS = [
 ];
 
 const EASE_OUT = [0.22, 1, 0.36, 1];
-const SPRING_SNAPPY = { type: "spring", stiffness: 420, damping: 28 };
 
 export default function Farmers() {
-    const [activePerk, setActivePerk] = useState(0);
     const prefersReducedMotion = useReducedMotion();
 
     return (
@@ -93,36 +90,24 @@ export default function Farmers() {
                     </div>
 
                     <ul className="farmer-call__perks">
-                        {FARMER_PERKS.map((perk, index) => {
-                            const isActive = activePerk === index;
+                        {FARMER_PERKS.map((perk) => (
+                            <li key={perk.num} className="farmer-call__perk">
+                                <span className="farmer-call__num" aria-hidden="true">
+                                    {perk.num}
+                                </span>
 
-                            return (
-                                <motion.li
-                                    key={perk.num}
-                                    className={`farmer-call__perk${isActive ? " is-active" : ""}`}
-                                    onMouseEnter={() => setActivePerk(index)}
-                                    onClick={() => setActivePerk(index)}
-                                    whileHover={prefersReducedMotion ? undefined : { x: 4 }}
-                                    transition={SPRING_SNAPPY}
-                                >
-                                    <span className="farmer-call__num" aria-hidden="true">
-                                        {perk.num}
-                                    </span>
-
-                                    <div className="farmer-call__perk-body">
-                                        <div className="farmer-call__perk-top">
-                                            <strong>{perk.title}</strong>
-                                            <span className="farmer-call__tag">{perk.tag}</span>
-                                        </div>
-                                        <span>{perk.desc}</span>
+                                <div className="farmer-call__perk-body">
+                                    <div className="farmer-call__perk-top">
+                                        <strong>{perk.title}</strong>
+                                        <span className="farmer-call__tag">{perk.tag}</span>
                                     </div>
-                                </motion.li>
-                            );
-                        })}
+                                    <span>{perk.desc}</span>
+                                </div>
+                            </li>
+                        ))}
                     </ul>
 
                     <div className="farmer-call__card-foot">
-                        <span className="farmer-call__foot-dot" aria-hidden="true" />
                         <span>Free to list · Flexible shift dates</span>
                     </div>
                 </motion.div>

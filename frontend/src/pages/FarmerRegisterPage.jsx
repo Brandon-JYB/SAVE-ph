@@ -1,5 +1,5 @@
 import { supabase } from "../lib/supabase";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useSearchParams } from "react-router-dom";
 
 /*  ---------- COMPONENTS ----------  */
@@ -50,21 +50,21 @@ const SAFETY_STANDARDS = [
 
 const INITIAL_DATA = {
     /* Step 1: Owner & Farm Info */
-    fullName: "",
+    full_name: "",
     phone: "",
     email: "",
-    farmName: "",
+    farm_name: "",
     municipality: "",
     privacyAgreed: false,
 
     /* Step 3: Farm & Emergency */
-    focus: "",
+    main_crops: "",
     barangay: "",
-    maxStudents: "5",
-    safetyLeadName: "",
-    safetyLeadPhone: "",
-    nearestClinic: "",
-    clinicMinutes: "",
+    max_students: "5",
+    safety_lead_name: "",
+    emergency_phone: "",
+    nearest_health_center: "",
+    travel_time_minutes: "",
 
     /* Step 4: Safety Standards */
     hasPotableWater: false,
@@ -72,53 +72,22 @@ const INITIAL_DATA = {
     hasFirstAidKit: false,
     commitsSafetyBriefing: false,
     noHazardousTasks: false,
-    terrainNotes: "",
-    barangayOrDaRef: "",
+    hazard_notes: "",
+    barangay_or_da_ref: "",
 };
 
 export default function FarmerRegisterPage() {
     const [searchParams] = useSearchParams();
-    const requestedStep = Number(searchParams.get("step"));
 
     const [data, setData] = useState(() => ({
         ...INITIAL_DATA,
-        farmName: searchParams.get("farm") || "",
+        farm_name: searchParams.get("farm") || "",
     }));
     const [step, setStep] = useState(0);
     const [verifiedEmail, setVerifiedEmail] = useState("");
     const [errors, setErrors] = useState({});
     const [busy, setBusy] = useState(false);
     const [submitted, setSubmitted] = useState(false);
-
-    // Mirrors FarmRegistrationPage's session check without blocking Steps 1 & 2
-    useEffect(() => {
-        let alive = true;
-
-        async function restoreVerifiedSession() {
-            const { data: { session } } = await supabase.auth.getSession();
-            if (!alive || !session?.user?.email) return;
-
-            const meta = session.user.user_metadata || {};
-            setVerifiedEmail(session.user.email);
-            setData((prev) => ({
-                ...prev,
-                email: prev.email || session.user.email,
-                fullName: prev.fullName || meta.full_name || "",
-                phone: prev.phone || meta.phone || "",
-                farmName: prev.farmName || meta.farm_name || "",
-                municipality: prev.municipality || meta.municipality || "",
-            }));
-
-            if (requestedStep >= 3 && requestedStep <= 4) {
-                setStep(requestedStep - 1);
-            }
-        }
-
-        restoreVerifiedSession();
-        return () => {
-            alive = false;
-        };
-    }, [requestedStep]);
 
     const confirmedCount = SAFETY_STANDARDS.filter((s) => data[s.name]).length;
     const isCurrentEmailVerified =
@@ -141,8 +110,8 @@ export default function FarmerRegisterPage() {
 
     function validateStep1() {
         const next = {};
-        if (!data.fullName.trim()) {
-            next.fullName = "Enter the farm owner or manager's full name.";
+        if (!data.full_name.trim()) {
+            next.full_name = "Enter the farm owner or manager's full name.";
         }
         const digitsOnly = data.phone.replace(/[\s-]/g, "");
         if (!/^(\+63|0)?9\d{9}$/.test(digitsOnly)) {
@@ -151,8 +120,8 @@ export default function FarmerRegisterPage() {
         if (!/^\S+@\S+\.\S+$/.test(data.email)) {
             next.email = "Enter a valid email address.";
         }
-        if (!data.farmName.trim()) {
-            next.farmName = "Enter your farm's official name.";
+        if (!data.farm_name.trim()) {
+            next.farm_name = "Enter your farm's official name.";
         }
         if (!data.municipality.trim()) {
             next.municipality = "Enter your city or municipality.";
@@ -165,24 +134,24 @@ export default function FarmerRegisterPage() {
 
     function validateStep3() {
         const next = {};
-        if (!data.focus.trim()) {
-            next.focus = "List your main crops or volunteer activities.";
+        if (!data.main_crops.trim()) {
+            next.main_crops = "List your main crops or volunteer activities.";
         }
         if (!data.barangay.trim()) {
             next.barangay = "Enter your barangay.";
         }
-        if (!data.safetyLeadName.trim()) {
-            next.safetyLeadName = "Enter the on-site safety supervisor's name.";
+        if (!data.safety_lead_name.trim()) {
+            next.safety_lead_name = "Enter the on-site safety supervisor's name.";
         }
-        const digitsOnly = data.safetyLeadPhone.replace(/[\s-]/g, "");
+        const digitsOnly = data.emergency_phone.replace(/[\s-]/g, "");
         if (!/^(\+63|0)?9\d{9}$/.test(digitsOnly)) {
-            next.safetyLeadPhone = "Enter a valid mobile number for emergencies.";
+            next.emergency_phone = "Enter a valid mobile number for emergencies.";
         }
-        if (!data.nearestClinic.trim()) {
-            next.nearestClinic = "Enter the nearest health center or hospital.";
+        if (!data.nearest_health_center.trim()) {
+            next.nearest_health_center = "Enter the nearest health center or hospital.";
         }
-        if (!data.clinicMinutes || Number(data.clinicMinutes) < 1) {
-            next.clinicMinutes = "Enter estimated travel time in minutes.";
+        if (!data.travel_time_minutes || Number(data.travel_time_minutes) < 1) {
+            next.travel_time_minutes = "Enter estimated travel time in minutes.";
         }
         return next;
     }
@@ -203,6 +172,7 @@ export default function FarmerRegisterPage() {
             return;
         }
 
+        // If they already verified this exact email and went back, let them proceed
         if (isCurrentEmailVerified) {
             setErrors({});
             setStep(2);
@@ -212,23 +182,26 @@ export default function FarmerRegisterPage() {
         setBusy(true);
         try {
             const normalizedEmail = data.email.trim().toLowerCase();
-            const { error } = await supabase.auth.signInWithOtp({
-                email: normalizedEmail,
-                options: {
-                    shouldCreateUser: true,
-                    data: {
-                        role: "farmer",
-                        full_name: data.fullName,
-                        phone: data.phone,
-                        farm_name: data.farmName,
-                        municipality: data.municipality,
-                    },
-                },
+
+            // Send OTP via FastAPI without creating any database record yet
+            const res = await fetch("/api/resend-otp", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    email: normalizedEmail,
+                    role: "farmer",
+                }),
             });
-            if (error) throw error;
+
+            if (!res.ok) {
+                const errData = await res.json().catch(() => ({}));
+                throw new Error(
+                    errData.detail || "We couldn't send your verification code. Try again."
+                );
+            }
 
             setErrors({});
-            setStep(1);
+            setStep(1); // Advance to Step 2: Verify Email
         } catch (err) {
             setErrors({
                 form: err.message || "We couldn't send your verification code. Try again.",
@@ -257,20 +230,40 @@ export default function FarmerRegisterPage() {
             return;
         }
 
+        if (!isCurrentEmailVerified) {
+            setErrors({
+                form: "Please verify your email before submitting your registration.",
+            });
+            setStep(1);
+            return;
+        }
+
         setBusy(true);
         try {
-            const { data: { session } } = await supabase.auth.getSession();
-            if (!session) {
-                setErrors({
-                    form: "Your verification session expired. Please verify your email again.",
-                });
-                setVerifiedEmail("");
-                setStep(1);
-                return;
-            }
+            const payload = {
+                email: verifiedEmail,
+                full_name: data.full_name.trim(),
+                phone: data.phone.trim(),
+                farm_name: data.farm_name.trim(),
+                municipality: data.municipality.trim(),
+                barangay: data.barangay.trim(),
+                main_crops: data.main_crops.trim(),
+                max_students: Number.parseInt(data.max_students, 10) || 5,
+                safety_lead_name: data.safety_lead_name.trim(),
+                emergency_phone: data.emergency_phone.trim(),
+                nearest_health_center: data.nearest_health_center.trim(),
+                travel_time_minutes: Number.parseInt(data.travel_time_minutes, 10),
+                hazard_notes: data.hazard_notes.trim() || null,
+                barangay_or_da_ref: data.barangay_or_da_ref.trim() || null,
+                safety_standards_met: confirmedCount === SAFETY_STANDARDS.length,
+            };
 
-            // TODO: Wire to FastAPI unified farmer & farm registration endpoint (pass session.access_token)
-            await new Promise((resolve) => setTimeout(resolve, 500));
+            const { error } = await supabase
+                .from("registrations")
+                .insert([payload]);
+
+            if (error) throw error;
+
             setSubmitted(true);
         } catch (err) {
             setErrors({
@@ -334,8 +327,8 @@ export default function FarmerRegisterPage() {
                                 <span className="reg-code">STATUS: SAFETY REVIEW PENDING</span>
                                 <h2 className="reg-step-title">Farm profile submitted!</h2>
                                 <p>
-                                    Thank you, <strong>{data.fullName}</strong>! SavePH coordinators
-                                    will review <strong>{data.farmName}</strong>'s emergency contacts
+                                    Thank you, <strong>{data.full_name}</strong>! SavePH coordinators
+                                    will review <strong>{data.farm_name}</strong>'s emergency contacts
                                     and {SAFETY_STANDARDS.length}/{SAFETY_STANDARDS.length} safety
                                     standards before opening student volunteer slots.
                                 </p>
@@ -353,19 +346,19 @@ export default function FarmerRegisterPage() {
 
                                 <div className="reg-row">
                                     <div className="reg-field">
-                                        <label htmlFor="farmer-fullName">Owner/Manager Full Name</label>
+                                        <label htmlFor="farmer-full_name">Owner/Manager Full Name</label>
                                         <input
-                                            id="farmer-fullName"
-                                            name="fullName"
+                                            id="farmer-full_name"
+                                            name="full_name"
                                             type="text"
                                             autoComplete="name"
                                             placeholder="Juan Dela Cruz"
-                                            value={data.fullName}
+                                            value={data.full_name}
                                             onChange={updateField}
-                                            aria-invalid={!!errors.fullName}
+                                            aria-invalid={!!errors.full_name}
                                         />
-                                        {errors.fullName && (
-                                            <p className="reg-error" role="alert">{errors.fullName}</p>
+                                        {errors.full_name && (
+                                            <p className="reg-error" role="alert">{errors.full_name}</p>
                                         )}
                                     </div>
 
@@ -409,18 +402,18 @@ export default function FarmerRegisterPage() {
 
                                 <div className="reg-row">
                                     <div className="reg-field">
-                                        <label htmlFor="farmer-farmName">Farm Name</label>
+                                        <label htmlFor="farmer-farm_name">Farm Name</label>
                                         <input
-                                            id="farmer-farmName"
-                                            name="farmName"
+                                            id="farmer-farm_name"
+                                            name="farm_name"
                                             type="text"
                                             placeholder="San Pablo Highland Organic Farm"
-                                            value={data.farmName}
+                                            value={data.farm_name}
                                             onChange={updateField}
-                                            aria-invalid={!!errors.farmName}
+                                            aria-invalid={!!errors.farm_name}
                                         />
-                                        {errors.farmName && (
-                                            <p className="reg-error" role="alert">{errors.farmName}</p>
+                                        {errors.farm_name && (
+                                            <p className="reg-error" role="alert">{errors.farm_name}</p>
                                         )}
                                     </div>
 
@@ -470,13 +463,6 @@ export default function FarmerRegisterPage() {
                             <VerifyEmailForm
                                 email={data.email}
                                 role="farmer"
-                                resendMeta={{
-                                    role: "farmer",
-                                    full_name: data.fullName,
-                                    phone: data.phone,
-                                    farm_name: data.farmName,
-                                    municipality: data.municipality,
-                                }}
                                 onVerified={(confirmedEmail) => {
                                     setVerifiedEmail(confirmedEmail);
                                     setStep(2);
@@ -493,18 +479,18 @@ export default function FarmerRegisterPage() {
                                 </div>
 
                                 <div className="reg-field">
-                                    <label htmlFor="farm-focus">Main Crops | Volunteer Focus</label>
+                                    <label htmlFor="farm-main_crops">Main Crops | Volunteer Focus</label>
                                     <input
-                                        id="farm-focus"
-                                        name="focus"
+                                        id="farm-main_crops"
+                                        name="main_crops"
                                         type="text"
                                         placeholder="e.g., Rice transplanting, organic vegetables"
-                                        value={data.focus}
+                                        value={data.main_crops}
                                         onChange={updateField}
-                                        aria-invalid={!!errors.focus}
+                                        aria-invalid={!!errors.main_crops}
                                     />
-                                    {errors.focus && (
-                                        <p className="reg-error" role="alert">{errors.focus}</p>
+                                    {errors.main_crops && (
+                                        <p className="reg-error" role="alert">{errors.main_crops}</p>
                                     )}
                                 </div>
 
@@ -526,14 +512,14 @@ export default function FarmerRegisterPage() {
                                     </div>
 
                                     <div className="reg-field">
-                                        <label htmlFor="farm-maxStudents">Max Students per Day</label>
+                                        <label htmlFor="farm-max_students">Max Students per Day</label>
                                         <input
-                                            id="farm-maxStudents"
-                                            name="maxStudents"
+                                            id="farm-max_students"
+                                            name="max_students"
                                             type="number"
                                             min={1}
                                             max={30}
-                                            value={data.maxStudents}
+                                            value={data.max_students}
                                             onChange={updateField}
                                         />
                                     </div>
@@ -545,77 +531,78 @@ export default function FarmerRegisterPage() {
 
                                 <div className="reg-row">
                                     <div className="reg-field">
-                                        <label htmlFor="farm-safetyLeadName">On-site Safety Supervisor</label>
+                                        <label htmlFor="farm-safety_lead_name">On-site Safety Supervisor</label>
                                         <input
-                                            id="farm-safetyLeadName"
-                                            name="safetyLeadName"
+                                            id="farm-safety_lead_name"
+                                            name="safety_lead_name"
                                             type="text"
                                             placeholder="Maria Reyes"
-                                            value={data.safetyLeadName}
+                                            value={data.safety_lead_name}
                                             onChange={updateField}
-                                            aria-invalid={!!errors.safetyLeadName}
+                                            aria-invalid={!!errors.safety_lead_name}
                                         />
-                                        {errors.safetyLeadName && (
-                                            <p className="reg-error" role="alert">{errors.safetyLeadName}</p>
+                                        {errors.safety_lead_name && (
+                                            <p className="reg-error" role="alert">{errors.safety_lead_name}</p>
                                         )}
                                     </div>
 
                                     <div className="reg-field">
-                                        <label htmlFor="farm-safetyLeadPhone">Emergency Mobile Number</label>
+                                        <label htmlFor="farm-emergency_phone">Emergency Mobile Number</label>
                                         <input
-                                            id="farm-safetyLeadPhone"
-                                            name="safetyLeadPhone"
+                                            id="farm-emergency_phone"
+                                            name="emergency_phone"
                                             type="tel"
                                             placeholder="0918 765 4321"
-                                            value={data.safetyLeadPhone}
+                                            value={data.emergency_phone}
                                             onChange={updateField}
-                                            aria-invalid={!!errors.safetyLeadPhone}
+                                            aria-invalid={!!errors.emergency_phone}
                                         />
-                                        {errors.safetyLeadPhone && (
-                                            <p className="reg-error" role="alert">{errors.safetyLeadPhone}</p>
+                                        {errors.emergency_phone && (
+                                            <p className="reg-error" role="alert">{errors.emergency_phone}</p>
                                         )}
                                     </div>
                                 </div>
 
                                 <div className="reg-row">
                                     <div className="reg-field">
-                                        <label htmlFor="farm-nearestClinic">
+                                        <label htmlFor="farm-nearest_health_center">
                                             Nearest Barangay Hospital/Health Center
                                         </label>
                                         <input
-                                            id="farm-nearestClinic"
-                                            name="nearestClinic"
+                                            id="farm-nearest_health_center"
+                                            name="nearest_health_center"
                                             type="text"
                                             placeholder="San Pablo District Hospital"
-                                            value={data.nearestClinic}
+                                            value={data.nearest_health_center}
                                             onChange={updateField}
-                                            aria-invalid={!!errors.nearestClinic}
+                                            aria-invalid={!!errors.nearest_health_center}
                                         />
-                                        {errors.nearestClinic && (
-                                            <p className="reg-error" role="alert">{errors.nearestClinic}</p>
+                                        {errors.nearest_health_center && (
+                                            <p className="reg-error" role="alert">{errors.nearest_health_center}</p>
                                         )}
                                     </div>
 
                                     <div className="reg-field">
-                                        <label htmlFor="farm-clinicMinutes">Travel Time (in minutes)</label>
+                                        <label htmlFor="farm-travel_time_minutes">Travel Time (in minutes)</label>
                                         <input
-                                            id="farm-clinicMinutes"
-                                            name="clinicMinutes"
+                                            id="farm-travel_time_minutes"
+                                            name="travel_time_minutes"
                                             type="number"
                                             min={1}
                                             placeholder="10"
-                                            value={data.clinicMinutes}
+                                            value={data.travel_time_minutes}
                                             onChange={updateField}
-                                            aria-invalid={!!errors.clinicMinutes}
+                                            aria-invalid={!!errors.travel_time_minutes}
                                         />
-                                        {errors.clinicMinutes && (
-                                            <p className="reg-error" role="alert">{errors.clinicMinutes}</p>
+                                        {errors.travel_time_minutes && (
+                                            <p className="reg-error" role="alert">{errors.travel_time_minutes}</p>
                                         )}
                                     </div>
                                 </div>
 
                                 <div className="reg-actions reg-actions--between">
                                     <CtaButton
+                                        type="button"
                                         size="sm"
                                         variant="ghost"
                                         direction="left"
@@ -674,29 +661,29 @@ export default function FarmerRegisterPage() {
 
                                 <div className="reg-row reg-row--spaced">
                                     <div className="reg-field">
-                                        <label htmlFor="farm-terrainNotes">
+                                        <label htmlFor="farm-hazard_notes">
                                             Terrain/Hazard Notes for Students (Optional)
                                         </label>
                                         <input
-                                            id="farm-terrainNotes"
-                                            name="terrainNotes"
+                                            id="farm-hazard_notes"
+                                            name="hazard_notes"
                                             type="text"
                                             placeholder="e.g., Muddy paddies, bring boots; uneven hillside paths"
-                                            value={data.terrainNotes}
+                                            value={data.hazard_notes}
                                             onChange={updateField}
                                         />
                                     </div>
 
                                     <div className="reg-field">
-                                        <label htmlFor="farm-barangayOrDaRef">
+                                        <label htmlFor="farm-barangay_or_da_ref">
                                             Barangay/DA/RSBSA ref. no. (Optional)
                                         </label>
                                         <input
-                                            id="farm-barangayOrDaRef"
-                                            name="barangayOrDaRef"
+                                            id="farm-barangay_or_da_ref"
+                                            name="barangay_or_da_ref"
                                             type="text"
                                             placeholder="Speeds up farm verification"
-                                            value={data.barangayOrDaRef}
+                                            value={data.barangay_or_da_ref}
                                             onChange={updateField}
                                         />
                                     </div>
@@ -708,6 +695,7 @@ export default function FarmerRegisterPage() {
 
                                 <div className="reg-actions reg-actions--between">
                                     <CtaButton
+                                        type="button"
                                         size="sm"
                                         variant="ghost"
                                         direction="left"
