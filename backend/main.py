@@ -2,7 +2,7 @@ from pathlib import Path
 
 import joblib
 import pandas as pd
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import APIRouter, FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 
 from volunteers import router as volunteers_router
@@ -40,27 +40,32 @@ app = FastAPI(title="SAVE PH Crop Predictor")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+    allow_origins=[
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+        "https://save-ph.vercel.app",
+    ],
     allow_methods=["GET", "POST", "PATCH"],
     allow_headers=["*"],
 )
 
+api_router = APIRouter()
+api_router.include_router(volunteers_router)
 
-app.include_router(volunteers_router)
 
-
-@app.get("/")
+@api_router.get("/")
 def root():
     return {"status": "ok", "message": "SAVE PH crop predictor is running"}
 
 
-@app.get("/options")
+@api_router.get("/options")
 def options():
     """Values for the region and quarter dropdowns."""
     return {"regions": REGIONS, "quarters": [1, 2, 3, 4]}
 
 
-@app.get("/predict")
+@api_router.get("/predict")
+@api_router.get("/predictions")
 def predict(region: str, quarter: int = Query(..., ge=1, le=4)):
     if region not in REGIONS:
         raise HTTPException(
@@ -118,3 +123,8 @@ def predict(region: str, quarter: int = Query(..., ge=1, le=4)):
         "price_history": price_history,
         "disclaimer": DISCLAIMER,
     }
+
+
+# Registers all routes at both root (/options, /predictions) and /api (/api/options, /api/predictions)
+app.include_router(api_router)
+app.include_router(api_router, prefix="/api", include_in_schema=False)

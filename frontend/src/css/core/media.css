@@ -26,7 +26,6 @@
         max-width: 100%;
     }
 
-    /* discover: prediction teaser stacks */
     .teaser {
         grid-template-columns: 1fr;
         max-width: 40rem;
@@ -36,7 +35,6 @@
         text-align: center;
     }
 
-    /* farmers: partner section stacks */
     .farmer-call {
         grid-template-columns: 1fr;
         max-width: 40rem;
@@ -51,15 +49,15 @@
         align-self: center;
     }
 
-    /* predictions page: cards stack */
-    .pred-card--picks,
-    .pred-card--price,
-    .pred-card--weather,
-    .pred-card--note {
-        grid-column: span 12;
+    .pred-form {
+        position: static;
+        grid-template-columns: 1fr;
+    }
+
+    .pred-grid {
+        grid-template-columns: 1fr;
     }
 }
-
 
 /* ------------------------------ SMALL TABLET & PHONE (≤ 768px) ------------------------------ */
 @media (max-width: 768px) {
@@ -73,51 +71,6 @@
         display: flex;
     }
 
-    .nav-links {
-        top: 3.875rem;
-        left: 0;
-        right: 0;
-        width: auto;
-        max-width: 100%;
-        height: auto;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 0.25rem;
-        padding: 0.625rem;
-        border-radius: 24px;
-        transform: translateY(-0.5rem);
-        opacity: 0;
-        visibility: hidden;
-        transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s;
-    }
-
-    .nav-links.is-open {
-        transform: none;
-        opacity: 1;
-        visibility: visible;
-        transition-delay: 0s;
-    }
-
-    .nav-links > a {
-        height: 2.75rem;
-        justify-content: flex-start;
-        padding: 0 1.125rem;
-    }
-
-    .nav-links .contact-link {
-        justify-content: center;
-    }
-
-    .nav-indicator {
-        display: none;
-    }
-
-    .nav-links > a.is-active {
-        background-color: var(--color-major);
-        color: var(--color-light);
-    }
-
-    /* ---- sections: centered with an even side gutter ---- */
     .section {
         width: 92%;
         max-width: 92%;
@@ -127,8 +80,23 @@
     }
 
     #Home {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
         width: 100%;
         max-width: 100%;
+        min-height: 100svh;
+        margin: 0;
+        padding: calc(env(safe-area-inset-top, 0px) + 5.25rem) 1.25rem
+            calc(env(safe-area-inset-bottom, 0px) + 2.5rem);
+        border-radius: 0;
+    }
+
+    .hero__content {
+        width: 100%;
+        max-width: 32rem;
+        margin: 0 auto;
+        padding: 0;
     }
 
     .program-header,
@@ -140,13 +108,6 @@
         margin-bottom: 2.5rem;
     }
 
-    /* ---- hero ---- */
-    .hero__content {
-        padding-left: 0;
-        padding-top: 4dvh;
-    }
-
-    /* ---- about: 3-tier layout ---- */
     .about-hero {
         grid-template-columns: 1fr;
     }
@@ -155,11 +116,20 @@
         min-height: 20rem;
     }
 
+    .about-track {
+        grid-template-columns: 1fr;
+    }
+
+    .about-track__list {
+        padding: 1rem 0 0;
+        border-left: 0;
+        border-top: 1px solid var(--color-tagline-opacity);
+    }
+
     .about-pillars {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    /* ---- why do it: wider card, smaller peek ---- */
     .why {
         --slide: 88%;
     }
@@ -173,18 +143,21 @@
         height: 10rem;
     }
 
-    /* ---- process + faq accordions ---- */
-    .acc--process .acc__head {
-        padding: 0.875rem 1rem;
+    .process-steps-container {
+        --step-pad-x: 1rem;
+        --step-pad-y: 0.875rem;
+        --step-num-w: 1.55rem;
+        --step-icon-w: 2.375rem;
+        --step-gap: 0.75rem;
+        --step-gap-y: 0.65rem;
     }
 
-    .acc--process .acc__label {
-        gap: 0.75rem;
+    .step-rail {
+        display: none;
     }
 
-    .step-icon {
-        width: 2.375rem;
-        height: 2.375rem;
+    .acc--process .step-body {
+        padding: 0 var(--step-pad-x) 1.125rem var(--step-pad-x);
     }
 
     .acc__inner p {
@@ -195,17 +168,17 @@
         grid-template-columns: 1fr;
     }
 
-    /* ---- discover: teaser card ---- */
     .teaser__card {
         padding: 1.125rem;
     }
 
     .teaser__row {
-        grid-template-columns: 1.5rem 4.4rem minmax(0, 1fr) 1.8rem;
+        grid-template-columns: 1.75rem minmax(0, 1fr) auto;
+        gap: 0.6rem;
+        padding: 0.65rem 0.75rem;
     }
 
-    /* ---- predictions page ---- */
-    .pred-form {
+    .pred-kpis {
         grid-template-columns: 1fr;
     }
 
@@ -213,7 +186,6 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    /* ---- contact, registration & privacy pages ---- */
     .partner-strip,
     .privacy-bento {
         grid-template-columns: 1fr;
@@ -252,7 +224,6 @@
         width: 100%;
     }
 
-    /* ---- footer ---- */
     .footer {
         grid-template-columns: 1fr;
         justify-items: center;
@@ -292,11 +263,20 @@
         font-size: 0.6875rem;
         letter-spacing: 0.125rem;
     }
+    
 }
-
 
 /* ------------------------------ COMPACT PHONE (≤ 640px) ------------------------------ */
 @media (max-width: 640px) {
+    .why {
+        --slide: 92cqi;
+    }
+
+    .why__card {
+        --card-radius: 1.75rem;
+        --card-pad: 0.875rem;
+    }
+
     .reg-switch-banner {
         border-radius: 16px;
     }
@@ -331,6 +311,11 @@
         gap: 0.75rem;
     }
 
+    .reg-farms {
+        grid-template-columns: 1fr;
+        max-height: 24rem;
+    }
+
     .reg-farm__media {
         height: 8.5rem;
     }
@@ -349,27 +334,76 @@
         width: 44%;
         max-width: 10rem;
     }
+
+    .reg-actions--otp {
+        display: flex;
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .reg-actions--otp > * {
+        width: 100%;
+        justify-content: center;
+    }
 }
 
+/* ------------------------------ SMALL PHONE (≤ 540px) ------------------------------ */
+@media (max-width: 540px) {
+    #Home {
+        padding-inline: 1rem;
+    }
+
+    .farmer-call__highlights {
+        grid-template-columns: 1fr;
+    }
+
+    .farmer-call__perk-top {
+        flex-wrap: wrap;
+    }
+
+    .reg-modes {
+        box-sizing: border-box;
+        width: 100%;
+        border-radius: 16px;
+    }
+
+    .reg-mode {
+        flex: 1;
+        min-width: 0;
+        padding: 0.6rem 0.5rem;
+        font-size: 0.875rem;
+        border-radius: 11px;
+    }
+
+    .reg-actions,
+    .reg-actions--between {
+        flex-direction: column-reverse;
+        align-items: stretch;
+        justify-content: center;
+    }
+
+    .reg-actions button,
+    .reg-actions a {
+        width: 100%;
+        justify-content: center;
+        text-align: center;
+    }
+}
 
 /* ------------------- REDUCED MOTION ------------------- */
 @media (prefers-reduced-motion: reduce) {
 
-    /* navbar */
     .status-pill__dot::before,
     .status-pill__dot::after {
         animation: none;
         opacity: 0;
     }
 
-    .nav-indicator.is-ready,
-    .reg-modes__indicator.is-ready,
     .nav-links,
     .nav-burger__bar {
         transition: none;
     }
 
-    /* about, why do it, accordions, charts */
     .about-collage__main img,
     .about-collage__inset img,
     .why__media img,
@@ -379,13 +413,23 @@
     .acc__panel,
     .acc__plus,
     .acc__minus,
+    .acc--process,
+    .step-icon,
+    .farmer-call__perk,
+    .pred-pick,
+    .pred-quarter__inner,
     .chart__series,
     .chart__bar {
         transition: none;
     }
 
-    /* discover */
     .teaser__fill {
         animation: none;
+    }
+
+    .ui-select__trigger,
+    .ui-select__icon,
+    .ui-select__item {
+        transition: none;
     }
 }

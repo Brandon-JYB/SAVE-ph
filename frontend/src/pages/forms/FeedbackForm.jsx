@@ -1,5 +1,10 @@
 import { useEffect, useState } from "react";
 
+/*  ---------- COMPONENTS/ACTIONS ----------  */
+import CtaButton from "../../components/actions/CtaButton";
+import Checkbox from "../../components/actions/Checkbox";
+import Select from "../../components/actions/Select";
+
 /*  ---------- COMPONENTS/FORMS ----------  */
 import FormField from "./FormField";
 import PrivacyNotice from "./PrivacyNotice";
@@ -29,6 +34,11 @@ export default function FeedbackForm() {
             .then(setFarms)
             .catch(() => setFarms([]));
     }, []);
+
+    const farmOptions = farms.map((farm) => ({
+        value: String(farm.id),
+        label: farm.name,
+    }));
 
     function updateFeedback(event) {
         const { name, value, type, checked } = event.target;
@@ -78,12 +88,12 @@ export default function FeedbackForm() {
     if (done) {
         return (
             <div className="reg-center">
-                <h2 className="reg-step-title">Thanks for the feedback</h2>
+                <h2 className="reg-step-title">Thanks for the feedback!</h2>
                 <p>It helps us improve the program for the next group of volunteers.</p>
                 <div className="reg-actions">
-                    <button type="button" className="reg-btn reg-btn--ghost" onClick={resetForm}>
+                    <CtaButton size="sm" variant="ghost" direction="left" onClick={resetForm}>
                         Done
-                    </button>
+                    </CtaButton>
                 </div>
             </div>
         );
@@ -91,7 +101,7 @@ export default function FeedbackForm() {
 
     return (
         <form onSubmit={handleSubmit} noValidate>
-            <h2 className="reg-step-title">So, how did it go?</h2>
+            <h2 className="reg-step-title">How did it go?</h2>
             <FormField id="fb-fullName" label="Full Name" error={errors.fullName}>
                 <input
                     id="fb-fullName"
@@ -119,21 +129,19 @@ export default function FeedbackForm() {
                 />
             </FormField>
             <FormField id="fb-farmId" label="The Farm you volunteered to help" error={errors.farmId}>
-                <select
+                <Select
                     id="fb-farmId"
                     name="farmId"
                     value={feedback.farmId}
-                    onChange={updateFeedback}
+                    onValueChange={(value) => {
+                        setFeedback((prev) => ({ ...prev, farmId: value }));
+                        setErrors((prev) => ({ ...prev, farmId: undefined }));
+                    }}
+                    options={farmOptions}
+                    placeholder="Select a farm"
                     aria-invalid={!!errors.farmId}
                     aria-describedby={errors.farmId ? "fb-farmId-error" : undefined}
-                >
-                    <option value="">Select a farm</option>
-                    {farms.map((farm) => (
-                        <option key={farm.id} value={farm.id}>
-                            {farm.name}
-                        </option>
-                    ))}
-                </select>
+                />
             </FormField>
 
             <fieldset className="reg-rating">
@@ -175,15 +183,17 @@ export default function FeedbackForm() {
                 />
             </FormField>
 
-            <label className="reg-check">
-                <input
-                    type="checkbox"
-                    name="canShare"
-                    checked={feedback.canShare}
-                    onChange={updateFeedback}
-                />
-                <span>You can share my feedback on the website</span>
-            </label>
+            {/* TO DO: FUTURE IMPLEMENTATION*/}
+            {/* <Checkbox
+                className="reg-check"
+                name="canShare"
+                checked={feedback.canShare}
+                onCheckedChange={(checked) =>
+                    setFeedback((prev) => ({ ...prev, canShare: checked }))
+                }
+            >
+                You can share my feedback on the website
+            </Checkbox> */}
 
             <PrivacyNotice
                 id="fb-privacy"
@@ -203,9 +213,9 @@ export default function FeedbackForm() {
             )}
 
             <div className="reg-actions">
-                <button type="submit" className="reg-btn" disabled={busy}>
+                <CtaButton type="submit" size="sm" disabled={busy}>
                     {busy ? "Sending…" : "Send feedback"}
-                </button>
+                </CtaButton>
             </div>
         </form>
     );

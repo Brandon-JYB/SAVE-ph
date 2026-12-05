@@ -1,22 +1,9 @@
-/*  ---------- LANDING ----------  */
-
-@import "../landing/shared.css";
-@import "../landing/hero.css";
 @import "../landing/about.css";
-@import "../landing/why.css";
-@import "../landing/process.css";
-@import "../landing/farmers.css";
-@import "../landing/faq.css";
 @import "../landing/discover.css";
-
-.scroll-progress {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 4px;
-    background: var(--color-accent);
-    transform-origin: 0% 50%;
-    z-index: 999;
-    pointer-events: none;
-}
+@import "../landing/faq.css";
+@import "../landing/farmers.css";
+@import "../landing/hero.css";
+@import "../landing/process.css";
+@import "../landing/shared.css";
+@import "../landing/teaser.css";
+@import "../landing/why.css";

@@ -1,5 +1,9 @@
 import { useState } from "react";
 
+/*  ---------- COMPONENTS/ACTIONS ----------  */
+import CtaButton from "../../components/actions/CtaButton";
+import Select from "../../components/actions/Select";
+
 /*  ---------- COMPONENTS/FORMS ----------  */
 import FormField from "./FormField";
 import PrivacyNotice from "./PrivacyNotice";
@@ -80,9 +84,9 @@ export default function InquiryForm() {
                     We'll reply to <strong>{inquiry.email}</strong> as soon as we can.
                 </p>
                 <div className="reg-actions">
-                    <button type="button" className="reg-btn reg-btn--ghost" onClick={resetForm}>
+                    <CtaButton size="sm" variant="ghost" direction="left" onClick={resetForm}>
                         Ask another
-                    </button>
+                    </CtaButton>
                 </div>
             </div>
         );
@@ -118,18 +122,16 @@ export default function InquiryForm() {
                 />
             </FormField>
             <FormField id="inq-topic" label="Topic">
-                <select
+                <Select
                     id="inq-topic"
                     name="topic"
                     value={inquiry.topic}
-                    onChange={updateInquiry}
-                >
-                    {TOPICS.map((t) => (
-                        <option key={t.value} value={t.value}>
-                            {t.label}
-                        </option>
-                    ))}
-                </select>
+                    onValueChange={(value) => {
+                        setInquiry((prev) => ({ ...prev, topic: value }));
+                        setErrors((prev) => ({ ...prev, topic: undefined }));
+                    }}
+                    options={TOPICS}
+                />
             </FormField>
             <FormField id="inq-message" label="What's your question?" error={errors.message}>
                 <textarea
@@ -162,9 +164,9 @@ export default function InquiryForm() {
             )}
 
             <div className="reg-actions">
-                <button type="submit" className="reg-btn" disabled={busy}>
-                    {busy ? "Sending…" : "Send question"}
-                </button>
+                <CtaButton type="submit" size="sm" disabled={busy}>
+                    {busy ? "Sending…" : "Send Question"}
+                </CtaButton>
             </div>
         </form>
     );
