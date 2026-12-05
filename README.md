@@ -1,6 +1,8 @@
 <div align="center">
-  <!-- Replace the src URL below with your SAVE PH banner image -->
-  <img width="100%" alt="SAVE PH Banner" src="https://via.placeholder.com/1280x360/124C11/F6F2E4?text=SAVE+PHILIPPINES+%E2%80%A2+The+future+grows+with+youth." />
+  <p>ᴄʟɪᴄᴋ ʙᴇʟᴏᴡ ᴛᴏ ᴇxᴘʟᴏʀᴇ ᴛʜᴇ ᴘʟᴀᴛғᴏʀᴍ:</p>
+  <a href="https://save-ph.vercel.app/">
+    <img width="3000" height="1000" alt="image" src="https://github.com/user-attachments/assets/ca4a451e-431e-49ad-ba10-479170e01d1d" />
+  </a>
 </div>
 
 <br/>
@@ -8,15 +10,16 @@
 <div align="center">
 
 <img src="https://img.shields.io/badge/React-DCEBD8?style=for-the-badge&logo=react&logoColor=0C3A0B">
-<img src="https://img.shields.io/badge/Vite-EAC400?style=for-the-badge&logo=vite&logoColor=0C3A0B">
+<img src="https://img.shields.io/badge/Vite-F7E896?style=for-the-badge&logo=vite&logoColor=0C3A0B">
 <img src="https://img.shields.io/badge/React%20Router-F6F2E4?style=for-the-badge&logo=reactrouter&logoColor=0C3A0B">
-<img src="https://img.shields.io/badge/CSS3%20Tokens-50975B?style=for-the-badge&logo=css3&logoColor=FFFFFF">
-<img src="https://img.shields.io/badge/Python-EAC400?style=for-the-badge&logo=python&logoColor=0C3A0B">
+<img src="https://img.shields.io/badge/CSS3%20Tokens-C9E7CD?style=for-the-badge&logo=css3&logoColor=0C3A0B">
+<img src="https://img.shields.io/badge/Motion-F6F2E4?style=for-the-badge&logo=framer&logoColor=0C3A0B">
+<img src="https://img.shields.io/badge/Python-F7E896?style=for-the-badge&logo=python&logoColor=0C3A0B">
 <img src="https://img.shields.io/badge/FastAPI-DCEBD8?style=for-the-badge&logo=fastapi&logoColor=0C3A0B">
-<img src="https://img.shields.io/badge/Supabase-50975B?style=for-the-badge&logo=supabase&logoColor=FFFFFF">
+<img src="https://img.shields.io/badge/Supabase-C9E7CD?style=for-the-badge&logo=supabase&logoColor=0C3A0B">
 <img src="https://img.shields.io/badge/scikit--learn-F6F2E4?style=for-the-badge&logo=scikitlearn&logoColor=0C3A0B">
 <img src="https://img.shields.io/badge/pandas-DCEBD8?style=for-the-badge&logo=pandas&logoColor=0C3A0B">
-<img src="https://img.shields.io/badge/Figma-EAC400?style=for-the-badge&logo=figma&logoColor=0C3A0B">
+<img src="https://img.shields.io/badge/Figma-F7E896?style=for-the-badge&logo=figma&logoColor=0C3A0B">
 
 </div>
 
@@ -26,7 +29,7 @@
 
 <div align="justify">
 
-<strong>Save Philippines (SAVE PH)</strong> is a community website that connects college students with local Philippine farms for hands-on volunteer work, while helping partner farmers plan ahead with smart crop insights. Built as a working prototype for a school project with hypothetical clients, SAVE PH is designed to be welcoming, informative, and inspiring enough to turn curiosity into real agricultural action.
+<strong>SAVE Philippines (SavePH)</strong> is a community website that connects college students with local Philippine farms for hands-on volunteer work, while helping partner farmers plan ahead with smart crop insights. Built as a working prototype for a school project with hypothetical clients, SAVE PH is designed to be welcoming, informative, and inspiring enough to turn curiosity into real agricultural action.
 
 Whether you're a <strong>Student Volunteer</strong> ready to lend a hand in the fields or a <strong>Local Farmer</strong> looking for extra help during planting and harvest seasons, SAVE PH brings both sides together safely and simply.
 
@@ -34,21 +37,6 @@ Whether you're a <strong>Student Volunteer</strong> ready to lend a hand in the 
   <li><strong>🎯 Main Goal — Zero Hunger (SDG 2):</strong> Supports local food production and sustainable farming through youth volunteer work and smarter crop planning.</li>
   <li><strong>🤝 Supporting Goals — SDG 4, SDG 17 & SDG 15:</strong> Promotes hands-on learning outside the classroom (<strong>SDG 4</strong>), builds meaningful partnerships between students and farmers (<strong>SDG 17</strong>), and encourages sustainable land care (<strong>SDG 15</strong>).</li>
 </ul>
-
-</div>
-
-<br/>
-
-<h1>🌐 Visit SAVE PH</h1>
-
-<div align="center">
-
-<p>We are currently finalizing our live deployment. Once SAVE PH launches, click below to explore the platform:</p>
-
-<!-- Replace "#" with your live website URL once deployed -->
-<a href="#">
-  <img src="https://img.shields.io/badge/🌱_OPEN_SAVE_PH_WEBSITE_—_LAUNCHING_SOON-124C11?style=for-the-badge" alt="Open SAVE PH Website" />
-</a>
 
 </div>
 
@@ -69,7 +57,8 @@ Everything starts on a colorful, easy-to-browse landing page built to answer you
 - **`Easy Section Navigation`** – A floating menu highlights where you are as you scroll, jumps directly to any section from anywhere on the site, and adapts cleanly to phones.
 - **`Our Program at a Glance`** – Introduces SAVE PH's 4 core pillars, 5-step volunteer journey, and real farm photography in a clean card layout.
 - **`Why Do It Story Cards`** – An interactive card slider exploring why Philippine farms need youth support (*growing food insecurity*, *an aging farmer workforce*, and *breaking stereotypes*), complete with source links for transparency.
-- **`Step-by-Step Process & FAQs`** – Tap-to-open dropdowns walk through what to expect before, during, and after a farm visit.
+- **`Step-by-Step Process & FAQs`** – Tap-to-open dropdowns with a cascading progress rail walk through what to expect before, during, and after a farm visit.
+- **`Farmer Partner Callout & Live Crop Teaser`** – Highlights host farm perks alongside an interactive quarterly crop preview right on the landing page.
 </p>
 </details>
 
@@ -112,8 +101,8 @@ Both student volunteers and partner farmers confirm their email address with a 6
 
 Curious which crops thrive best each season? The **Predictions** page lets visitors and farmers pick a Philippine region and quarter of the year to view:
 
-- **`Top 3 Recommended Crops`** – Ranked by earning potential, estimated income per hectare, average market price, and year-over-year price trends.
-- **`Price & Rainfall Charts`** – Visual charts showing past crop prices and seasonal rainfall patterns, clearly labeled with a <code>SAMPLE DATA</code> badge while real agricultural datasets are being prepared.
+- **`At-a-Glance Quarter KPIs & Top 3 Crops`** – Highlights the #1 recommended crop, top estimated income per hectare, seasonal rainfall, and ranked crop cards with animated suitability scores, average market prices, and year-over-year price trends.
+- **`Interactive Price & Rainfall Charts`** – Features a sticky region/quarter bar, `← Prev` / `Next →` quarter stepping, clickable legend spotlights on past price trends, and interactive rainfall quarter tabs, clearly labeled with a <code>SAMPLE DATA</code> badge while real agricultural datasets are being prepared.
 </p>
 </details>
 
@@ -214,7 +203,7 @@ A quick look at every page on the SAVE PH website:
     <td align="center" valign="top"><strong>1</strong></td>
     <td valign="top"><strong>Home</strong></td>
     <td valign="top">
-      Introduces SAVE PH's mission, why local farms need youth volunteers, how the 5-step process works, farmer hosting perks, FAQs, and a preview of the crop predictor.
+      Introduces SAVE PH's mission, why local farms need youth volunteers, how the 5-step process works, farmer hosting perks, FAQs, and a live preview of the crop predictor.
     </td>
   </tr>
   <tr>
@@ -228,7 +217,7 @@ A quick look at every page on the SAVE PH website:
     <td align="center" valign="top"><strong>3</strong></td>
     <td valign="top"><strong>Crop Predictions</strong></td>
     <td valign="top">
-      Shows the top 3 recommended crops, estimated earnings, price trends, and rainfall charts for selected Philippine regions and quarters.
+      Shows quarter KPI highlights, the top 3 recommended crops, estimated earnings, interactive price trends, and rainfall charts for selected Philippine regions and quarters.
     </td>
   </tr>
   <tr>
@@ -273,19 +262,10 @@ Since SAVE PH is currently a working pre-final prototype, a few features are sti
 
 <ul>
   <li>
-  <strong>🔗 Connecting Farmer Sign-Ups & Email Codes to the Server (In Progress):</strong> The farmer registration, safety checklist, and 6-digit email verification screens are complete on the website, and are next in line to be connected to live server endpoints and automated emails.
-  </li>
-
-  <li>
   <strong>📊 Using Real Philippine Farm Data (Planned):</strong> The crop predictor currently uses generated sample data for CALABARZON and Central Luzon (2021–2025). Replacing this with official datasets such as <strong>PSA OpenSTAT</strong> is planned.
   </li>
-
   <li>
-  <strong>✍️ Polishing Placeholder Text & Stats (Planned):</strong> Several FAQ answers and the <em>"open for volunteers"</em> badge still use placeholder text, and the farmer age statistic on the Home page is being double-checked against official sources.
-  </li>
-
-  <li>
-  <strong>📋 Volunteer Waiver Check (Planned):</strong> Confirming with our project adviser whether a volunteer waiver or parent consent step should be included before a farm visit.
+  <strong>📋 Volunteer Waiver Check (Planned):</strong> Whether a volunteer waiver or parent consent step should be included before a farm visit.
   </li>
 </ul>
 
@@ -298,46 +278,23 @@ Since SAVE PH is currently a working pre-final prototype, a few features are sti
 <div align="justify">
 
 <p>
-Curious about how SAVE PH is engineered under the hood? The frontend is a modular <strong>React + Vite</strong> single-page application paired with a <strong>FastAPI + scikit-learn + Supabase</strong> backend.
+Curious about how SAVE PH is engineered under the hood? The frontend is a modular <strong>React + Vite + Motion</strong> single-page application inside <code>frontend/</code>, paired with a <strong>FastAPI + scikit-learn + Supabase</strong> backend inside <code>backend/</code>.
 </p>
-
-<details>
-  <summary> ⚙️ Local Development Setup </summary>
-<p>
-
-1. **Start the Backend (`backend/`):**
-   ```bash
-   cd backend
-   pip install -r requirements.txt
-   python make_sample_data.py
-   python train.py
-   uvicorn main:app --reload
-   ```
-2. **Configure `.env` Files:**
-   * Root `.env`: `VITE_API_URL=http://127.0.0.1:8000` and `VITE_DATA_IS_SAMPLE=true`
-   * `backend/.env` *(optional for `/predict`, required for Supabase forms)*: `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`
-3. **Start the Frontend:**
-   ```bash
-   npm install
-   npm run dev
-   ```
-</p>
-</details>
 
 <details>
   <summary> 🔄 System Architecture & Request Flow </summary>
 <p>
 
-1. **Unified Fetch Wrapper (`src/api/Client.js`):** Centralizes `GET`, `POST`, and `PATCH` requests with consistent error parsing for FastAPI `{ detail: "..." }` strings and Pydantic validation error arrays.
-2. **Client-Side Forecast Caching (`src/api/Predictions.js`):** Caches `/options` and 4-quarter regional predictions in an in-memory `Map` so switching quarters or navigating from the landing teaser to `/predictions` avoids redundant API calls.
+1. **Unified Fetch Wrapper (`frontend/src/api/Client.js`):** Centralizes `GET`, `POST`, and `PATCH` requests with consistent error parsing for FastAPI `{ detail: "..." }` strings and Pydantic validation error arrays.
+2. **Client-Side Forecast Caching & URL State (`frontend/src/api/Predictions.js` & `PredictionsPage.jsx`):** Caches `/options` and 4-quarter regional predictions in an in-memory `Map` and syncs `?region=` and `?quarter=` query parameters so switching quarters or sharing links is instantaneous.
 3. **FastAPI + Supabase RPCs (`backend/volunteers.py`):** Accepts camelCase payloads via Pydantic `CamelModel`, normalizes Philippine mobile numbers to <code>+639XXXXXXXXX</code>, queries live capacity via <code>farms_with_slots</code>, and atomically creates bookings with unique <code>SAVE-XXXXXXXX</code> codes via <code>register_volunteer</code>.
 4. **Random Forest Crop Model (`backend/train.py` & `main.py`):** Uses a `scikit-learn` `ColumnTransformer` (`OneHotEncoder`) + `RandomForestRegressor` pipeline trained on `crop`, `region`, and `quarter` to estimate `income_php_ha` and compute normalized `0–100` relative income scores.
 
 ```mermaid
 flowchart LR
-  A["⚛️ React + Vite UI<br/>(7 Routes & Modular Forms)"] --> B["🔌 Client.js & Predictions.js<br/>(Fetch Wrapper + Forecast Cache)"]
-  B -- "GET /options, /predict" --> C["⚡ FastAPI (main.py)<br/>(Random Forest model.pkl)"]
-  B -- "GET /farms, POST /registrations" --> D["⚡ FastAPI (volunteers.py)<br/>(Pydantic CamelModel)"]
+  A["⚛️ React + Vite + Motion UI<br/>(frontend/)"] --> B["🔌 Client.js & Predictions.js<br/>(Fetch Wrapper + Forecast Cache)"]
+  B -- "GET /options, /predict" --> C["⚡ FastAPI (backend/main.py)<br/>(Random Forest model.pkl)"]
+  B -- "GET /farms, POST /registrations" --> D["⚡ FastAPI (backend/volunteers.py)<br/>(Pydantic CamelModel)"]
   D -- "RPC & Tables" --> E["🗄️ Supabase PostgreSQL<br/>(farms, volunteers, feedback, inquiries)"]
 ```
 </p>
@@ -356,7 +313,7 @@ flowchart LR
   <tr>
     <td><code>ROUTE</code></td>
     <td><code>/</code> • <code>/contact</code> • <code>/predictions</code></td>
-    <td>Core landing page, 3-mode contact hub (<code>?mode=</code>, <code>?verified=1</code>), and ML predictor dashboard. <strong>Live</strong></td>
+    <td>Core landing page, 3-mode contact hub (<code>?mode=</code>, <code>?verified=1</code>), and URL-synced ML predictor dashboard (<code>?region=</code>, <code>?quarter=</code>). <strong>Live</strong></td>
   </tr>
   <tr>
     <td><code>ROUTE</code></td>
@@ -401,9 +358,9 @@ flowchart LR
   <summary> 🎨 CSS Architecture, Design Tokens & Accessibility </summary>
 <p>
 
-- **Design Token System (`css/core/root.css`):** Centralizes all palette variables (`--color-major: #124C11`, `--color-minor: #50975B`, `--color-accent: #EAC400`, `--color-deep: #0C3A0B`, `--color-mint: #DCEBD8`, `--color-cream: #F6F2E4`), elevation shadows, and typography (*Momo Trust Display*, *Unbounded*, *Lexend Deca*, *Host Grotesk*, *JetBrains Mono*, *Lexend Zetta*) with zero hardcoded hex colors in component stylesheets.
-- **Strict Responsive Cascade (`css/core/media.css`):** Consolidates all `@media` breakpoints widest-to-narrowest (`1100px` → `768px` → `760px` → `640px` → `prefers-reduced-motion`), imported last in `css/style.css`.
-- **SVG & Motion Standards:** 14 standalone icon components in `svg/` use `currentColor` with normalized stroke weights; animations rely on GPU-composited `transform`/`opacity` and respect `prefers-reduced-motion`.
+- **Design Token System (`frontend/src/css/core/root.css`):** Centralizes all palette variables (`--color-major: #124C11`, `--color-minor: #50975B`, `--color-accent: #EAC400`, `--color-deep: #0C3A0B`, `--color-mint: #DCEBD8`, `--color-cream: #F6F2E4`), elevation shadows, and typography (*Momo Trust Display*, *Unbounded*, *Lexend Deca*, *Host Grotesk*, *JetBrains Mono*, *Lexend Zetta*) with zero hardcoded hex colors in component stylesheets.
+- **Strict Responsive Cascade (`frontend/src/css/core/media.css`):** Consolidates all `@media` breakpoints widest-to-narrowest (`1100px` → `768px` → `640px` → `540px` → `prefers-reduced-motion`), imported last in `frontend/src/css/style.css`.
+- **SVG & Motion Standards:** 14 standalone icon components in `frontend/src/components/svg/` use `currentColor` with normalized stroke weights; `motion/react` animations in `frontend/src/components/motion/` use spring-physics shared `layoutId` pills, rolling numeric counters, and GPU-composited `transform`/`opacity` while respecting `prefers-reduced-motion`.
 </p>
 </details>
 
@@ -412,54 +369,61 @@ flowchart LR
 
 ```text
 save-ph/
-├── 📁 src/
-│   ├── 📁 api/
-│   │   ├── 📄 Client.js                # Unified FastAPI fetch wrapper & endpoints
-│   │   └── 📄 Predictions.js           # Region/quarter caching & PHP currency formatters
-│   │
-│   ├── 📁 components/
-│   │   ├── 📁 layout/                  # Navbar, Footer, Section, ScrollToTop
-│   │   ├── 📁 landing/                 # WhyCarousel, ProcessSteps, PredictionTeaser, FaqList, AccordionItem
-│   │   ├── 📁 predictions/             # PriceChart, RainChart
-│   │   └── 📁 forms/                   # FormField, PrivacyNotice, VolunteerRegisterForm, FeedbackForm, InquiryForm
-│   │
-│   ├── 📁 css/
-│   │   ├── 📁 core/                    # root.css, fonts.css, base.css, media.css
-│   │   ├── 📁 layout/                  # navbar.css, footer.css, section.css
-│   │   ├── 📁 pages/                   # landing.css, teaser.css, predictions.css, contact.css
-│   │   └── 📄 style.css                # Master stylesheet entry point
-│   │
-│   ├── 📁 hooks/
-│   │   └── 📄 useActiveSection.js      # IntersectionObserver scroll-spy for floating navbar
-│   │
-│   ├── 📁 pages/
-│   │   ├── 📄 LandingPage.jsx          # Main multi-section landing page
-│   │   ├── 📄 ContactPage.jsx          # Student registration, feedback & inquiry hub
-│   │   ├── 📄 PredictionsPage.jsx      # AI crop predictor dashboard
-│   │   ├── 📄 FarmerRegisterPage.jsx   # Partner farmer account registration
-│   │   ├── 📄 FarmRegistrationPage.jsx # Farm profile & 5-point safety checklist
-│   │   ├── 📄 VerifyEmailPage.jsx      # Shared 6-digit OTP verification flow
-│   │   └── 📄 PrivacyPage.jsx          # RA 10173 Data Privacy Notice
-│   │
-│   ├── 📁 svg/                         # 14 custom currentColor icon components
-│   ├── 📁 images/                      # Hero & bento photography assets
-│   ├── 📄 App.jsx                      # Route definitions & persistent shell
-│   └── 📄 main.jsx                     # React root mount
-│
 ├── 📁 backend/
 │   ├── 📁 data/
-│   │   └── 📄 crops.csv                # Generated sample regional crop dataset
-│   ├── 📄 main.py                      # FastAPI app, CORS, /options & /predict
-│   ├── 📄 volunteers.py                # Supabase routes (/farms, /registrations, /feedback, /inquiries)
-│   ├── 📄 db.py                        # Lazy Supabase client initializer
-│   ├── 📄 make_sample_data.py          # Synthetic dataset generator
-│   ├── 📄 train.py                     # Random Forest training & model.pkl export
-│   ├── 📄 model.pkl                    # Trained scikit-learn pipeline
-│   └── 📄 requirements.txt
+│   │   └── 📄 crops.csv                  # Generated sample regional crop dataset
+│   ├── 📄 .env                           # Supabase credentials (SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY)
+│   ├── 📄 db.py                          # Lazy Supabase client initializer
+│   ├── 📄 main.py                        # FastAPI app, CORS, /options & /predict
+│   ├── 📄 make_sample_data.py            # Synthetic dataset generator
+│   ├── 📄 model.pkl                      # Trained scikit-learn pipeline
+│   ├── 📄 requirements.txt
+│   ├── 📄 train.py                       # Random Forest training & model.pkl export
+│   └── 📄 volunteers.py                  # Supabase routes (/farms, /registrations, /feedback, /inquiries)
 │
-├── 📄 index.html
-├── 📄 package.json
-├── 📄 vite.config.js
+├── 📁 frontend/
+│   ├── 📁 src/
+│   │   ├── 📁 api/
+│   │   │   ├── 📄 Client.js              # Unified FastAPI fetch wrapper & endpoints
+│   │   │   └── 📄 Predictions.js         # Region/quarter caching & PHP currency formatters
+│   │   │
+│   │   ├── 📁 components/
+│   │   │   ├── 📁 actions/               # CtaButton, Select & standardized beveled controls
+│   │   │   ├── 📁 layout/                # Navbar, Footer, Section, ScrollToTop
+│   │   │   ├── 📁 motion/                # Reusable Motion primitives & transition presets
+│   │   │   └── 📁 svg/                   # Custom icon components
+│   │   │
+│   │   ├── 📁 css/
+│   │   │   ├── 📁 core/                  # root.css, fonts.css, base.css, media.css
+│   │   │   ├── 📁 landing/               # Landing section stylesheets
+│   │   │   ├── 📁 layout/                # navbar.css, footer.css, section.css
+│   │   │   ├── 📁 pages/                 # predictions.css, contact.css, farmer.css, privacy.css
+│   │   │   └── 📄 style.css              # Master stylesheet entry point
+│   │   │
+│   │   ├── 📁 hooks/
+│   │   │   └── 📄 useActiveSection.js    # IntersectionObserver scroll-spy for floating navbar
+│   │   │
+│   │   ├── 📁 images/                    # Hero, bento & branding assets (SAVE.png)
+│   │   ├── 📁 lib/                       # Shared utilities & validation helpers
+│   │   │
+│   │   ├── 📁 pages/
+│   │   │   ├── 📁 forms/                 # FormField, PrivacyNotice, VolunteerRegisterForm, FeedbackForm, InquiryForm
+│   │   │   ├── 📁 landing/               # WhyCarousel, ProcessSteps, Farmers, PredictionTeaser, FaqList, AccordionItem
+│   │   │   ├── 📁 predictions/           # PriceChart, RainChart
+│   │   │   ├── 📄 ContactPage.jsx        # Student registration, feedback & inquiry hub
+│   │   │   ├── 📄 FarmerRegisterPage.jsx # Partner farmer & farm safety registration flow
+│   │   │   ├── 📄 LandingPage.jsx        # Main multi-section landing page
+│   │   │   ├── 📄 PredictionsPage.jsx    # AI crop predictor dashboard
+│   │   │   └── 📄 PrivacyPage.jsx        # RA 10173 Data Privacy Notice
+│   │   │
+│   │   ├── 📄 app.jsx                    # Route definitions & persistent shell
+│   │   └── 📄 main.jsx                   # React root mount
+│   │
+│   ├── 📄 .env                           # Frontend env vars (VITE_API_URL, VITE_DATA_IS_SAMPLE)
+│   ├── 📄 index.html                     # App shell & SavePH favicon
+│   ├── 📄 package.json
+│   └── 📄 vite.config.js
+│
 └── 📄 README.md
 ```
 </details>
@@ -471,29 +435,15 @@ save-ph/
 <h1 align="center">ᴅᴇᴠᴇʟᴏᴘᴇʀs</h1>
 
 <div align="center">
-  <table>
-    <tr>
-      <td align="center" width="185">
-        <a href="https://github.com/ennage">
-          <img src="https://github.com/ennage.png?size=250" width="125" height="125" alt="ennage" />
-          <br />
-          <img src="https://img.shields.io/badge/%C2%A0%C2%A0%C2%A0%C2%A0%C2%A0%C2%A0%C2%A0%C2%A0%C2%A0%C2%A0ennage%C2%A0%C2%A0%C2%A0%C2%A0%C2%A0%C2%A0%C2%A0%C2%A0%C2%A0%C2%A0-DCEBD8?style=for-the-badge&logo=github&logoColor=0C3A0B" alt="ennage" />
-        </a>
-      </td>
-      <td align="center" width="185">
-        <a href="https://github.com/Brandon-JYB">
-          <img src="https://github.com/Brandon-JYB.png?size=250" width="125" height="125" alt="Brandon-JYB" />
-          <br />
-          <img src="https://img.shields.io/badge/%C2%A0%C2%A0%C2%A0%C2%A0Brandon--JYB%C2%A0%C2%A0%C2%A0%C2%A0-EAC400?style=for-the-badge&logo=github&logoColor=0C3A0B" alt="Brandon-JYB" />
-        </a>
-      </td>
-      <td align="center" width="185">
-        <a href="https://github.com/Dadanchii">
-          <img src="https://github.com/Dadanchii.png?size=250" width="125" height="125" alt="Dadanchii" />
-          <br />
-          <img src="https://img.shields.io/badge/%C2%A0%C2%A0%C2%A0%C2%A0%C2%A0%C2%A0Dadanchii%C2%A0%C2%A0%C2%A0%C2%A0%C2%A0%C2%A0-F6F2E4?style=for-the-badge&logo=github&logoColor=0C3A0B" alt="Dadanchii" />
-        </a>
-      </td>
-    </tr>
-  </table>
+  <a href="https://github.com/ennage"><img src="https://github.com/ennage.png?size=320" width="160" height="160" alt="ennage" /></a>
+      
+  <a href="https://github.com/Brandon-JYB"><img src="https://github.com/Brandon-JYB.png?size=320" width="160" height="160" alt="Brandon-JYB" /></a>
+      
+  <a href="https://github.com/Dadanchii"><img src="https://github.com/Dadanchii.png?size=320" width="160" height="160" alt="Dadanchii" /></a>
+  <br />
+  <a href="https://github.com/ennage"><img src="https://github.com/user-attachments/assets/b6b62bc3-d33f-4847-8791-3e5a72e1c327" width="160" height="28" alt="ennage" /></a>
+      
+  <a href="https://github.com/Brandon-JYB"><img src="https://github.com/user-attachments/assets/136da47f-b62b-41b8-8edb-37b5fb18e422" width="160" height="28" alt="Brandon-JYB" /></a>
+      
+  <a href="https://github.com/Dadanchii"><img src="https://github.com/user-attachments/assets/19677cc2-97dc-4dca-a620-e8b5b4801b83" width="160" height="28" alt="Dadanchii" /></a>
 </div>
