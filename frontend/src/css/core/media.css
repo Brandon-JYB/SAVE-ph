@@ -59,6 +59,14 @@
     }
 }
 
+/* ------------------------------ MEDIUM TABLET (≤ 900px) ------------------------------ */
+@media (max-width: 900px) {
+    .why-grid {
+        grid-template-columns: 1fr;
+        max-width: 34rem;
+    }
+}
+
 /* ------------------------------ SMALL TABLET & PHONE (≤ 768px) ------------------------------ */
 @media (max-width: 768px) {
 
@@ -128,19 +136,6 @@
 
     .about-pillars {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .why {
-        --slide: 88%;
-    }
-
-    .why__card {
-        grid-template-columns: 1fr;
-        gap: 1rem;
-    }
-
-    .why__media {
-        height: 10rem;
     }
 
     .process-steps-container {
@@ -268,12 +263,8 @@
 
 /* ------------------------------ COMPACT PHONE (≤ 640px) ------------------------------ */
 @media (max-width: 640px) {
-    .why {
-        --slide: 92cqi;
-    }
-
-    .why__card {
-        --card-radius: 1.75rem;
+    .why-card {
+        --card-radius: 1.5rem;
         --card-pad: 0.875rem;
     }
 
@@ -406,10 +397,8 @@
 
     .about-collage__main img,
     .about-collage__inset img,
-    .why__media img,
-    .why__track,
-    .why__slide,
-    .why__dot,
+    .why-card__source-link,
+    .why-card__source-link svg,
     .acc__panel,
     .acc__plus,
     .acc__minus,

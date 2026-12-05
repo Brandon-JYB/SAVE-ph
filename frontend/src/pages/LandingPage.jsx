@@ -32,10 +32,10 @@ function LandingPage() {
             {/*  ---------- ABOUT WHY ----------  */}
             <Section id="WhyDoIt" tone="dark" watermark="GROW">
                 <div className="why-do-it-header">
-                    <span className="subtitle">why do it?</span>
+                    <span className="subtitle">why it matters</span>
                     <h2>
-                        YOUR COMMUNITY <br className="desktop-br" />
-                        <span className="heading-nowrap">NEEDS YOU</span>
+                        agriculture <br className="desktop-br" />
+                        <span className="heading-nowrap"> needs youth</span>
                     </h2>
                     <p>that is more than enough reason</p>
                 </div>
