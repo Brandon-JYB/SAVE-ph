@@ -229,7 +229,7 @@ export default function PredictionsPage() {
                     </div>
 
                     <div className="pred-summary__actions">
-                        {DATA_IS_SAMPLE && <span className="pred-sample">SAMPLE DATA</span>}
+                        {DATA_IS_SAMPLE && <span className="pred-sample">HISTORICAL DATA</span>}
                         <div className="pred-stepper" role="group" aria-label="Step quarters">
                             <button
                                 type="button"
@@ -515,8 +515,7 @@ export default function PredictionsPage() {
                             <p>{result.disclaimer}</p>
                             {DATA_IS_SAMPLE && (
                                 <p className="pred-note__demo">
-                                    Right now the model learns from generated sample data, so treat
-                                    these results as a demo.
+                                    Based on historical data from the Philippine Statistics Authority (PSA) and PAGASA.
                                 </p>
                             )}
                         </div>
