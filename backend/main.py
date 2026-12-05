@@ -167,9 +167,11 @@ def options():
     """Values for the region and quarter dropdowns."""
     return {"regions": REGIONS, "quarters": [1, 2, 3, 4]}
 
-
 @api_router.get("/predict")
+@api_router.get("/predictions")
 def predict(region: str, quarter: int = Query(..., ge=1, le=4)):
+    # ... keep your existing function body unchanged ...
+    # ... keep your existing function body unchanged ...
     # ... (keep your existing predict function body) ...
     pass
 
