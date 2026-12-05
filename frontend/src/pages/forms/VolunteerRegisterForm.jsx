@@ -7,7 +7,7 @@ import Checkbox from "../../components/actions/Checkbox";
 /*  ---------- COMPONENTS/FORMS ----------  */
 import FormField from "./FormField";
 import PrivacyNotice from "./PrivacyNotice";
-import VerifyEmailForm from "./VerifyEmailForm";
+import OtpVerificationForm from "./VerifyEmailForm";
 
 /*  ---------- API ----------  */
 import { getFarms, submitRegistration, saveContactPreferences } from "../../api/Client";
@@ -71,7 +71,7 @@ export default function VolunteerRegisterForm({
             );
     }, [form.preferredDate]);
 
-const selectedFarm = farms.find((farm) => String(farm.id) === String(form.farmId));
+    const selectedFarm = farms.find((farm) => String(farm.id) === String(form.farmId));
 
     function updateForm(event) {
         const { name, value, type, checked } = event.target;
@@ -138,16 +138,50 @@ const selectedFarm = farms.find((farm) => String(farm.id) === String(form.farmId
             return;
         }
 
+        setErrors({});
+        setEmailVerified(false);
         setBusy(true);
         try {
-            const result = await submitRegistration(form);
-            const code = result.referenceCode || "";
-            setReferenceCode(code);
-            setEmailVerified(false);
+            const res = await fetch("/api/resend-otp", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    email: form.email.trim().toLowerCase(),
+                    role: "student",
+                }),
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) {
+                throw new Error(data.detail || data.message || "Could not send the code.");
+            }
             setStep(3);
         } catch (err) {
             setErrors({
-                form: err.message || "We couldn't submit your registration. Try again.",
+                form: err.message || "Could not send the verification code. Try again.",
+            });
+        } finally {
+            setBusy(false);
+        }
+    }
+
+    async function completeRegistrationAfterVerify() {
+        setBusy(true);
+        setErrors((prev) => ({ ...prev, form: undefined }));
+        try {
+            const result = await submitRegistration({
+                fullName: form.fullName,
+                email: form.email,
+                phone: form.phone,
+                preferredDate: form.preferredDate,
+                farmId: form.farmId,
+            });
+            setReferenceCode(result.referenceCode || "");
+            setEmailVerified(true);
+        } catch (err) {
+            setErrors({
+                form:
+                    err.message ||
+                    "Your email was verified, but we couldn't save your registration. Try again.",
             });
         } finally {
             setBusy(false);
@@ -156,10 +190,11 @@ const selectedFarm = farms.find((farm) => String(farm.id) === String(form.farmId
 
     async function finishContactPrefs() {
         setBusy(true);
+        setErrors((prev) => ({ ...prev, form: undefined }));
         try {
             await saveContactPreferences(referenceCode, {
-                emailUpdates: form.emailUpdates,
-                smsUpdates: form.smsUpdates,
+                emailUpdates: Boolean(form.emailUpdates),
+                smsUpdates: Boolean(form.smsUpdates),
             });
             setRegistrationDone(true);
         } catch (err) {
@@ -362,11 +397,12 @@ const selectedFarm = farms.find((farm) => String(farm.id) === String(form.farmId
                         </p>
                     </div>
                 ) : (
-                    <VerifyEmailForm
-                        email={form.email}
-                        role="student"
-                        onVerified={() => setEmailVerified(true)}
-                        onFixEmail={goFixEmail}
+                    <OtpVerificationForm
+                        strategy="api"
+                        target={form.email}
+                        extraPayload={{ role: "student" }}
+                        onVerified={completeRegistrationAfterVerify}
+                        onFixTarget={goFixEmail}
                     />
                 );
 
@@ -388,7 +424,7 @@ const selectedFarm = farms.find((farm) => String(farm.id) === String(form.farmId
                             name="emailUpdates"
                             checked={form.emailUpdates}
                             onCheckedChange={(checked) =>
-                                setForm((prev) => ({ ...prev, emailUpdates: checked }))
+                                setForm((prev) => ({ ...prev, emailUpdates: Boolean(checked) }))
                             }
                         >
                             Email me reminders and updates
@@ -398,7 +434,7 @@ const selectedFarm = farms.find((farm) => String(farm.id) === String(form.farmId
                             name="smsUpdates"
                             checked={form.smsUpdates}
                             onCheckedChange={(checked) =>
-                                setForm((prev) => ({ ...prev, smsUpdates: checked }))
+                                setForm((prev) => ({ ...prev, smsUpdates: Boolean(checked) }))
                             }
                         >
                             Text me reminders
@@ -444,13 +480,12 @@ const selectedFarm = farms.find((farm) => String(farm.id) === String(form.farmId
                         Back
                     </CtaButton>
                     <CtaButton size="sm" onClick={confirmMatch} disabled={busy}>
-                        {busy ? "Sending code…" : "Confirm & verify email"}
+                        {busy ? "Sending code…" : "Continue to email verification"}
                     </CtaButton>
                 </>
             );
         }
         if (step === 3 && !emailVerified) {
-            // VerifyEmailForm renders its own Resend and Confirm buttons
             return null;
         }
         if (step === 3 && emailVerified) {
@@ -473,6 +508,7 @@ const selectedFarm = farms.find((farm) => String(farm.id) === String(form.farmId
             </CtaButton>
         );
     }
+
     const actions = renderActions();
 
     return (
