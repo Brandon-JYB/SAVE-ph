@@ -397,12 +397,20 @@ export default function VolunteerRegisterForm({
                         </p>
                     </div>
                 ) : (
+<<<<<<< HEAD
+                    <VerifyEmailForm
+                        email={form.email}
+                        role="student"
+                        onVerified={completeRegistrationAfterVerify}
+                        onFixEmail={goFixEmail}
+=======
                     <OtpVerificationForm
                         strategy="api"
                         target={form.email}
                         extraPayload={{ role: "student" }}
                         onVerified={completeRegistrationAfterVerify}
                         onFixTarget={goFixEmail}
+>>>>>>> 98d3ce86da3fb5aea62cb94fdba0bf0d8ac024f8
                     />
                 );
 
