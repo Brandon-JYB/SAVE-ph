@@ -7,7 +7,7 @@ import Checkbox from "../../components/actions/Checkbox";
 /*  ---------- COMPONENTS/FORMS ----------  */
 import FormField from "./FormField";
 import PrivacyNotice from "./PrivacyNotice";
-import OtpVerificationForm from "./VerifyEmailForm";
+import VerifyEmailForm from "./VerifyEmailForm";
 
 /*  ---------- API ----------  */
 import { getFarms, submitRegistration, saveContactPreferences } from "../../api/Client";
